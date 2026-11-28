@@ -1,0 +1,342 @@
+{
+  "summary": {
+    "health_score": 85,
+    "business_type": "E-commerce-adjacent catalog / lead-gen storefront (Pakistan, PKR prices, WhatsApp enquiry, no on-site checkout or accounts)",
+    "site": "https://aitoolspk.tech",
+    "audited": "2026-11-28",
+    "method": "188-URL crawl of the live XML sitemap, 6 deep page checks, rendered mobile lab run (Playwright, 4x CPU, 1.6 Mbps, 150 ms RTT), schema/robots/llms inspection, redirect and header probes.",
+    "top_findings": [
+      "aitoolspk.com is a stale legacy site (18 KB, no robots.txt, no sitemap, no canonical, no link to .tech) that went fully offline during the audit - DNS resolves but ports 80/443 are closed on both Hostinger IPs",
+      "815 /tool/ variant pages are noindex,follow and absent from the sitemap; they absorb internal links and cannot rank for exact-offer queries",
+      "No security headers reach the browser: vercel.json defines HSTS/CSP/X-Frame-Options but the site is served by GitHub Pages, which cannot send custom headers",
+      "Collection pages share 40-49% of their 5-word shingles (ChatGPT vs Canva 48%, Microsoft vs Canva 49%), so roughly four sentences in ten are interchangeable between tools",
+      "Cold-cache TTFB measured 3,120 ms on the homepage; warm requests measured 243-383 ms",
+      "13 indexable pages have no BreadcrumbList while 175 others do",
+      "Organization.sameAs contains only two GitHub URLs, leaving the entity graph thin"
+    ],
+    "quick_wins": [
+      "301 aitoolspk.com to aitoolspk.tech at the registrar or host (30 minutes)",
+      "Put Cloudflare free in front of GitHub Pages and copy the six headers already written in vercel.json (45 minutes)",
+      "Add /.well-known/security.txt (5 minutes)",
+      "Remove the deprecated HowTo block from /how-to-order/ (20 minutes)",
+      "Trim 7 titles from 61 to <=60 characters (30 minutes)",
+      "Eager-load the first in-content image on all four templates (1 hour)",
+      "Verify both domains in Search Console and submit the sitemap (15 minutes)"
+    ],
+    "not_measured": [
+      "CrUX field data - PSI keyless quota exhausted, no API key",
+      "Search Console clicks/impressions/indexation - GSC MCP not authenticated",
+      "Actual AI citation rate - no query engine connected",
+      "Referring domains / DA / DR - Common Crawl graph query timed out, no Moz or DataForSEO key",
+      "Full internal link graph and per-URL depth - crawl stored page facts only",
+      "JavaScript-disabled rendering - static export, not verified in this pass"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 88,
+      "what_works": [
+        "188/188 sitemap URLs return HTTP 200",
+        "http->https 301, www->apex 301, no-trailing-slash->slash 301, real 404 for unknown paths, no redirect chains observed",
+        "Every page has exactly one H1 and a self-referencing canonical (188/188)",
+        "Zero duplicate titles and zero duplicate descriptions across 188 URLs",
+        "robots.txt explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-User, Google-Extended, Applebot-Extended, CCBot, Bingbot and declares the sitemap",
+        "llms.txt (11 KB) and llms-full.txt (23 KB) are real structured navigation with honest caveats, not stubs",
+        "Architecture is intentional: 119 indexable collection pages at /plans/ carry an ItemList of 815 noindex,follow variant pages at /tool/"
+      ],
+      "findings": [
+        {
+          "title": "aitoolspk.com competes with the brand and confuses entities",
+          "severity": "High",
+          "description": "aitoolspk.com is a separate Hostinger-hosted page (18 KB) titled 'AI TOOLS PK - Popular Cheapest Realistic Text To Speech'. It has no canonical tag, robots.txt returns 404, sitemap.xml returns 404, llms.txt returns 404, and it contains zero links to aitoolspk.tech. At audit close the domain resolved to 145.79.29.109 and 145.79.24.165 on Hostinger parking nameservers but ports 80 and 443 were both closed and www (CNAME to cdn.hstgr.net) did not respond - the site went offline during the audit. Google may still hold the old title in its index and the brand remains split between two properties.",
+          "recommendation": "DECIDED 2026-11-28: 301 every .com URL to https://aitoolspk.tech/ at Hostinger via public_html/.htaccess. The repo contains no aitoolspk.com references, so no rebuild is needed. Keep the domain registered and the site files in place so the host can answer with the 301; leave a 200 robots.txt on .com so crawlers can observe the redirects. Then verify both properties in Search Console and run Settings > Change of address from .com to .tech."
+        },
+        {
+          "title": "815 noindex variant pages absorb internal links and crawl budget",
+          "severity": "High",
+          "description": "Every /plans/<tool>/ page links to its variants (76 /tool/ links on /plans/chatgpt/ alone). The variants are noindex,follow and absent from the sitemap, so equity passes but no variant can rank for an exact-offer query such as 'ChatGPT Plus 30 days warranty price Pakistan'.",
+          "recommendation": "Promote the ~20 variants with real demand to indexable pages with unique title/description, a unique 150-word offer block and SoftwareApplication + Offer schema; keep the rest noindex. Do not bulk-flip all 815 - that reintroduces 815 near-duplicate pages."
+        },
+        {
+          "title": "No security headers reach the browser",
+          "severity": "High",
+          "description": "vercel.json defines Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy, but the live host is GitHub Pages / Fastly (Server: GitHub.com). None of these headers appear on https://aitoolspk.tech/.",
+          "recommendation": "Put Cloudflare (free plan) in front of GitHub Pages and set the same six headers there, or move to a host that honours the config. HSTS is the priority for a commerce-adjacent brand."
+        },
+        {
+          "title": "13 indexable pages have no BreadcrumbList",
+          "severity": "Medium",
+          "description": "Missing on /, /categories/, /tools/ and /tools/page/2..5/, /blog/ and /blog/page/2..5/, and /guides/. The other 175 pages carry it, so this is an inconsistency rather than a design decision.",
+          "recommendation": "Call the existing breadcrumb builder from those templates. Restores rich-result eligibility and internal-link clarity."
+        },
+        {
+          "title": "HowTo structured data on /how-to-order/",
+          "severity": "Medium",
+          "description": "A HowTo block is present on /how-to-order/. Google deprecated HowTo rich results in September 2023, so the markup now earns nothing. It is not a penalty.",
+          "recommendation": "Remove the HowTo block and keep the visible steps as plain HTML or ItemList."
+        },
+        {
+          "title": "No .well-known discovery files and no Markdown negotiation",
+          "severity": "Medium",
+          "description": "/.well-known/ai-catalog.json, /.well-known/security.txt and /ai-catalog.json all return 404. A request with Accept: text/markdown returns text/html with only Vary: Accept-Encoding.",
+          "recommendation": "Add security.txt (five minutes). Add ai-catalog.json if cheap - a machine-readable product/price index suits a catalog site. Skip Markdown negotiation; it is not worth engineering on GitHub Pages."
+        },
+        {
+          "title": "Cold-cache TTFB of 3.1 s on the homepage",
+          "severity": "Medium",
+          "description": "First uncached request measured 3,120 ms TTFB; two warm repeats measured 243 ms and 383 ms. HTML is served with Cache-Control: max-age=600. This is a Fastly/GitHub Pages cold miss, not an application bug.",
+          "recommendation": "Raise the HTML edge TTL or pre-warm key URLs after deploy if organic landing traffic is bursty. Re-measure with CrUX field data before doing anything structural."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 80,
+      "what_works": [
+        "No thin pages: word counts run 493 (p10) to 1,383 (median) to 2,288 (p90); nothing under 200 words",
+        "Trust surface exists: author page (399 words) with ProfilePage schema, editorial policy, about, contact, refund policy, terms, privacy, FAQ with 6 visible accordions",
+        "FAQ answers are real visible accordions rather than schema-only markup",
+        "Prices are labelled as dated seller quotes with explicit caveats rather than presented as vendor list prices",
+        "Roman Urdu blog content matches the local audience ('Freelancer ka monthly AI kharcha')"
+      ],
+      "findings": [
+        {
+          "title": "Collection pages share 40-49% of their 5-word shingles",
+          "severity": "Medium",
+          "description": "Measured Jaccard overlap on 5-word shingles: ChatGPT vs Gemini 43%, ChatGPT vs Microsoft 40%, ChatGPT vs Canva 48%, Gemini vs Microsoft 41%, Gemini vs Canva 47%, Microsoft vs Canva 49%. Pages run 2.2k-3.2k words, so this is template reuse rather than duplication, but roughly four sentences in ten are interchangeable between tools.",
+          "recommendation": "Rewrite the three biggest shared blocks (ordering steps, warranty explainer, why prices differ) as one linked component, then write per-tool intro, who-this-is-for and price commentary. Target under 25% overlap and re-measure."
+        },
+        {
+          "title": "No first-hand proof of delivery",
+          "severity": "Medium",
+          "description": "There are no dated delivery screenshots, no named customer outcomes, no testimonials and no 'how we verify a seller' page. Product pages repeat 'Pending verification; confirm availability on WhatsApp' at scale, which is honest but reads as low confidence.",
+          "recommendation": "Add redacted dated delivery screenshots, 3-5 named customer outcomes with permission, and a verification-methodology page. Replace the repeated pending-verification line with a per-product status field that actually varies."
+        },
+        {
+          "title": "Blog depth is thin against commercial queries",
+          "severity": "Medium",
+          "description": "23 blog posts average roughly 870 words while the competitive queries in this niche ('ChatGPT price Pakistan', 'Canva Pro Pakistan') are served by 1,500-2,500 word comparison pages.",
+          "recommendation": "Pick five target queries and write 1,500-2,000 word answer-first pages with a comparison table, each linked from the matching collection page. One page per query, not a content farm."
+        },
+        {
+          "title": "lang=en-PK on Roman Urdu content",
+          "severity": "Low",
+          "description": "The post 'Freelancer ka monthly AI kharcha' is Roman Urdu marked as English (Pakistan). Acceptable for a bilingual audience, but it misrepresents the content language to search engines.",
+          "recommendation": "Tag dedicated Urdu posts as ur and consider hreflang only if you publish parallel language variants."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 90,
+      "what_works": [
+        "Titles run 44-61 characters, meta descriptions 108-142 characters",
+        "Exactly one H1 per page on all 188 URLs, no heading level skips",
+        "Zero missing alt attributes and zero missing image dimensions across the crawl",
+        "Open Graph and Twitter cards complete with 1200x630 images",
+        "No mixed content, no generic anchor text patterns detected",
+        "Zero duplicate titles and zero duplicate descriptions"
+      ],
+      "findings": [
+        {
+          "title": "7 titles exceed 60 characters",
+          "severity": "Medium",
+          "description": "61 characters each on /tools/page/2..5/, /faq/, /price-index/ and /guides/canva-pro-pakistan-buying-checklist/. Truncation risk only, no ranking penalty.",
+          "recommendation": "Trim 2-3 characters each. On paginated titles drop '& Subscriptions' or the em dash."
+        },
+        {
+          "title": "First content image is lazy-loaded on every template",
+          "severity": "Medium",
+          "description": "loading=lazy is set on the first in-content image: /logos/chatgpt.small.webp on home and plan pages, /logos/canva.small.webp on category pages, /logos/cursor.small.webp on the blog post. 33 of 44 homepage images are lazy-loaded including the first.",
+          "recommendation": "Set loading=eager and fetchpriority=high on the first in-content image and keep lazy for the rest. LCP is currently text so this is insurance rather than an urgent fix."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 85,
+      "what_works": [
+        "Organization + WebSite on 188/188 pages",
+        "BreadcrumbList on 175 pages",
+        "CollectionPage with ItemList on 145 pages",
+        "SoftwareApplication on 119 plan pages",
+        "BlogPosting 22, Article 10, Blog 1, AboutPage 1, ProfilePage 1, WebPage 1",
+        "Zero invalid JSON-LD blocks across the entire crawl",
+        "Collection pages carry a SpeakableSpecification targeting h1 and the price context"
+      ],
+      "findings": [
+        {
+          "title": "Organization.sameAs is only two GitHub URLs",
+          "severity": "Medium",
+          "description": "sameAs contains only https://github.com/omiijutt120/aitoolspk and https://github.com/omiijutt120. For a brand whose value is 'trusted local seller', the entity graph is thin - the main reason AI readiness sits at 80 rather than 90.",
+          "recommendation": "Add every real, active owned profile: Facebook page, Instagram, TikTok, YouTube, LinkedIn, Google Business Profile, WhatsApp business link. Only add profiles that exist and are posted to; a dead link is worse than none."
+        },
+        {
+          "title": "SoftwareApplication lacks offers/price on collection pages",
+          "severity": "Medium",
+          "description": "The PKR price is visible text but not machine-readable. On a catalog where price is the product, that is the single most valuable structured-data gap.",
+          "recommendation": "Add Offer with price, priceCurrency PKR, availability and priceValidUntil to the SoftwareApplication or ItemList entries."
+        },
+        {
+          "title": "13 pages missing BreadcrumbList",
+          "severity": "Medium",
+          "description": "See Technical SEO. /, /categories/, /tools/ and page/2..5/, /blog/ and page/2..5/, /guides/.",
+          "recommendation": "Reuse the existing breadcrumb builder in those templates."
+        },
+        {
+          "title": "Deprecated HowTo markup",
+          "severity": "Low",
+          "description": "HowTo on /how-to-order/ earns no rich result since September 2023.",
+          "recommendation": "Remove it; keep the visible steps."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 85,
+      "what_works": [
+        "CLS 0.00 on every page measured",
+        "LCP equals FCP on every page - the largest paint is text, not an image",
+        "18-23 requests per page and 225-241 KB total transfer on mobile",
+        "HTML documents are 253-292 KB uncompressed but 13-32 KB on the wire",
+        "96/144 px WebP thumbnails generated at build time"
+      ],
+      "findings": [
+        {
+          "title": "Cold-cache TTFB of 3,120 ms",
+          "severity": "Medium",
+          "description": "Lab mobile run at 390x844, 4x CPU throttling, 1.6 Mbps / 150 ms: cold homepage TTFB 3,120 ms, FCP and LCP 5,120 ms. Warm repeats: TTFB 243 ms and 383 ms, LCP 2,624 ms and 1,548 ms. /plans/chatgpt/ TTFB 325 ms LCP 1,616 ms; blog post TTFB 404 ms LCP 1,352 ms.",
+          "recommendation": "This is a CDN cold miss. Raise the HTML edge TTL or pre-warm key URLs after deploy. Do not restructure the build until CrUX field data confirms a problem."
+        },
+        {
+          "title": "No field data connected",
+          "severity": "Medium",
+          "description": "PSI returned 'rate limit exceeded' on the keyless quota; CrUX needs an API key; the Search Console MCP is not authenticated. Every performance number in this audit is lab.",
+          "recommendation": "Add a Google API key for PSI/CrUX and authenticate GSC, then re-run the performance section against real users."
+        },
+        {
+          "title": "/price-index/ renders 108 rows as direct tbody children",
+          "severity": "Low",
+          "description": "A 108-row table at 292 KB is the heaviest page in the crawl. Layout cost only.",
+          "recommendation": "Virtualise or split by category if the row count grows."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 80,
+      "what_works": [
+        "All major AI crawlers explicitly allowed in robots.txt with the sitemap declared",
+        "llms.txt is 11 KB of structured navigation with honest caveats; llms-full.txt adds 23 KB",
+        "Answer-first headings, price tables and FAQ accordions give extractable passages",
+        "SpeakableSpecification on collection pages",
+        "Content is server-rendered in the static export - no JS needed to read it"
+      ],
+      "findings": [
+        {
+          "title": "Thin entity graph limits brand recognition by AI models",
+          "severity": "Medium",
+          "description": "Two GitHub sameAs links, no Google Business Profile, no social profiles, no Wikidata or Crunchbase presence. AI models resolve brands through corroborating mentions and profiles; there is little to corroborate.",
+          "recommendation": "Expand sameAs with real owned profiles and earn a handful of third-party mentions (directories, comparison sites, local press). Entity work is slow but compounding."
+        },
+        {
+          "title": "No machine-readable catalog index",
+          "severity": "Low",
+          "description": "/.well-known/ai-catalog.json and /ai-catalog.json both 404. For a catalog site, a structured product/price index is a natural fit.",
+          "recommendation": "Publish ai-catalog.json generated at build from data/catalog.json."
+        },
+        {
+          "title": "No measurement of actual AI citations",
+          "severity": "Medium",
+          "description": "The 80 is a readiness score. No query engine was connected, so no citation rate was observed for ChatGPT, Perplexity, Gemini or AI Overviews.",
+          "recommendation": "Log brand and three money queries monthly across Google, ChatGPT and Perplexity. Treat one answer as an anecdote, not a trend."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 92,
+      "what_works": [
+        "Zero missing alt attributes across 188 pages",
+        "Explicit width/height on images - no CLS contribution",
+        "WebP thumbnails at 96/144 px generated at build",
+        "1200x630 OG images present"
+      ],
+      "findings": [
+        {
+          "title": "First in-content image lazy-loaded on every template",
+          "severity": "Medium",
+          "description": "33 of 44 homepage images carry loading=lazy including the first in-content image.",
+          "recommendation": "Eager-load the first image with fetchpriority=high."
+        },
+        {
+          "title": "2 empty alt attributes on the sampled blog post",
+          "severity": "Low",
+          "description": "The blog post sample showed 6 images with 0 missing alt and 2 empty alt. Empty alt is correct for decorative images but should be a deliberate choice.",
+          "recommendation": "Confirm the two empty-alt images are decorative; otherwise describe them."
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1",
+        "items": [
+          "Decide the domain and 301 aitoolspk.com to aitoolspk.tech (30 min)",
+          "Or, if .com stays live: canonical + noindex + visible link on every .com page (2 h)",
+          "Verify both properties in Search Console (30 min)",
+          "Put Cloudflare free in front of GitHub Pages and add HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy (45 min)",
+          "Submit sitemap.xml in GSC and request indexing of the homepage and top 5 collection pages (15 min)"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-3",
+        "items": [
+          "Set the variant-page policy: promote ~20 high-demand /tool/ pages to indexable with unique copy and Offer schema (2-3 days)",
+          "Differentiate collection templates to under 25% shingle overlap (3-4 days)",
+          "Add BreadcrumbList to the 13 missing templates (3 h)",
+          "Trim 7 titles to 60 characters or fewer (30 min)",
+          "Expand Organization.sameAs with real owned profiles (2 h)",
+          "Eager-load the first in-content image on all templates (1 h)"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "Build first-hand proof: dated delivery screenshots, named outcomes, verification-methodology page (1 week)",
+          "Add Offer/price to SoftwareApplication on collection pages (1 day)",
+          "Remove deprecated HowTo from /how-to-order/ (20 min)",
+          "Add /.well-known/security.txt and optionally ai-catalog.json (30 min - 1 day)",
+          "Write 5 answer-first 1,500-2,000 word money-query pages linked from matching collections (2 weeks)",
+          "Earn links through local directories, genuine forum participation, a price-data digital-PR angle and AI-tool comparison listings (ongoing)",
+          "Connect a Google API key for PSI/CrUX and re-run performance with field data (20 min)"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "Weekly: GSC impressions/clicks/position for promoted variants and money queries; new Discovered-not-indexed URLs",
+          "Weekly: indexation count vs the 188 sitemap URLs",
+          "Monthly: re-run data/crawl.mjs and diff for new 404s, duplicate titles, missing canonicals and shingle overlap",
+          "Monthly: CrUX p75 LCP and INP on /, /plans/chatgpt/, /plans/canva/, /price-index/",
+          "Monthly: log brand SERP and AI answers across Google, ChatGPT and Perplexity; note whether .com still appears",
+          "Quarterly: re-run the full audit and compare health score and Phase 2 metrics",
+          "Quarterly: prune sameAs entries for inactive profiles"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/",
+    "data_dir": "data/",
+    "report": "FULL-AUDIT-REPORT.md",
+    "action_plan": "ACTION-PLAN.md"
+  }
+}

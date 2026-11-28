@@ -111,6 +111,13 @@
       "exclusions": [],
       "fairUsage": "Download allowances, AI credits and licensing rights must be confirmed for the actual access supplied before payment. Unrestricted commercial use is not promised. Follow the applicable asset license and project-use conditions.",
       "notes": [],
+      "referencePrice": {
+        "amount": 16.5,
+        "currency": "USD",
+        "interval": "month",
+        "url": "https://elements.envato.com/pricing",
+        "checkedAt": "2026-11-29"
+      },
       "plans": [{ "slug": "envato-elements", "months": 1, "price": 2000 }]
     },
     {

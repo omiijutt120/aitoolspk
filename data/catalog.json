@@ -17240,7 +17240,14 @@
     "fairUsage": "Download allowances, AI credits and licensing rights must be confirmed for the actual access supplied before payment. Unrestricted commercial use is not promised. Follow the applicable asset license and project-use conditions.",
     "notes": [],
     "variantGroup": "envato-elements",
-    "durationMonths": 1
+    "durationMonths": 1,
+    "referencePrice": {
+      "amount": 16.5,
+      "currency": "USD",
+      "interval": "month",
+      "url": "https://elements.envato.com/pricing",
+      "checkedAt": "2026-11-29"
+    }
   },
   {
     "id": "PK-F16DC8691525",

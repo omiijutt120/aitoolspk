@@ -38,6 +38,9 @@
     "catalog:quote-request": "node scripts/catalog/quote-request.mjs",
     "catalog:quote-apply": "node scripts/catalog/quote-apply.mjs",
     "seo:verification-queue": "node scripts/seo/build-product-verification-queue.mjs",
+    "catalog:segments": "node scripts/seo/segment-catalog.mjs",
+    "seo:editorial": "node scripts/seo/editorial-review.mjs",
+    "seo:scaffold-approvals": "node scripts/seo/scaffold-approvals.mjs",
     "seo:build-check": "npm run launch:check",
     "launch:check": "node scripts/verify-launch.mjs",
     "format": "prettier --write src scripts tests *.ts *.mjs README.md"

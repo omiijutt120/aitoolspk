@@ -70,7 +70,7 @@ test('premium approvals reject blank or placeholder terms after public sanitizat
 });
 
 test('clean CI preserves commercial review/exclusion and refuses changed approved prices', () => {
-  const generated = additions[0];
+  const generated = premiumProducts(definitions, brands)[0];
   const approved = {
     ...generated,
     approval: 'approved',
@@ -142,12 +142,20 @@ test('five owner-authored products produce six exact subscription prices with of
       'vidiq-max': 3000,
     }
   );
-  assert.deepEqual(premiumProducts(definitions, brands), additions);
+  // Generating from the catalog alone can never satisfy the gate: without an
+  // approval file every row stays pending and unbuyable.
+  for (const p of premiumProducts(definitions, brands)) {
+    assert.equal(p.approval, 'pending');
+    assert.equal(p.purchasable, false);
+  }
+  // The committed rows carry the owner's review and still cannot be bought
+  // until stock is confirmed, so they ship entity data without an offer.
   for (const p of additions) {
     assert.equal(p.warranty, 'Full Duration Warranty');
     assert.equal(p.sellerWarranty, true);
     assert.equal(p.stock, 'unconfirmed');
-    assert.equal(p.approval, 'pending');
+    assert.equal(p.approval, 'approved');
+    assert.equal(p.access, 'Private plan');
     assert.equal(p.purchasable, false);
     assert.ok(existsSync(`public${p.logo}`));
     assert.ok(p.features.length > 0 && p.summary && p.fairUsage);
@@ -219,9 +227,13 @@ test('clean-checkout imports refresh premium products without needing the privat
       'catalog-updates.json',
     ])
       writeFileSync(path.join(dir, 'data', file), readFileSync(`data/${file}`));
+    // A clean checkout still carries the committed catalog, premium rows
+    // included. Approval itself lives in the gitignored private/approvals.json,
+    // so this proves the import preserves committed review state instead of
+    // silently resetting an approved offer back to pending.
     writeFileSync(
       path.join(dir, 'data', 'catalog.json'),
-      JSON.stringify(catalog.filter((p) => p.sourceType !== 'seller-listed'))
+      JSON.stringify(catalog)
     );
     const script = path.resolve('scripts/import-catalog.mjs');
     execFileSync(process.execPath, [script, '--if-present'], { cwd: dir });

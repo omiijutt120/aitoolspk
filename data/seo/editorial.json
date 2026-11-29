@@ -1,1 +1,44 @@
-{}
+{
+  "PK-3A544D49E192": {
+    "reviewedAt": "2026-11-29",
+    "contentFingerprint": "58bcea6d38551d93b00e7d42163e57bfa7d825c79243b96a6cb3e49788648fc0",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-88634BE729D1": {
+    "reviewedAt": "2026-11-29",
+    "contentFingerprint": "119e7b94b1e69aa95e932c9afa981cde77856e4439fc08ad138ae75f0e6aad1f",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-9DE44490F3C2": {
+    "reviewedAt": "2026-11-29",
+    "contentFingerprint": "a5e572c6f1a87d60908f02bcc6433ec31f10ff6dcbf71f7eb20db71e41005477",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-D3836FD260EC": {
+    "reviewedAt": "2026-11-29",
+    "contentFingerprint": "56d7107e0c3f1f3a0776f2664a39e7ce69250318e2f90cb6b3a784614f6f0624",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-F16DC8691525": {
+    "reviewedAt": "2026-11-29",
+    "contentFingerprint": "d72b063f2b3e9a65f616be637c8d967881b622b711b1e146e8d091db7377015a",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-F627BFA4FCA0": {
+    "reviewedAt": "2026-11-29",
+    "contentFingerprint": "d7236c8f2326327379d5a31e8561ce0cdc47f2c3792f46a12acdd77044f21f52",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  }
+}

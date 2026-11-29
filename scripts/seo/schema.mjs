@@ -12,7 +12,8 @@
  * conformance suite and does not claim to be.
  */
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+const ISO_DATE =
+  /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
 
 /** Properties each type cannot ship without, and what shape they must take. */
 const REQUIRED = {
@@ -42,7 +43,15 @@ const REQUIRED = {
   },
   HowTo: { name: 'text', step: 'node-list' },
   HowToStep: { text: 'text' },
-  Product: { name: 'text', image: 'url-list', offers: 'node' },
+  /**
+   * `offers` is deliberately optional. An approved product whose stock or quote
+   * is not current still ships Product entity data (name, brand, sku, image) so
+   * search engines can resolve the entity, but it must not carry a price or
+   * availability claim. When an offer is present, the Offer rules below judge it.
+   */
+  Product: { name: 'text', image: 'url-list' },
+  Brand: { name: 'text' },
+  PropertyValue: { name: 'text', value: 'text' },
   SoftwareApplication: {
     name: 'text',
     applicationCategory: 'text',
@@ -136,18 +145,28 @@ export function validateSchemas(blocks, url) {
           continue;
         }
         if (shape === 'url' && !isAbsolute(value)) {
-          problems.push(`${at}: expected absolute URL, got ${JSON.stringify(value)}`);
+          problems.push(
+            `${at}: expected absolute URL, got ${JSON.stringify(value)}`
+          );
           continue;
         }
         if (shape === 'date' && !ISO_DATE.test(String(value))) {
-          problems.push(`${at}: expected ISO 8601 date, got ${JSON.stringify(value)}`);
+          problems.push(
+            `${at}: expected ISO 8601 date, got ${JSON.stringify(value)}`
+          );
           continue;
         }
         if (shape === 'number' && typeof value !== 'number') {
-          problems.push(`${at}: expected a number, got ${JSON.stringify(value)}`);
+          problems.push(
+            `${at}: expected a number, got ${JSON.stringify(value)}`
+          );
           continue;
         }
-        if (shape === 'node' && !isPlainObject(value) && !Array.isArray(value)) {
+        if (
+          shape === 'node' &&
+          !isPlainObject(value) &&
+          !Array.isArray(value)
+        ) {
           problems.push(`${at}: expected an object`);
           continue;
         }
@@ -210,7 +229,9 @@ export function validateSchemas(blocks, url) {
   blocks.forEach(collect);
   blocks.forEach((block, index) => {
     if (Array.isArray(block)) {
-      block.forEach((node, nodeIndex) => check(node, `block ${index}[${nodeIndex}]`));
+      block.forEach((node, nodeIndex) =>
+        check(node, `block ${index}[${nodeIndex}]`)
+      );
       return;
     }
     if (isPlainObject(block) && Array.isArray(block['@graph'])) {

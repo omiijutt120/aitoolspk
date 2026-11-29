@@ -60,13 +60,19 @@ const today =
     day: '2-digit',
   }).format(new Date());
 
-/** How many rows share this exact description — a repeated blurb is boilerplate. */
-const descriptionCounts = new Map();
-for (const p of catalog)
-  descriptionCounts.set(
-    p.description ?? '',
-    (descriptionCounts.get(p.description ?? '') ?? 0) + 1
-  );
+/**
+ * Descriptions shared across *different products* are boilerplate. The same
+ * product sold in two durations (Midjourney Standard, 1 month and 3 months)
+ * legitimately carries one description, so those rows are not a repeat.
+ */
+const descriptionOwners = new Map();
+for (const p of catalog) {
+  const key = p.description ?? '';
+  if (!descriptionOwners.has(key)) descriptionOwners.set(key, new Set());
+  descriptionOwners.get(key).add(`${p.brandSlug}|${p.name}`);
+}
+const descriptionRepeats = (p) =>
+  (descriptionOwners.get(p.description ?? '')?.size ?? 0) > 1;
 
 /**
  * Reasons a row cannot honestly be reviewed as distinct, useful content.
@@ -79,9 +85,9 @@ function contentBlockers(p) {
     blockers.push(
       `description-too-short(${description.length}<${MIN_DESCRIPTION})`
     );
-  if ((descriptionCounts.get(p.description ?? '') ?? 0) > 1)
+  if (descriptionRepeats(p))
     blockers.push(
-      `description-repeated(${descriptionCounts.get(p.description ?? '')}x)`
+      `description-shared-with-another-product(${descriptionOwners.get(p.description ?? '')?.size ?? 0})`
     );
   const features = Array.isArray(p.features) ? p.features : [];
   if (features.length < MIN_FEATURES)

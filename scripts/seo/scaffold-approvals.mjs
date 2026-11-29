@@ -54,6 +54,7 @@ const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(`--${name}`);
 
 const premium = JSON.parse(readFileSync('data/premium-products.json', 'utf8'));
+const catalog = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
 
 const entries = [];
 for (const product of premium.products) {
@@ -71,17 +72,21 @@ for (const e of entries) console.log(`  ${e.id}  ${e.label}`);
 
 const skeleton = {};
 for (const e of entries) {
+  // The four public terms are already reviewed in data/premium-products.json and
+  // reach the catalog verbatim, so they are filled here. The five fields below
+  // them are owner facts and are left blank on purpose.
+  const row = catalog.find((p) => p.id === e.id) ?? {};
   skeleton[e.id] = {
     status: 'pending',
     authorizationEvidence: '',
     deliveryEvidence: '',
     reviewedAt: '',
     stockCheckedAt: '',
-    description: '',
-    warranty: '',
-    duration: '',
+    description: row.description ?? '',
+    warranty: row.warranty ?? '',
+    duration: row.duration ?? '',
     access: '',
-    renewal: '',
+    renewal: row.renewal ?? '',
   };
 }
 

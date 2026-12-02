@@ -36,6 +36,43 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return collections.map((c) => ({ slug: c.slug }));
 }
+// Per-collection snippet overrides (2026-11-30 SEO pack). Titles are base
+// titles; the layout appends " | AiToolsPk". Figures are the pages' own
+// seller quotes dated 2026-10-19 (Gemini 19-24 Oct), unverified.
+const collectionSeoOverrides: Record<
+  string,
+  { title: string; description: string; intro: string }
+> = {
+  chatgpt: {
+    title: 'ChatGPT Price in Pakistan: From PKR 29 (52 Plans Compared)',
+    description:
+      'ChatGPT in Pakistan: 52 seller quotes from PKR 29 to PKR 96,936 (typical PKR 4,001). Cheapest 1-month plan PKR 112 — shared slot vs private, confirm before paying.',
+    intro:
+      'ChatGPT quotes in Pakistan start at PKR 29 across 52 listed plans — typically PKR 4,001 — but the PKR 29 listing has no stated term; the cheapest real 1-month plan is PKR 112, and the dearest is PKR 96,936 for ChatGPT Pro $500 (1 month). Every figure is a seller quote from 19 October 2026, still awaiting commercial verification — confirm duration, access and warranty on WhatsApp before paying.',
+  },
+  netflix: {
+    title: 'Netflix Price in Pakistan: Rs 250 Official vs PKR 400 Seller Quotes',
+    description:
+      'Netflix in Pakistan costs Rs 250–Rs 1,100/month officially. Seller quotes start at PKR 400 for 1 month (typical PKR 895) — shared slot vs private, confirm before paying.',
+    intro:
+      "Netflix's own Pakistan plans start at Rs 250/month (Rs 250–Rs 1,100). Reseller quotes listed here start at PKR 400 for 1 month — typically PKR 895, up to PKR 4,676 for 6 months — because most are shared slots, not your own membership. Every figure is a seller quote from 19 October 2026, still awaiting commercial verification — confirm access, duration and warranty on WhatsApp before paying.",
+  },
+  canva: {
+    title: 'Canva Price in Pakistan: From PKR 14 (13 Plans Compared)',
+    description:
+      'Canva in Pakistan: 13 seller quotes from PKR 14 to PKR 20,928 (typical PKR 675). Cheapest 1-month plan PKR 72 — shared slot vs edu, confirm before paying.',
+    intro:
+      'Canva quotes in Pakistan start at PKR 14 across 13 listed plans — typically PKR 675 — but the PKR 14 listing is a 3-year edu slot; the cheapest real 1-month plan is PKR 72, and the dearest is PKR 20,928 for a 50-slot admin plan (12 months). Every figure is a seller quote from 19 October 2026, still awaiting commercial verification — confirm duration, access and warranty on WhatsApp before paying.',
+  },
+  gemini: {
+    title: 'Gemini Price in Pakistan: From PKR 419 (40 Plans Compared)',
+    description:
+      'Gemini in Pakistan: 40 seller quotes from PKR 419 to PKR 151,234 (typical PKR 29,111). Cheapest 1-month plan PKR 419 — shared slot vs bundle, confirm before paying.',
+    intro:
+      'Gemini quotes in Pakistan start at PKR 419 across 40 listed plans — typically PKR 29,111 — with the cheapest 1-month plan at PKR 419 and the dearest at PKR 151,234 for a 6-month Veo/Ultra bundle. The wide range is different products, not one plan at different prices. Every figure is a seller quote from 19–24 October 2026, still awaiting commercial verification — confirm duration, access and warranty on WhatsApp before paying.',
+  },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -45,6 +82,15 @@ export async function generateMetadata({
   const page = pageNumber(value);
   const collection = collections.find((c) => c.slug === slug);
   if (!collection) return {};
+  const override = page === 1 ? collectionSeoOverrides[slug] : undefined;
+  if (override) {
+    return metadata(
+      override.title,
+      override.description,
+      pagePath(`/plans/${slug}/`, page),
+      `/og/collections/${slug}.png`
+    );
+  }
   const name = collection.isApi ? 'API' : collection.brand;
   // The entertainment collections carry the only query cluster with real
   // Pakistani demand in the export (Netflix: 378 impressions across 62
@@ -188,7 +234,8 @@ export default async function PlansPage({
         <p>
           {c.isApi
             ? 'Every API offer, together. Search providers and compare credits, durations and access before choosing a plan.'
-            : `All ${c.brand} subscriptions and variants, together. Compare the exact duration, access and warranty before choosing your plan.`}
+            : (collectionSeoOverrides[slug]?.intro ??
+              `All ${c.brand} subscriptions and variants, together. Compare the exact duration, access and warranty before choosing your plan.`)}
         </p>
         {page === 1 && (
           <CollectionCostAnswer

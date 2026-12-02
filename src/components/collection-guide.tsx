@@ -206,11 +206,6 @@ export function CollectionGuide({
     ]
       .filter(Boolean)
       .join(', ') + '.';
-  const monthlySaving =
-    facts.monthly?.perMonth && facts.yearly?.perMonth
-      ? Math.round((1 - facts.yearly.perMonth / facts.monthly.perMonth) * 100)
-      : 0;
-
   const dataFacts = (
     <>
       <h2>Which {brand} listing is cheapest, and which is dearest?</h2>
@@ -246,8 +241,9 @@ export function CollectionGuide({
             <ListingRef plan={facts.yearly.plan} brand={brand} /> at{' '}
             {money(facts.yearly.plan.price)}, {quoted(facts.yearly.plan)}, about{' '}
             {money(facts.yearly.perMonth as number)} per 30 days.
-            {monthlySaving > 0 &&
-              ` That is roughly ${monthlySaving}% less per 30 days; most of that gap comes from the term length rather than from a better package.`}{' '}
+            {' '}Those two rows can be different packages, so their
+            per-30-day figures are shown separately rather than as a saving
+            percentage.{' '}
             When the monthly equivalent is close, the shorter term is usually
             the safer first purchase.
           </p>

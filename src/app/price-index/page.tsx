@@ -36,8 +36,8 @@ export const metadata = makeMetadata(
   // This is the largest impression row in the Search Console export and the
   // title never named the query. "Price index" is our internal name; people
   // type "AI tool prices in Pakistan" and the currency, so the title says that.
-  `AI tool prices in Pakistan 2026: ${stats.tools} tools in PKR`,
-  `Every listed AI tool price in Pakistan: ${stats.tools} tools and ${stats.offers.toLocaleString('en-PK')} seller quotes, lowest quoted PKR figure, plan counts, durations and warranty labels.`,
+  `AI Tool Prices in Pakistan: ChatGPT from PKR 29, Canva from PKR 14`,
+  `Compare 108 AI tools in PKR: ChatGPT from PKR 29, Canva & CapCut from PKR 14, Netflix from PKR 400. 815 seller quotes, 19–24 Oct 2026 — confirm before paying.`,
   '/price-index/'
 );
 
@@ -131,10 +131,14 @@ export default function PriceIndex() {
         <p className="eyebrow">PRICE INDEX</p>
         <h1>Every listed price, one index.</h1>
         <p>
-          {stats.offers.toLocaleString('en-PK')} seller quotes across{' '}
-          {stats.tools} tools, gathered on one page. Each row starts with the
-          lowest listed PKR price, then shows how many plans that tool has,
-          which durations they cover and what warranty the seller attached.
+          AI tools in Pakistan start from PKR 4 in this index — Discord and
+          Telegram quotes — and 71 of the 108 tools have at least one listed
+          quote at or below PKR 1,000. Popular starting quotes: ChatGPT from
+          PKR 29 (52 plans), Canva and CapCut from PKR 14, Gemini from
+          PKR 419, Netflix from PKR 400. Every figure is a seller quote dated
+          19–24 October 2026, still awaiting commercial verification — use it
+          as a starting point, then confirm the exact package, duration and
+          warranty on WhatsApp before paying.
         </p>
       </div>
 

@@ -126,6 +126,54 @@ const originalGuides: Record<string, CollectionGuideContent> = {
       },
     ],
   },
+  grok: {
+    heading: 'Choose Grok access for your workload',
+    intro:
+      'Grok listings here carry different package labels — Super, Pre and Ultra among them — and different terms, from 6–7 days to 1 year. A label describes the listing, not an independently verified vendor entitlement, so compare your actual need with the exact offer instead of reading a package name as a feature guarantee.',
+    choose: [
+      'State which package label and term you need, and confirm the exact product ID — Super, Pre and Ultra listings are not interchangeable.',
+      'Check the access method and warranty on the exact row: the cheapest 1-month quote (PKR 9,720) is explicitly without warranty.',
+      'Compare like with like: a 6–7 day quote and a 1-month quote are different purchases, not the same plan at two prices.',
+    ],
+    questions: [
+      {
+        question: 'Does a Grok Super listing include the same access as Grok Ultra?',
+        answer:
+          'Not necessarily. The listings use different package labels, and a shared brand label does not establish identical or different entitlements. Ask the seller to confirm the exact access, allowance and term for your product ID in writing before paying.',
+      },
+      {
+        question: 'Is the typical PKR 1,802 quote a monthly price?',
+        answer:
+          'No. PKR 1,802 is the typical quote across all 11 listings, which include short 6–7 day terms. The cheapest stated 1-month quote is PKR 9,720 (median PKR 14,905 across 4 listings). A low figure usually means a shorter duration, so check the term before comparing prices.',
+      },
+      {
+        question: 'What is a shared slot, and what is seller warranty?',
+        answer:
+          'A shared slot is one seat on a plan the seller administers, so other people hold the same subscription; your access can end if the seller removes you. Seller warranty is a promise the seller makes, not the software vendor’s warranty. It covers a stated period and remedy only, and it does not make the offer an official vendor subscription.',
+      },
+      {
+        question: 'Does full seller warranty mean official vendor warranty?',
+        answer:
+          'No. An explicit AiToolsPk seller warranty is separate from the software company’s own terms. Check the actual coverage period, exclusions, start date and agreed remedy. A source label on a pending offer does not establish verified coverage or unlimited service — and note that one Grok listing here states no warranty at all, and two specify none.',
+      },
+      {
+        question: 'Grok ka plan lene se pehle kya confirm karna chahiye?',
+        answer:
+          'Exact plan ka product ID, package label (Super / Pre / Ultra), muddat, PKR price, access ka tareeqa aur warranty likhwa kar confirm karein. Sirf brand name ya Available label se tamam features confirm nahi hote. Password, OTP ya recovery code share na karein.',
+      },
+    ],
+    related: [
+      { label: 'ChatGPT plans', href: '/plans/chatgpt/' },
+      { label: 'AI chat tools', href: '/category/ai-chat/' },
+      {
+        label: 'Credits and duration guide',
+        href: '/guides/understanding-credits-and-plan-duration/',
+      },
+    ],
+    sources: [
+      { label: 'Grok overview', href: 'https://docs.x.ai/grok/overview' },
+    ],
+  },
   canva: {
     heading: 'Check Canva permissions as well as the price',
     intro:

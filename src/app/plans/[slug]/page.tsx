@@ -44,28 +44,28 @@ const collectionSeoOverrides: Record<
   { title: string; description: string; intro: string }
 > = {
   chatgpt: {
-    title: 'ChatGPT Price in Pakistan: From PKR 29 (52 Plans Compared)',
+    title: 'ChatGPT Price in Pakistan: PKR 29–96,936',
     description:
       'ChatGPT in Pakistan: 52 seller quotes from PKR 29 to PKR 96,936 (typical PKR 4,001). Cheapest 1-month PKR 112 — shared slot vs private, confirm before paying.',
     intro:
       'ChatGPT quotes in Pakistan start at PKR 29 across 52 listed plans — typically PKR 4,001 — but the PKR 29 listing has no stated term; the cheapest real 1-month plan is PKR 112, and the dearest is PKR 96,936 for ChatGPT Pro $500 (1 month). Every figure is a seller quote from 19 October 2026, still awaiting commercial verification — confirm duration, access and warranty on WhatsApp before paying.',
   },
   netflix: {
-    title: 'Netflix Price in Pakistan: Rs 250 Official vs PKR 400 Seller Quotes',
+    title: 'Netflix Price in Pakistan: From PKR 400',
     description:
       'Netflix in Pakistan costs Rs 250–Rs 1,100/month. Seller quotes start at PKR 400 for 1 month (typical PKR 895) — shared slot vs private, confirm before paying.',
     intro:
       "Netflix's own Pakistan plans start at Rs 250/month (Rs 250–Rs 1,100). Reseller quotes listed here start at PKR 400 for 1 month — typically PKR 895, up to PKR 4,676 for 6 months — because most are shared slots, not your own membership. Every figure is a seller quote from 19 October 2026, still awaiting commercial verification — confirm access, duration and warranty on WhatsApp before paying.",
   },
   canva: {
-    title: 'Canva Price in Pakistan: From PKR 14 (13 Plans Compared)',
+    title: 'Canva Plans in Pakistan: 1 Month from PKR 72',
     description:
       'Canva in Pakistan: 13 seller quotes from PKR 14 to PKR 20,928 (typical PKR 675). Cheapest 1-month plan PKR 72 — shared slot vs edu, confirm before paying.',
     intro:
       'Canva quotes in Pakistan start at PKR 14 across 13 listed plans — typically PKR 675 — but the PKR 14 listing is a 3-year edu slot; the cheapest real 1-month plan is PKR 72, and the dearest is PKR 20,928 for a 50-slot admin plan (12 months). Every figure is a seller quote from 19 October 2026, still awaiting commercial verification — confirm duration, access and warranty on WhatsApp before paying.',
   },
   gemini: {
-    title: 'Gemini Price in Pakistan: From PKR 419 (40 Plans Compared)',
+    title: 'Gemini Price in Pakistan: From PKR 419',
     description:
       'Gemini in Pakistan: 40 seller quotes from PKR 419 to PKR 151,234 (typical PKR 29,111). Cheapest 1-month PKR 419 — shared slot vs bundle, confirm before paying.',
     intro:

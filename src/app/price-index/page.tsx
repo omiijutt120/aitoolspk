@@ -36,7 +36,7 @@ export const metadata = makeMetadata(
   // This is the largest impression row in the Search Console export and the
   // title never named the query. "Price index" is our internal name; people
   // type "AI tool prices in Pakistan" and the currency, so the title says that.
-  `AI Tool Prices in Pakistan: ChatGPT from PKR 29, Canva from PKR 14`,
+  `AI Tool Prices in Pakistan: 108 Tools in PKR`,
   `Compare 108 AI tools in PKR: ChatGPT from PKR 29, Canva & CapCut from PKR 14, Netflix from PKR 400. 815 seller quotes, 19–24 Oct 2026 — confirm before paying.`,
   '/price-index/'
 );

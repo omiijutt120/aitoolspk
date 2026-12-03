@@ -10,6 +10,7 @@ import {
 import { inspectHtml } from '../scripts/seo/html.mjs';
 import {
   contentFingerprint,
+  productSearchCopy,
   publicationDecision,
 } from '../src/lib/seo-publication.mjs';
 import { collectionSlug } from '../src/lib/catalog-identity.mjs';
@@ -240,4 +241,20 @@ test('review CSV preserves quotes/newlines and prevents spreadsheet formula exec
   );
   assert.ok(result.includes('"\'=SUM(1,2)"'));
   assert.ok(result.includes('"line1\n""line2"""'));
+});
+
+test('product search copy targets Pakistan price intent without inventing terms', () => {
+  const copy = productSearchCopy({
+    ...approved(),
+    name: '🔥 ChatGPT Plus VIP Pro 30D (20D warranty)',
+    approval: 'pending',
+    summary: '',
+  });
+  assert.equal(
+    copy.title,
+    'ChatGPT Plus VIP Pro 30D (20D warranty) Price in Pakistan — 1 month'
+  );
+  assert.match(copy.description, /price in Pakistan/);
+  assert.match(copy.description, /Listed seller quote/);
+  assert.doesNotMatch(copy.description, /Seller warranty/);
 });

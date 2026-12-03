@@ -99,13 +99,18 @@ export function publicationDecision(product, review = {}, now = new Date()) {
 
 /** Draft metadata never changes price, approval, plan terms or canonical identity. */
 export function productSearchCopy(product) {
+  const cleanName = product.name
+    .split(' – ')[0]
+    .replace(/[^\p{L}\p{N}+#&/().,'’ -]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const title = `${cleanName} Price in Pakistan — ${product.duration}`;
+  const description = product.summary
+    ? `${cleanName} price in Pakistan: ${money(product.price)} for ${product.duration}. Seller warranty for the purchased duration. Confirm on WhatsApp.`
+    : `${cleanName} price in Pakistan: ${money(product.price)} for ${product.duration}. ${product.approval === 'approved' ? 'Read exact access and warranty terms.' : 'Listed seller quote; confirm current price, access and availability on WhatsApp.'}`;
   return {
-    title: product.sellerWarranty
-      ? `${product.name.split(' – ')[0]} in Pakistan — ${product.duration}`
-      : `${product.name} — ${money(product.price)}`,
-    description: product.summary
-      ? `${product.name.split(' – ')[0]} subscription in Pakistan: ${money(product.price)} for ${product.duration}. Seller warranty for the purchased duration. Confirm on WhatsApp.`
-      : `${product.name}. Listed price ${money(product.price)}. Duration: ${product.duration}. ${product.approval === 'approved' ? 'Read exact access and warranty terms.' : 'Pending verification; confirm availability on WhatsApp.'}`,
+    title,
+    description,
     h1: product.name,
   };
 }

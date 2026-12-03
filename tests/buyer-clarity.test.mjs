@@ -12,4 +12,12 @@ test('ChatGPT comparison disclosure is scoped to its first collection page', () 
   assert.match(source, /Stock availability does not confirm/);
   assert.match(source, /href="\/how-to-order\/"/);
   assert.match(source, /href="\/refund-policy\/"/);
+  assert.doesNotMatch(source, /what ChatGPT Plus costs in Pakistan/);
+});
+
+test('blog examples do not compete as the commercial price page', () => {
+  const source = readFileSync('src/app/blog/[slug]/page.tsx', 'utf8');
+  assert.match(source, /Catalog examples from the \{collection\.brand\} collection/);
+  assert.match(source, /\{collection\.brand\} plans in Pakistan/);
+  assert.doesNotMatch(source, /plans and listed PKR prices/);
 });

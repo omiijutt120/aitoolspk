@@ -300,7 +300,7 @@ export default function PriceIndex() {
         {priorityRows.map((row) => (
           <li key={row.slug}>
             <Link href={`/plans/${row.slug}/`} prefetch={false}>
-              {row.isApi ? 'API plans' : row.brand}
+              {row.isApi ? 'API plans' : `${row.brand} plans`}
             </Link>{' '}
             <span>
               from {money(row.from)} · {row.count}{' '}

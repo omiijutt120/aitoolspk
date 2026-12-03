@@ -141,7 +141,7 @@ export default async function BlogArticle({ params }: Props) {
                     {s.heading}
                   </a>
                 ))}
-                <a href="#plans">Plans & PKR details</a>
+                <a href="#plans">Catalog examples</a>
                 <a href="#questions">Common questions</a>
                 <a href="#sources">Sources & review</a>
               </nav>
@@ -186,14 +186,17 @@ export default async function BlogArticle({ params }: Props) {
                 </section>
               ))}
               <section id="plans">
-                <h2>{collection.brand} plans and listed PKR prices</h2>
+                <h2>Catalog examples from the {collection.brand} collection</h2>
                 <p>
                   The catalog contains {plans.length}{' '}
                   {plans.length === 1 ? 'variant' : 'variants'} in this
-                  collection. These are seller-listed package details, separate
-                  from the vendor capabilities described above. Confirm the
-                  current quote, legitimate delivery method and required
-                  features before ordering.
+                  collection. The examples below illustrate the terms discussed
+                  above; the full comparison belongs on the{' '}
+                  <Link href={`/plans/${post.collection}/`} prefetch={false}>
+                    {collection.brand} plans in Pakistan
+                  </Link>{' '}
+                  collection page. Confirm the current quote, legitimate
+                  delivery method and required features before ordering.
                 </p>
                 <div className="blog-plan-samples">
                   {samplePlans.map((plan) => (

@@ -296,7 +296,7 @@ export default async function PlansPage({
             costs in Pakistan, and why two quotes for the same duration can
             still differ - read{' '}
             <Link href="/blog/chatgpt-plus-kitne-ka-hai-pakistan/">
-              what ChatGPT Plus costs in Pakistan
+              the Roman-Urdu guide to reading those quotes
             </Link>
             .
           </p>

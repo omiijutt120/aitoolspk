@@ -190,7 +190,10 @@ test('pending premium and legacy offers stay out of indexing and purchase-rich s
   const samples = [
     catalog[0],
     ...catalog.filter(
-      (p) => 'sourceType' in p && p.sourceType === 'seller-listed'
+      (p) =>
+        'sourceType' in p &&
+        p.sourceType === 'seller-listed' &&
+        p.approval !== 'approved'
     ),
   ];
   for (const product of samples) {

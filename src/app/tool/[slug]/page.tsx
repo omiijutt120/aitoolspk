@@ -288,10 +288,6 @@ export default async function ProductDetail({
                   <dt>Warranty</dt>
                   <dd>{p.warranty}</dd>
                 </div>
-                <div>
-                  <dt>Product ID</dt>
-                  <dd>{p.id}</dd>
-                </div>
                 {p.credits && (
                   <div>
                     <dt>Listed credits / tokens</dt>

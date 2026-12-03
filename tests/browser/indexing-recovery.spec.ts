@@ -140,15 +140,18 @@ test('price index separates seller approval from stock and stale quote freshness
   page,
 }) => {
   await page.goto('/price-index/');
-  await expect(page.locator('main')).toContainText('809 are awaiting commercial verification');
-  await expect(page.locator('main')).toContainText('815 have quotes older than seven days');
+  await expect(page.locator('main')).toContainText('698 are awaiting commercial verification');
+  await expect(page.locator('main')).toContainText('704 have quotes older than seven days');
   const telegram = page.locator('table').last().getByRole('row').filter({
     hasText: 'Telegram',
   });
-  await expect(telegram).toContainText('20 pending verification');
-  await expect(telegram).toContainText('20 quotes need refresh');
+  await expect(telegram).toContainText('17 pending verification');
+  await expect(telegram).toContainText('17 quotes need refresh');
   await page.goto('/plans/chatgpt/');
-  const card = page.locator('.product-card').first();
+  const card = page
+    .locator('.product-card')
+    .filter({ hasText: 'Pending verification' })
+    .first();
   await expect(card.locator('.stock-badge')).toHaveText('Pending verification');
   await expect(card.locator('.buy-button')).toContainText('Check availability');
 });

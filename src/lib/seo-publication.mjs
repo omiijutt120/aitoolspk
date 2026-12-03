@@ -100,11 +100,11 @@ export function publicationDecision(product, review = {}, now = new Date()) {
 /** Draft metadata never changes price, approval, plan terms or canonical identity. */
 export function productSearchCopy(product) {
   const cleanName = product.name
-    .split(' – ')[0]
+    .replace(/[–—]/gu, '-')
     .replace(/[^\p{L}\p{N}+#&/().,'’ -]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  const title = `${cleanName} Price in Pakistan — ${product.duration}`;
+  const title = `${cleanName} Price in Pakistan — ${product.duration}, ${money(product.price)}`;
   const description = product.summary
     ? `${cleanName} price in Pakistan: ${money(product.price)} for ${product.duration}. Seller warranty for the purchased duration. Confirm on WhatsApp.`
     : `${cleanName} price in Pakistan: ${money(product.price)} for ${product.duration}. ${product.approval === 'approved' ? 'Read exact access and warranty terms.' : 'Listed seller quote; confirm current price, access and availability on WhatsApp.'}`;

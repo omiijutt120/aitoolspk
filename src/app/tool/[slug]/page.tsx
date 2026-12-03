@@ -420,7 +420,9 @@ export default async function ProductDetail({
                   ],
                 }
               : {}),
-            ...(p.logo ? { image: `${origin}${p.logo}` } : {}),
+            image: p.logo
+              ? `${origin}${p.logo}`
+              : `${origin}/og/collections/${p.brandSlug}.png`,
             ...(publication.offerSchemaEligible
               ? {
                   offers: {
@@ -432,7 +434,11 @@ export default async function ProductDetail({
                       .toISOString()
                       .slice(0, 10),
                     availability: 'https://schema.org/InStock',
-                    seller: { '@type': 'Organization', name: 'AiToolsPk' },
+                    seller: {
+                      '@type': 'Organization',
+                      name: 'AiToolsPk',
+                      url: origin,
+                    },
                   },
                 }
               : {}),

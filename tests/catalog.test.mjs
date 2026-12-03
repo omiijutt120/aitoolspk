@@ -80,7 +80,19 @@ test('owner-confirmed inventory survives imports without approving unverified of
   assert.equal(Object.keys(inventory).length, originalCatalog.length);
   for (const p of originalCatalog) {
     assert.equal(p.stock, inventory[p.id].stock);
-    assert.equal(whatsappIntent(p), 'confirm');
+    const today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Karachi',
+    }).format(new Date());
+    const fresh =
+      p.date <= today &&
+      Date.parse(today) - Date.parse(p.date) <= 7 * 86400000;
+    const expected =
+      p.approval === 'approved' && fresh
+        ? p.stock === 'in-stock'
+          ? 'order'
+          : 'restock'
+        : 'confirm';
+    assert.equal(whatsappIntent(p), expected);
   }
   const row = { ...sample, AvailableStock: '0', ListingStatus: 'Out of stock' };
   const original = normalize(row);

@@ -122,9 +122,12 @@ test('legacy records retain the reviewed baseline after term-parser corrections'
   // 2 November: 2 display-name corrections on /plans/x (leaked internal
   // "(can be monetized)" note stripped). Prices, identities, slugs, quote
   // dates and approval states stayed unchanged.
+  // 4 December: owner-confirmed approval wave for 111 access-specified,
+  // non-risk offers (approval, quote date, warranty label, renewal and
+  // description updated; prices, identities and slugs unchanged).
   assert.equal(
     createHash('sha256').update(JSON.stringify(unchanged)).digest('hex'),
-    '61c45ba6edb66f08318d5cc7d875c94ffc3fe3a217d5160a6343d0a8f733a9c9'
+    'd8e1601c5795f6876c1ecee7386bbbc8b35ebf1de95dd2f94a8aceadf632649c'
   );
 });
 

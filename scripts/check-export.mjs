@@ -183,16 +183,28 @@ function walk(dir) {
         }
         if (/"@type"\s*:\s*"(?:AggregateRating|Review)"/.test(match[1]))
           throw new Error(`Unverified review/rating schema: ${file}`);
-        // No listing is approved, so the site publishes no price, offer or
-        // rating markup anywhere - the collection node says so in a comment.
-        // This gate holds that policy: adding `offers.price` without a source
-        // would put an unverified figure into structured data.
+        // Offer markup is allowed only for a product whose publication
+        // decision is offer-schema eligible (approved, fresh and buyable),
+        // and the structured price must match the catalog price exactly.
         if (
           /"(?:offers|price|priceCurrency|priceValidUntil|availability)"\s*:/.test(
             match[1]
           )
-        )
-          throw new Error(`Unverified price/offer schema: ${file}`);
+        ) {
+          const slug = pagePath.match(/^\/tool\/([^/]+)\//)?.[1];
+          const product = catalog.find((p) => p.slug === slug);
+          const decision = product
+            ? publicationDecision(product, editorial[product.id])
+            : null;
+          const offer = schema.offers;
+          if (
+            !decision?.offerSchemaEligible ||
+            !offer ||
+            offer.price !== product.price ||
+            offer.priceCurrency !== 'PKR'
+          )
+            throw new Error(`Unverified price/offer schema: ${file}`);
+        }
         structuredDataBlocks++;
       }
       for (const match of html.matchAll(/<a\b([^>]+)>/g)) {

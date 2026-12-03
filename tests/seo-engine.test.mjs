@@ -250,9 +250,9 @@ test('product search copy targets Pakistan price intent without inventing terms'
     approval: 'pending',
     summary: '',
   });
-  assert.equal(
+  assert.match(
     copy.title,
-    'ChatGPT Plus VIP Pro 30D (20D warranty) Price in Pakistan — 1 month'
+    /^ChatGPT Plus VIP Pro 30D \(20D warranty\) Price in Pakistan — 1 month, PKR /
   );
   assert.match(copy.description, /price in Pakistan/);
   assert.match(copy.description, /Listed seller quote/);

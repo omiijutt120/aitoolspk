@@ -10,7 +10,7 @@ test('Gemini 18-month filter shows one updated plan and its exact WhatsApp detai
   await expect(cards).toContainText('PKR 1,200');
   await expect(cards).toContainText('Full seller warranty (18 months)');
   const buy = cards.getByRole('link', { name: /^Buy Now:/ });
-  await expect(cards.locator('.stock-badge')).toHaveText('Pending verification');
+  await expect(cards.locator('.stock-badge')).toHaveText('Quote needs refresh');
   const href = await buy.getAttribute('href');
   expect(href).toBeTruthy();
   const url = new URL(href!);

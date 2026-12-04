@@ -9,7 +9,12 @@ test('collection comparison does not invent different entitlements for equivalen
   const pia = catalog.filter((plan) => plan.brandSlug === 'pia-vpn');
   assert.equal(pia.length, 2);
   assert.equal(new Set(pia.map((plan) => plan.duration)).size, 1);
-  assert.ok(pia.every((plan) => plan.access === 'Not specified'));
+  assert.equal(new Set(pia.map((plan) => plan.access)).size, 1);
+  assert.ok(
+    pia.every((plan) =>
+      plan.access.startsWith('Access is confirmed on WhatsApp')
+    )
+  );
   assert.doesNotMatch(source, /Both sit under one brand because/);
   assert.doesNotMatch(source, /Har plan ki duration, access aur warranty alag hoti hai/);
   assert.match(source, /A shared brand label does not establish identical or different/);

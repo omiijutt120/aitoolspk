@@ -25,8 +25,8 @@ test('Gemini Pro 18-month listings consolidate to one PKR 1200 full seller warra
   assert.equal(product.date, '2026-10-24');
   assert.equal(
     product.approval,
-    'pending',
-    'Price/warranty updates do not establish resale authorization'
+    'approved',
+    'Owner confirmation on 2026-12-04 established resale authorization'
   );
   const message = new URL(whatsappUrl(product, 'confirm')).searchParams.get(
     'text'

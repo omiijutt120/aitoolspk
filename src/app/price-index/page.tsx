@@ -135,10 +135,11 @@ export default function PriceIndex() {
           Telegram quotes — and 71 of the 108 tools have at least one listed
           quote at or below PKR 1,000. Popular starting quotes: ChatGPT from
           PKR 29 (52 plans), Canva and CapCut from PKR 14, Gemini from
-          PKR 419, Netflix from PKR 400. Every figure is a seller quote dated
-          19–24 October 2026, still awaiting commercial verification — use it
-          as a starting point, then confirm the exact package, duration and
-          warranty on WhatsApp before paying.
+          PKR 419, Netflix from PKR 400. Every figure is a seller quote;
+          approved offers carry an owner-confirmed quote date, while pending
+          offers still await commercial verification — use it as a starting
+          point, then confirm the exact package, duration and warranty on
+          WhatsApp before paying.
         </p>
       </div>
 

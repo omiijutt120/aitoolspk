@@ -89,10 +89,8 @@ test('affected collection guides fit mobile, tablet and desktop without changing
   expect(railway).not.toBeNull();
   expect(railway![1] >= '2026-10-27').toBe(true);
   expect(sitemap).not.toContain('?category=');
-  await page
-    .getByRole('link', { name: 'View Details', exact: true })
-    .first()
-    .click();
+  const pendingProduct = catalog.find((p) => p.approval === 'pending')!;
+  await page.goto(`/tool/${pendingProduct.slug}/`);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     'content',
     /noindex/
@@ -103,20 +101,12 @@ test('hyphenated catalog terms reach product pages and the exact WhatsApp enquir
   page,
 }) => {
   for (const [name, duration, warranty] of [
-    [
-      'Galaxy Play VIP 30-day full warranty',
-      '30 days',
-      'full warranty (listed; unverified)',
-    ],
-    [
-      'Youku VIP 30-day full warranty',
-      '30 days',
-      'full warranty (listed; unverified)',
-    ],
+    ['Galaxy Play VIP 30-day full warranty', '30 days', 'full warranty'],
+    ['Youku VIP 30-day full warranty', '30 days', 'full warranty'],
     [
       'Redeem Apple Music Individual 5 months with 1-day warranty',
       '5 months',
-      '1-day warranty (listed; unverified)',
+      '1-day warranty',
     ],
   ]) {
     const product = catalog.find((p) => p.name === name)!;
@@ -131,7 +121,7 @@ test('hyphenated catalog terms reach product pages and the exact WhatsApp enquir
     await expect(page.locator('main')).toContainText(warranty);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
-      /noindex/
+      /index, follow/
     );
   }
 });
@@ -140,13 +130,13 @@ test('price index separates seller approval from stock and stale quote freshness
   page,
 }) => {
   await page.goto('/price-index/');
-  await expect(page.locator('main')).toContainText('698 are awaiting commercial verification');
-  await expect(page.locator('main')).toContainText('704 have quotes older than seven days');
+  await expect(page.locator('main')).toContainText('150 are awaiting commercial verification');
+  await expect(page.locator('main')).toContainText('157 have quotes older than seven days');
   const telegram = page.locator('table').last().getByRole('row').filter({
     hasText: 'Telegram',
   });
-  await expect(telegram).toContainText('17 pending verification');
-  await expect(telegram).toContainText('17 quotes need refresh');
+  await expect(telegram).toContainText('1 pending verification');
+  await expect(telegram).toContainText('1 quotes need refresh');
   await page.goto('/plans/chatgpt/');
   const card = page
     .locator('.product-card')

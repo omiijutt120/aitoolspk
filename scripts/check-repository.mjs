@@ -5,7 +5,7 @@ import path from 'node:path';
 const git = (args, extra = {}) =>
   execFileSync('git', args, {
     encoding: 'utf8',
-    maxBuffer: 32 * 1024 * 1024,
+    maxBuffer: 256 * 1024 * 1024,
     ...extra,
   });
 const tracked = git(['ls-files', '-z']).split('\0').filter(Boolean);

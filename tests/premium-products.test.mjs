@@ -126,9 +126,13 @@ test('legacy records retain the reviewed baseline after term-parser corrections'
   // duration-specified non-risk offers, then 20 duration/type-derivable
   // offers (approval, quote date, duration/type, warranty label, access,
   // renewal and description updated; prices, identities and slugs unchanged).
+  // 4 December (Wave 4): 32 owner-attested risk-flagged subscription offers
+  // approved with risk resolved on the recorded owner attestation (approval,
+  // quote date, warranty label, access, renewal and description updated;
+  // prices, identities and slugs unchanged).
   assert.equal(
     createHash('sha256').update(JSON.stringify(unchanged)).digest('hex'),
-    '0b8399cf1c77c80da04314e4d8e27b86a98d52ff2007c4046e1b1f10ea6cef1f'
+    'eac61fdc79c424351a71cf6e45db0c09ad4c5dde808398e198ef8040ec916186'
   );
 });
 

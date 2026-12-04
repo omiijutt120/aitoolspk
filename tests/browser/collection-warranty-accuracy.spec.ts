@@ -10,7 +10,7 @@ for (const slug of ['netflix', 'adobe', 'buzzy-ai']) {
     await expect(summary).toContainText('A label alone does not establish a coverage period or verified remedy.');
     await expect(summary).not.toContainText('rows state a seller warranty period');
     if (slug === 'netflix') {
-      await expect(summary).toContainText('4 of 5 rows carry a seller warranty label, 1 has no specified warranty label.');
+      await expect(summary).toContainText('4 of 5 rows carry a seller warranty label, 1 states none.');
     }
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://aitoolspk.tech/plans/${slug}/`);
   });

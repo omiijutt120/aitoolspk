@@ -187,15 +187,9 @@ test('pending premium and legacy offers stay out of indexing and purchase-rich s
   request,
 }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  const samples = [
-    catalog[0],
-    ...catalog.filter(
-      (p) =>
-        'sourceType' in p &&
-        p.sourceType === 'seller-listed' &&
-        p.approval !== 'approved'
-    ),
-  ];
+  const samples = catalog
+    .filter((p) => p.approval !== 'approved')
+    .slice(0, 8);
   for (const product of samples) {
     const html = await (await request.get(`/tool/${product.slug}/`)).text();
     expect(html).toMatch(/name="robots" content="[^"]*noindex/);

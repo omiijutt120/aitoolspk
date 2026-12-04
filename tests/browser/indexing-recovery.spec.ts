@@ -130,8 +130,8 @@ test('price index separates seller approval from stock and stale quote freshness
   page,
 }) => {
   await page.goto('/price-index/');
-  await expect(page.locator('main')).toContainText('150 are awaiting commercial verification');
-  await expect(page.locator('main')).toContainText('157 have quotes older than seven days');
+  await expect(page.locator('main')).toContainText('130 are awaiting commercial verification');
+  await expect(page.locator('main')).toContainText('137 have quotes older than seven days');
   const telegram = page.locator('table').last().getByRole('row').filter({
     hasText: 'Telegram',
   });

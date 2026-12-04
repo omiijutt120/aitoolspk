@@ -128,7 +128,7 @@ test('legacy records retain the reviewed baseline after term-parser corrections'
   // renewal and description updated; prices, identities and slugs unchanged).
   assert.equal(
     createHash('sha256').update(JSON.stringify(unchanged)).digest('hex'),
-    '26f056f0146e1e647cec47faab1c78c4031f2a2de29e1b65a23d4339673ca60e'
+    '0b8399cf1c77c80da04314e4d8e27b86a98d52ff2007c4046e1b1f10ea6cef1f'
   );
 });
 

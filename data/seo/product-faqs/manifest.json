@@ -1,0 +1,138 @@
+{
+  "generatedAt": "2026-12-07",
+  "productCount": 817,
+  "shardSize": 40,
+  "shards": [
+    {
+      "file": "part-001.json",
+      "products": 40,
+      "firstId": "PK-0AC08606B5AC",
+      "lastId": "PK-5D7B35B2C014"
+    },
+    {
+      "file": "part-002.json",
+      "products": 40,
+      "firstId": "PK-C6633D885423",
+      "lastId": "PK-938CEBBAE50A"
+    },
+    {
+      "file": "part-003.json",
+      "products": 40,
+      "firstId": "PK-8931B2EF6D48",
+      "lastId": "PK-8D467AB88983"
+    },
+    {
+      "file": "part-004.json",
+      "products": 40,
+      "firstId": "PK-FB59A02CE8EF",
+      "lastId": "PK-6A27F271E682"
+    },
+    {
+      "file": "part-005.json",
+      "products": 40,
+      "firstId": "PK-B2BB9D939C8B",
+      "lastId": "PK-04BFB60CF812"
+    },
+    {
+      "file": "part-006.json",
+      "products": 40,
+      "firstId": "PK-4A02D0A66B6C",
+      "lastId": "PK-8028AA96E87B"
+    },
+    {
+      "file": "part-007.json",
+      "products": 40,
+      "firstId": "PK-9AD484AB59A7",
+      "lastId": "PK-D34E323E37EC"
+    },
+    {
+      "file": "part-008.json",
+      "products": 40,
+      "firstId": "PK-F3E3FD614103",
+      "lastId": "PK-C39ECB69FB8E"
+    },
+    {
+      "file": "part-009.json",
+      "products": 40,
+      "firstId": "PK-92B8FF18FA77",
+      "lastId": "PK-B4D52A9EA764"
+    },
+    {
+      "file": "part-010.json",
+      "products": 40,
+      "firstId": "PK-F0C148CB1747",
+      "lastId": "PK-7769C684852E"
+    },
+    {
+      "file": "part-011.json",
+      "products": 40,
+      "firstId": "PK-2A046477D921",
+      "lastId": "PK-5D790ACDE957"
+    },
+    {
+      "file": "part-012.json",
+      "products": 40,
+      "firstId": "PK-01009714D26A",
+      "lastId": "PK-FE9F483B886E"
+    },
+    {
+      "file": "part-013.json",
+      "products": 40,
+      "firstId": "PK-F28785AB7202",
+      "lastId": "PK-547CD73C4E6F"
+    },
+    {
+      "file": "part-014.json",
+      "products": 40,
+      "firstId": "PK-034E60072E37",
+      "lastId": "PK-8059B4628257"
+    },
+    {
+      "file": "part-015.json",
+      "products": 40,
+      "firstId": "PK-927666E07C33",
+      "lastId": "PK-0643C56DFEB2"
+    },
+    {
+      "file": "part-016.json",
+      "products": 40,
+      "firstId": "PK-1E4EC3BB5D11",
+      "lastId": "PK-558A1A94B361"
+    },
+    {
+      "file": "part-017.json",
+      "products": 40,
+      "firstId": "PK-CE79E1261ECB",
+      "lastId": "PK-B613E467CADC"
+    },
+    {
+      "file": "part-018.json",
+      "products": 40,
+      "firstId": "PK-0DF95413AE59",
+      "lastId": "PK-3699197F7A4D"
+    },
+    {
+      "file": "part-019.json",
+      "products": 40,
+      "firstId": "PK-6F0C09BA120D",
+      "lastId": "PK-042C8C38F8D2"
+    },
+    {
+      "file": "part-020.json",
+      "products": 40,
+      "firstId": "PK-966775656A4A",
+      "lastId": "PK-2CAAE35B7200"
+    },
+    {
+      "file": "part-021.json",
+      "products": 17,
+      "firstId": "PK-2DFC2CC916CE",
+      "lastId": "PK-F16DC8691525"
+    }
+  ],
+  "evidence": {
+    "note": "Template FAQs filled only from verified catalog fields (name, brand, price, duration, warranty, renewal, credits, access text, date, product ID, stock).",
+    "unverifiedRule": "Any fact not in the catalog is answered \"Not verified — confirm on WhatsApp before payment.\" and never invented.",
+    "confirmAnswers": 19804
+  }
+}

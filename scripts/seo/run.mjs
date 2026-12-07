@@ -322,9 +322,18 @@ if (['report', 'audit', 'validate'].includes(mode)) {
       errors.push(`${page.url}: indexability/sitemap disagreement`);
     if (!incoming.get(page.url)?.size && page.url !== `${ORIGIN}/`)
       errors.push(`${page.url}: orphan page`);
+    // Review / AggregateRating stay blocked: they would assert ratings this
+    // site has never collected. FAQPage is deliberately NOT blocked: since
+    // the per-product keyword/FAQ build (2026-12-07) approved product pages
+    // intentionally emit FAQPage JSON-LD for exactly the first 10 FAQs
+    // visible on the page (see src/app/tool/[slug]/page.tsx). It is valid
+    // schema.org markup for machine-readable Q&A (GEO/AEO); no FAQ
+    // rich-result display is claimed — Google no longer shows FAQ rich
+    // results for commercial sites — and the JSON-LD never lists more
+    // questions than the page visibly shows.
     if (
       page.schemaTypes.some((type) =>
-        ['Review', 'AggregateRating', 'FAQPage'].includes(type)
+        ['Review', 'AggregateRating'].includes(type)
       )
     )
       errors.push(`${page.url}: unsupported/unverified rich-result markup`);

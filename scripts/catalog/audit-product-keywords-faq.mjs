@@ -3,8 +3,9 @@
  *
  * User requirement: EVERY single product, without any mistakes.
  * Asserts per product (817/817 or exact failures):
- *  - product id present in both data/seo/product-keywords.json and
- *    data/seo/product-faqs.json (and no extra ids in either map)
+ *  - product id present in both sharded maps (data/seo/product-keywords/
+ *    and data/seo/product-faqs/, read via their manifests) and no extra
+ *    ids in either map
  *  - keywords >= 100 (and <= 130 cap), primary present, every keyword has a
  *    valid source label (GSC / RESEARCH / PATTERN / DERIVED); GSC entries
  *    carry the GSC position; RESEARCH entries are actually observed queries
@@ -26,14 +27,19 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { researchForBrand, researchQueries } from './product-keywords-faq.mjs';
+import {
+  loadFaqMap,
+  loadKeywordMap,
+  researchForBrand,
+  researchQueries,
+} from './product-keywords-faq.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const load = (p) => JSON.parse(readFileSync(path.join(ROOT, p), 'utf8'));
 
 const catalog = load('data/catalog.json');
-const keywordsFile = load('data/seo/product-keywords.json');
-const faqsFile = load('data/seo/product-faqs.json');
+const keywordsFile = loadKeywordMap();
+const faqsFile = loadFaqMap();
 const researchRaw = load('data/seo/research-queries.json');
 
 const VALID_SOURCES = new Set(['GSC', 'RESEARCH', 'PATTERN', 'DERIVED']);
@@ -95,11 +101,11 @@ const catalogIds = new Set(catalog.map((p) => p.id));
 
 if (catalog.length !== 817) fail('catalog', `expected 817 products, found ${catalog.length}`);
 for (const id of catalogIds) {
-  if (!kwIds.has(id)) fail(id, 'missing from product-keywords.json');
-  if (!faqIds.has(id)) fail(id, 'missing from product-faqs.json');
+  if (!kwIds.has(id)) fail(id, 'missing from product-keywords shards');
+  if (!faqIds.has(id)) fail(id, 'missing from product-faqs shards');
 }
-for (const id of kwIds) if (!catalogIds.has(id)) fail(id, 'extra id in product-keywords.json');
-for (const id of faqIds) if (!catalogIds.has(id)) fail(id, 'extra id in product-faqs.json');
+for (const id of kwIds) if (!catalogIds.has(id)) fail(id, 'extra id in product-keywords shards');
+for (const id of faqIds) if (!catalogIds.has(id)) fail(id, 'extra id in product-faqs shards');
 
 let researchKeywordTotal = 0;
 let researchPaaTotal = 0;

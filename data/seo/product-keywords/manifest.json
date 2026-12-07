@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-07",
+  "productCount": 817,
+  "shardSize": 80,
+  "shards": [
+    {
+      "file": "part-001.json",
+      "products": 80,
+      "firstId": "PK-0AC08606B5AC",
+      "lastId": "PK-938CEBBAE50A"
+    },
+    {
+      "file": "part-002.json",
+      "products": 80,
+      "firstId": "PK-8931B2EF6D48",
+      "lastId": "PK-6A27F271E682"
+    },
+    {
+      "file": "part-003.json",
+      "products": 80,
+      "firstId": "PK-B2BB9D939C8B",
+      "lastId": "PK-8028AA96E87B"
+    },
+    {
+      "file": "part-004.json",
+      "products": 80,
+      "firstId": "PK-9AD484AB59A7",
+      "lastId": "PK-C39ECB69FB8E"
+    },
+    {
+      "file": "part-005.json",
+      "products": 80,
+      "firstId": "PK-92B8FF18FA77",
+      "lastId": "PK-7769C684852E"
+    },
+    {
+      "file": "part-006.json",
+      "products": 80,
+      "firstId": "PK-2A046477D921",
+      "lastId": "PK-FE9F483B886E"
+    },
+    {
+      "file": "part-007.json",
+      "products": 80,
+      "firstId": "PK-F28785AB7202",
+      "lastId": "PK-8059B4628257"
+    },
+    {
+      "file": "part-008.json",
+      "products": 80,
+      "firstId": "PK-927666E07C33",
+      "lastId": "PK-558A1A94B361"
+    },
+    {
+      "file": "part-009.json",
+      "products": 80,
+      "firstId": "PK-CE79E1261ECB",
+      "lastId": "PK-3699197F7A4D"
+    },
+    {
+      "file": "part-010.json",
+      "products": 80,
+      "firstId": "PK-6F0C09BA120D",
+      "lastId": "PK-2CAAE35B7200"
+    },
+    {
+      "file": "part-011.json",
+      "products": 17,
+      "firstId": "PK-2DFC2CC916CE",
+      "lastId": "PK-F16DC8691525"
+    }
+  ],
+  "evidence": {
+    "gscExport": "Owner GSC Performance export 2026-12-04, window 2026-12-03 (75 impressions, 0 clicks).",
+    "gscQueries": 42,
+    "research": "Deep-research run aitoolspk-pakistan-search-queries-20261207-0930 (2026-12-07): live Google PAA for ChatGPT Plus, Gemini Advanced, Claude Pro, Netflix, Perplexity Pro; live autocomplete for ChatGPT Plus; live related searches; index page titles / FAQ headings for Spotify, YouTube, Canva, Adobe, CapCut, TradingView, Surfshark/VPN, ElevenLabs. RESEARCH-labelled keywords are those OBSERVED queries, applied to their product group. PATTERN rows from that report are NOT labelled RESEARCH.",
+    "competitorAnalysis": "Report section 16 (15 competitors: Ocean Computer, Pakera.pk, AmazonToolsBuy, Malik Data Centre, AI Tools Zone, SubBazaar.pk, King Motions, Sunday Product, Sasta.store, SubsCheap, Stakzey Hub, NexaTechCore, SadaPay blog, Sekho.com.pk, Whizi.io). Their ranked angles — shared vs private framing, PKR price in title, JazzCash/Easypaisa/WhatsApp ordering, no-credit-card guides, vs comparisons — are covered as PATTERN keywords and FAQ templates. No competitor prices or claims are copied; only our own catalog facts are used.",
+    "webCrossCheck": "2026-12-07 public search: competitor pages rank for \"{brand} price in Pakistan\", \"how to buy {brand} in Pakistan\", \"{brand} vs {brand} price in Pakistan\" and reseller WhatsApp/JazzCash ordering — the PATTERN shapes match real search behaviour. No volumes invented.",
+    "honestLimit": "Without a fresh 28-day GSC export or autocomplete/SERP checks, per-product ranking keywords cannot be proven. Only GSC-labelled keywords are evidence-backed; RESEARCH means the query was observed in real Pakistan search behaviour (live PAA/autocomplete/related or a ranking page title/FAQ heading) — it does not prove this site ranks for it; PATTERN is a proven shape applied to this product; DERIVED is combinatorial and carries no ranking claim. No evidence aitoolspk.tech ranks for any query (a different domain, aitoolspak.tech, appeared once in the research — not ours). Day 8 SERP analysis must verify the top collections.",
+    "volume": "UNKNOWN for every keyword — no volumes invented."
+  }
+}

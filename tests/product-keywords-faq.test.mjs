@@ -5,13 +5,17 @@ import { execFileSync } from 'node:child_process';
 import {
   buildKeywords,
   buildFaqs,
+  loadFaqMap,
+  loadKeywordMap,
   researchForBrand,
   CONFIRM,
 } from '../scripts/catalog/product-keywords-faq.mjs';
 
 const catalog = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
-const keywordsFile = JSON.parse(readFileSync('data/seo/product-keywords.json', 'utf8'));
-const faqsFile = JSON.parse(readFileSync('data/seo/product-faqs.json', 'utf8'));
+// Sharded maps (read via their manifests) — the old single 5.9 MB / 11.8 MB
+// files were deleted after they 413'd through the GitHub connector.
+const keywordsFile = loadKeywordMap();
+const faqsFile = loadFaqMap();
 const researchRaw = JSON.parse(readFileSync('data/seo/research-queries.json', 'utf8'));
 
 test('catalog is unchanged: 817 products, 717 approved / 98 needs-review / 2 excluded', () => {

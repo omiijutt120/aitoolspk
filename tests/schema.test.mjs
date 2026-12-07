@@ -125,3 +125,42 @@ test('accepts a SearchAction target written as an EntryPoint', () => {
   };
   assert.deepEqual(validateSchemas([website], URL), []);
 });
+
+test('accepts the FAQPage product pages emit (first 10 visible FAQs)', () => {
+  const faqPage = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is the price of ChatGPT Plus 1 month in Pakistan?',
+        acceptedAnswer: { '@type': 'Answer', text: 'The listed price is PKR 282 for 1 month.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I buy Netflix from Easypaisa?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The payment methods accepted for this offer are not stated in the listing.',
+        },
+      },
+    ],
+  };
+  assert.deepEqual(validateSchemas([faqPage], URL), []);
+});
+
+test('rejects a Question with no acceptedAnswer', () => {
+  const faqPage = {
+    '@type': 'FAQPage',
+    mainEntity: [{ '@type': 'Question', name: 'What is the price?' }],
+  };
+  const problems = validateSchemas([faqPage], URL);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /Question\)\.acceptedAnswer: missing/);
+});
+
+test('rejects an FAQPage with no questions', () => {
+  const problems = validateSchemas([{ '@type': 'FAQPage', mainEntity: [] }], URL);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /FAQPage\)\.mainEntity: empty list/);
+});

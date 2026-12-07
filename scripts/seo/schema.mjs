@@ -62,6 +62,11 @@ const REQUIRED = {
   BreadcrumbList: { itemListElement: 'node-list' },
   ItemList: { itemListElement: 'node-list' },
   ListItem: { position: 'number' },
+  /** FAQPage JSON-LD emitted for indexable product pages (first 10 visible
+   *  FAQs only — the JSON-LD must never list more than the page shows). */
+  FAQPage: { mainEntity: 'node-list' },
+  Question: { name: 'text', acceptedAnswer: 'node' },
+  Answer: { text: 'text' },
   Person: { name: 'text' },
   ImageObject: { url: 'url' },
   Country: { name: 'text' },

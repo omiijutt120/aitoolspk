@@ -17,6 +17,12 @@ import { collectionSlug } from '@/lib/collections';
 import inventory from '../../../../data/inventory.json';
 import { productPublication } from '@/lib/seo-editorial';
 import { productSearchCopy } from '@/lib/seo-publication.mjs';
+import {
+  productFaqsFor,
+  productFaqsVisible,
+  productKeywordsFor,
+  productPrimaryKeyword,
+} from '@/lib/product-keywords-faq';
 import { productLinkRel } from '@/lib/product-link';
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -61,6 +67,20 @@ export default async function ProductDetail({
     ? products
         .filter((v) => v.variantGroup === p.variantGroup)
         .sort((a, b) => (a.durationMonths || 0) - (b.durationMonths || 0))
+    : [];
+  // Per-product keyword + FAQ depth (2026-12-07). Data exists for every
+  // product, but FAQs render ONLY for indexable products: pending/noindex
+  // products keep no FAQ section and no FAQPage JSON-LD.
+  const faqs = publication.indexable ? productFaqsFor(p.id) : [];
+  const visibleFaqs = publication.indexable ? productFaqsVisible(p.id) : [];
+  const primaryKeyword = publication.indexable
+    ? productPrimaryKeyword(p.id)
+    : null;
+  const relatedSearches = publication.indexable
+    ? productKeywordsFor(p.id)
+        .filter((k) => k.source === 'PATTERN' && k.keyword !== primaryKeyword)
+        .slice(0, 3)
+        .map((k) => k.keyword)
     : [];
   return (
     <>
@@ -353,6 +373,31 @@ export default async function ProductDetail({
             )}
           </div>
         </div>
+        {faqs.length > 0 && (
+          <section
+            className="section border-t border-line"
+            aria-label="Frequently asked questions"
+          >
+            <div className="section-heading">
+              <h2>
+                {primaryKeyword
+                  ? `${primaryKeyword} — frequently asked questions`
+                  : `Frequently asked questions about ${p.name}`}
+              </h2>
+            </div>
+            {relatedSearches.length > 0 && (
+              <p>
+                People also search for {relatedSearches.join(', ')}.
+              </p>
+            )}
+            {faqs.map((faq, i) => (
+              <details key={faq.q} open={i < 10}>
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </section>
+        )}
         {related.length > 0 && (
           <section className="section border-t border-line">
             <div className="section-heading">
@@ -442,6 +487,19 @@ export default async function ProductDetail({
                   },
                 }
               : {}),
+          }}
+        />
+      )}
+      {publication.indexable && visibleFaqs.length > 0 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: visibleFaqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: { '@type': 'Answer', text: faq.a },
+            })),
           }}
         />
       )}

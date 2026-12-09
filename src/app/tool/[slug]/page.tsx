@@ -12,6 +12,7 @@ import {
   ProductCard,
 } from '@/components/product-card';
 import { metadata, JsonLd, origin } from '@/lib/seo';
+import { author, authorPath } from '@/lib/author';
 import { canBuy, money, isStale } from '@/lib/commerce.mjs';
 import { collectionSlug } from '@/lib/collections';
 import inventory from '../../../../data/inventory.json';
@@ -261,6 +262,13 @@ export default async function ProductDetail({
                 {p.brand} / {categoryName(p.category)}
               </p>
               <h1>{p.name}</h1>
+              <p className="guide-byline">
+                By{' '}
+                <Link href={authorPath} prefetch={false}>
+                  {author.name}
+                </Link>
+                , {author.role.toLowerCase()}.
+              </p>
               <StockBadge product={p} />
               {p.sellerWarranty && (
                 <span className="seller-warranty-badge detail-warranty-badge">

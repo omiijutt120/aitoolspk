@@ -653,11 +653,11 @@ const FAQ_TEMPLATES = [
       : `The warranty is a seller-listed term. AiToolsPk provides it independently of the original software company.`],
   // ---- Ordering on WhatsApp (10) ----
   ['ordering', (x) => `How do I order ${x.name}?`,
-    (x) => `Message AiToolsPk on WhatsApp at ${WHATSAPP_NUMBER} with product ID ${x.productId}. The seller confirms eligibility, the current price, payment details and the delivery method before accepting the order.`],
+    (x) => `Message AiToolsPk on WhatsApp at ${WHATSAPP_NUMBER} — the Buy Now button opens WhatsApp with this offer already filled in. The seller confirms eligibility, the current price, payment details and the delivery method before accepting the order.`],
   ['ordering', (x) => `What is the WhatsApp number for AiToolsPk?`,
     (x) => `The WhatsApp number is ${WHATSAPP_NUMBER}.`],
   ['ordering', (x) => `What should I send in my WhatsApp message for ${x.name}?`,
-    (x) => `Send the product ID ${x.productId}, the exact offer name "${x.name}" and the duration ${x.durationText}. The seller confirms the exact package before the order is accepted.`],
+    (x) => `Send the exact offer name "${x.name}" and the duration ${x.durationText} — the Buy Now button already fills in this offer's details. The seller confirms the exact package before the order is accepted.`],
   ['ordering', (x) => `Do I pay on the website or on WhatsApp for ${x.name}?`,
     (x) => `Buy Now opens WhatsApp with the exact product and terms. Payment details are confirmed by the seller before the order is accepted.`],
   ['ordering', (x) => `Should I share my password on WhatsApp to order ${x.name}?`,
@@ -665,7 +665,7 @@ const FAQ_TEMPLATES = [
   ['ordering', (x) => `How do I know my ${x.name} order is confirmed?`,
     (x) => `The seller confirms eligibility, current pricing, payment details and a safe delivery method before accepting the order.`],
   ['ordering', (x) => `Can I ask a question before ordering ${x.name}?`,
-    (x) => `Yes. Message ${WHATSAPP_NUMBER} on WhatsApp with product ID ${x.productId}.`],
+    (x) => `Yes. Message ${WHATSAPP_NUMBER} on WhatsApp — the Buy Now button opens WhatsApp with this offer already filled in.`],
   ['ordering', (x) => `Is there a minimum order for ${x.name}?`,
     (x) => `A minimum order is not stated for this offer. ${CONFIRM}`],
   ['ordering', (x) => `Can I order ${x.name} from outside Pakistan?`,
@@ -724,7 +724,7 @@ const FAQ_TEMPLATES = [
   ['gsc-query', (x) => `Is ${x.brand} available in Pakistan?`,
     (x) => `AiToolsPk lists ${x.brand} offers in Pakistan in PKR. This offer is ${x.priceText} for ${x.durationText}. Availability must be confirmed before payment.`],
   ['gsc-query', (x) => `How to buy ${x.brand} in Pakistan?`,
-    (x) => `Message AiToolsPk on WhatsApp at ${WHATSAPP_NUMBER} with product ID ${x.productId}. The seller confirms the exact package before the order is accepted.`],
+    (x) => `Message AiToolsPk on WhatsApp at ${WHATSAPP_NUMBER} — the Buy Now button opens WhatsApp with this offer already filled in. The seller confirms the exact package before the order is accepted.`],
   ['gsc-query', (x) => `What is the yearly subscription price for ${x.brand}?`,
     (x) => x.isYearly
       ? `This yearly offer is ${x.priceText} for ${x.durationText}.`
@@ -740,7 +740,7 @@ const FAQ_TEMPLATES = [
   ['gsc-query', (x) => `Is there a free ${x.brand} plan?`,
     (x) => `No free plan is listed for this offer. The listed price is ${x.priceText} for ${x.durationText}.`],
   ['gsc-query', (x) => `Where can I buy ${x.brand} in Pakistan?`,
-    (x) => `AiToolsPk lists ${x.brand} offers in Pakistan. Order via WhatsApp at ${WHATSAPP_NUMBER} with product ID ${x.productId}.`],
+    (x) => `AiToolsPk lists ${x.brand} offers in Pakistan. Order via WhatsApp at ${WHATSAPP_NUMBER} — the Buy Now button opens WhatsApp with this offer already filled in.`],
 ];
 
 /** Answer a live / index-observed People Also Ask question for this product
@@ -975,7 +975,7 @@ function main() {
     volume: 'UNKNOWN for every keyword — no volumes invented.',
   };
   const faqsEvidence = {
-    note: 'Template FAQs filled only from verified catalog fields (name, brand, price, duration, warranty, renewal, credits, access text, date, product ID, stock).',
+    note: 'Template FAQs filled only from verified catalog fields (name, brand, price, duration, warranty, renewal, credits, access text, date, stock). Internal product IDs stay in the data model and the WhatsApp order link, never in visible FAQ text.',
     unverifiedRule: `Any fact not in the catalog is answered "${CONFIRM}" and never invented.`,
     confirmAnswers,
   };

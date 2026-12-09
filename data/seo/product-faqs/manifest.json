@@ -131,7 +131,7 @@
     }
   ],
   "evidence": {
-    "note": "Template FAQs filled only from verified catalog fields (name, brand, price, duration, warranty, renewal, credits, access text, date, product ID, stock).",
+    "note": "Template FAQs filled only from verified catalog fields (name, brand, price, duration, warranty, renewal, credits, access text, date, stock). Internal product IDs stay in the data model and the WhatsApp order link, never in visible FAQ text.",
     "unverifiedRule": "Any fact not in the catalog is answered \"Not verified — confirm on WhatsApp before payment.\" and never invented.",
     "confirmAnswers": 19804
   }

@@ -9,6 +9,7 @@ import {
   priceIndexStats,
   summarise,
 } from '@/lib/price-index';
+import { quoteDateRangeLabel } from '@/lib/quote-dates';
 import { author, authorPath } from '@/lib/author';
 import { metadata as makeMetadata } from '@/lib/seo';
 
@@ -37,7 +38,7 @@ export const metadata = makeMetadata(
   // title never named the query. "Price index" is our internal name; people
   // type "AI tool prices in Pakistan" and the currency, so the title says that.
   `AI Tool Prices in Pakistan: 108 Tools in PKR`,
-  `Compare 108 AI tools in PKR: ChatGPT from PKR 29, Canva & CapCut from PKR 14, Netflix from PKR 400. 815 seller quotes, 19–24 Oct 2026 — confirm before paying.`,
+  `Compare 108 AI tools in PKR: ChatGPT from PKR 29, Canva & CapCut from PKR 14, Netflix from PKR 400. 815 seller quotes, ${quoteDateRangeLabel(stats.oldestQuote, stats.newestQuote)} — confirm before paying.`,
   '/price-index/'
 );
 
@@ -133,13 +134,12 @@ export default function PriceIndex() {
         <p>
           AI tools in Pakistan start from PKR 4 in this index — Discord and
           Telegram quotes — and 71 of the 108 tools have at least one listed
-          quote at or below PKR 1,000. Popular starting quotes: ChatGPT from
-          PKR 29 (52 plans), Canva and CapCut from PKR 14, Gemini from
-          PKR 419, Netflix from PKR 400. Every figure is a seller quote;
-          approved offers carry an owner-confirmed quote date, while pending
-          offers still await commercial verification — use it as a starting
-          point, then confirm the exact package, duration and warranty on
-          WhatsApp before paying.
+          quote at or below PKR 1,000. Popular starting quotes: ChatGPT from PKR
+          29 (52 plans), Canva and CapCut from PKR 14, Gemini from PKR 419,
+          Netflix from PKR 400. Every figure is a seller quote; approved offers
+          carry an owner-confirmed quote date, while pending offers still await
+          commercial verification — use it as a starting point, then confirm the
+          exact package, duration and warranty on WhatsApp before paying.
         </p>
       </div>
 

@@ -83,9 +83,15 @@ test('owner-confirmed inventory survives imports without approving unverified of
     const today = new Intl.DateTimeFormat('en-CA', {
       timeZone: 'Asia/Karachi',
     }).format(new Date());
+    // Day-granularity freshness must match commerce.mjs isStale: a quote is
+    // stale once more than 7x24h have passed since midnight PKT on its date,
+    // so on the 7th day after the quote date it is already stale. `<=` here
+    // granted one extra day (the Dec-04 quotes read fresh all Dec 11 while
+    // production returned 'confirm'), which failed launch:check on Dec 11
+    // and blocked the deploy. `<` keeps test and production in agreement.
     const fresh =
       p.date <= today &&
-      Date.parse(today) - Date.parse(p.date) <= 7 * 86400000;
+      Date.parse(today) - Date.parse(p.date) < 7 * 86400000;
     const expected =
       p.approval === 'approved' && fresh
         ? p.stock === 'in-stock'

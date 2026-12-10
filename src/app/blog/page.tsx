@@ -12,6 +12,7 @@ import {
   pageDescription,
   pageNumber,
   pagePath,
+  pageRobots,
 } from '@/lib/pagination';
 import { JsonLd, metadata as makeMetadata, origin } from '@/lib/seo';
 
@@ -20,16 +21,19 @@ export async function generateMetadata({ params }: Props) {
   const page = pageNumber((await params).page);
   if (!Number.isInteger(page) || page > pageCount(blogCollections.length))
     return {};
-  return makeMetadata(
-    page === 1
-      ? 'AI tools blog & product library for Pakistan'
-      : `Product library, page ${page} | AiToolsPk blog`,
-    pageDescription(
-      'Practical AI tool workflows, sourced product guides and a complete library of subscriptions with PKR plan details for Pakistan.',
-      page
+  return {
+    ...makeMetadata(
+      page === 1
+        ? 'AI tools blog & product library for Pakistan'
+        : `Product library, page ${page} | AiToolsPk blog`,
+      pageDescription(
+        'Practical AI tool workflows, sourced product guides and a complete library of subscriptions with PKR plan details for Pakistan.',
+        page
+      ),
+      pagePath('/blog/', page)
     ),
-    pagePath('/blog/', page)
-  );
+    robots: pageRobots(page),
+  };
 }
 
 export default async function Blog({ params }: Props) {

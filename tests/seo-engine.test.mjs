@@ -243,6 +243,44 @@ test('review CSV preserves quotes/newlines and prevents spreadsheet formula exec
   assert.ok(result.includes('"line1\n""line2"""'));
 });
 
+test('twin listings get distinct H1s from real catalog facts, singletons keep the plain name', () => {
+  const base = approved();
+  const priceTwinA = {
+    ...base,
+    id: 'PK-TWINA',
+    name: 'CapCut Pro Team 3 Months - full warranty',
+    price: 2134,
+    duration: '3 months',
+  };
+  const priceTwinB = { ...priceTwinA, id: 'PK-TWINB', price: 2600 };
+  const priceTwins = [priceTwinA, priceTwinB];
+  assert.notEqual(
+    productSearchCopy(priceTwinA, priceTwins).h1,
+    productSearchCopy(priceTwinB, priceTwins).h1
+  );
+  assert.match(productSearchCopy(priceTwinA, priceTwins).h1, /PKR 2,134/);
+  assert.match(productSearchCopy(priceTwinB, priceTwins).h1, /PKR 2,600/);
+  const durationTwinA = {
+    ...base,
+    id: 'PK-TWINC',
+    name: 'Midjourney Standard',
+    price: 4000,
+    duration: '1 month',
+  };
+  const durationTwinB = { ...durationTwinA, id: 'PK-TWIND', price: 8000, duration: '3 months' };
+  const durationTwins = [durationTwinA, durationTwinB];
+  assert.match(
+    productSearchCopy(durationTwinA, durationTwins).h1,
+    /Midjourney Standard — 1 month/
+  );
+  assert.match(
+    productSearchCopy(durationTwinB, durationTwins).h1,
+    /Midjourney Standard — 3 months/
+  );
+  assert.equal(productSearchCopy(priceTwinA, [priceTwinA]).h1, priceTwinA.name);
+  assert.equal(productSearchCopy(priceTwinA).h1, priceTwinA.name);
+});
+
 test('product search copy targets Pakistan price intent without inventing terms', () => {
   const copy = productSearchCopy({
     ...approved(),

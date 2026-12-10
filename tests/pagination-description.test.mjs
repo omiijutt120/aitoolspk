@@ -13,3 +13,15 @@ test('paginated descriptions preserve the first page and identify later pages', 
   assert.equal(descriptions[1], `Page 2: ${description}`);
   assert.equal(descriptions[5], `Page 6: ${description}`);
 });
+
+test('later listing pages are noindex, follow; page 1 keeps default robots', () => {
+  assert.equal(pagination.pageRobots(1), undefined);
+  assert.deepEqual(pagination.pageRobots(2), {
+    index: false,
+    follow: true,
+  });
+  assert.deepEqual(pagination.pageRobots(6), {
+    index: false,
+    follow: true,
+  });
+});

@@ -55,6 +55,9 @@ export default async function ProductDetail({
   const p = productBySlug(slug);
   if (!p) notFound();
   const publication = productPublication(p);
+  // H1 carries the twin-differentiating fact (duration, else price) when
+  // another listing shares this supplier name; otherwise the plain name.
+  const copy = productSearchCopy(p, products);
   const stockCheck = (
     inventory as Record<string, { stock: string; checkedAt: string }>
   )[p.id];
@@ -261,7 +264,7 @@ export default async function ProductDetail({
               <p className="eyebrow">
                 {p.brand} / {categoryName(p.category)}
               </p>
-              <h1>{p.name}</h1>
+              <h1>{copy.h1}</h1>
               <p className="guide-byline">
                 By{' '}
                 <Link href={authorPath} prefetch={false}>

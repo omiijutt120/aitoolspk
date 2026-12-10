@@ -98,7 +98,23 @@ export function publicationDecision(product, review = {}, now = new Date()) {
 }
 
 /** Draft metadata never changes price, approval, plan terms or canonical identity. */
-export function productSearchCopy(product) {
+/** H1 shown on the product page. Twin listings share one supplier name and
+ *  differ only by a real catalog fact — duration first, else price — so the
+ *  H1 carries that fact and the two pages are distinguishable to buyers and
+ *  to Google. No fact is invented: duration/price come from the catalog row
+ *  itself. Products without a same-name twin keep the plain name, and the
+ *  catalog `name` (hence the editorial content fingerprint) never changes. */
+export function productDisplayH1(product, allProducts = []) {
+  const twins = allProducts.filter(
+    (other) => other.name === product.name && other.id !== product.id
+  );
+  if (!twins.length) return product.name;
+  if (twins.some((other) => other.duration !== product.duration))
+    return `${product.name} — ${product.duration}`;
+  return `${product.name} — ${money(product.price)}`;
+}
+
+export function productSearchCopy(product, allProducts = []) {
   const cleanName = product.name
     .replace(/[–—]/gu, '-')
     .replace(/[^\p{L}\p{N}+#&/().,'’ -]/gu, ' ')
@@ -111,6 +127,6 @@ export function productSearchCopy(product) {
   return {
     title,
     description,
-    h1: product.name,
+    h1: productDisplayH1(product, allProducts),
   };
 }

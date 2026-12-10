@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { origin } from '@/lib/seo';
 import { categories } from '@/lib/categories';
 import { products } from '@/lib/catalog';
 import { groupCollections } from '@/lib/collections';
-import { paginatedSitemapUrls } from '@/lib/catalog-pagination';
 import { guides } from '@/lib/guides';
 import { productPublication } from '@/lib/seo-editorial';
 import { collectionGuides } from '@/lib/collection-guides';
@@ -57,21 +58,42 @@ const staticRoutes: { path: string; sources: string[] }[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // A product page renders its catalog row, its own FAQ/keywords shard, the
+  // editorial decision that makes it indexable, and the shared product
+  // template — so its lastmod is the newest commit across exactly those
+  // sources. Previously every product claimed the catalog date (2026-12-04)
+  // even after the Dec 9 FAQ deploy changed all 717 pages, giving Google no
+  // recrawl signal. The shard lookup reads the shard files themselves (not
+  // the manifests' id ranges), so a future re-shard cannot silently
+  // misattribute a product.
+  const faqShard = shardFileByProduct('data/seo/product-faqs');
+  const keywordShard = shardFileByProduct('data/seo/product-keywords');
+  const productSources = (p: (typeof products)[number]): string[] =>
+    [
+      'data/catalog.json',
+      'data/seo/editorial.json',
+      faqShard.get(p.id),
+      keywordShard.get(p.id),
+      'src/app/tool/[slug]/page.tsx',
+      'src/lib/seo-publication.mjs',
+      'src/lib/product-keywords-faq.ts',
+      'src/lib/author.ts',
+    ].filter((source): source is string => Boolean(source));
   return [
-    ...blogDirectoryPaths().map((path) => ({
-      url: `${origin}${path}`,
-      lastModified: latest(
-        blogReviewed,
-        modified('data/blog/posts.json', 'src/lib/blog.ts')
-      ),
-    })),
+    // Later listing pages are noindex, follow (see pageRobots), so they do
+    // not belong in the sitemap either — only /blog/ itself is listed here.
+    ...blogDirectoryPaths()
+      .filter((path) => !/\/page\/\d+\/$/.test(path))
+      .map((path) => ({
+        url: `${origin}${path}`,
+        lastModified: latest(
+          blogReviewed,
+          modified('data/blog/posts.json', 'src/lib/blog.ts')
+        ),
+      })),
     ...blogPosts.map((post) => ({
       url: `${origin}/blog/${post.slug}/`,
       lastModified: latest(post.checked, modified('data/blog/posts.json')),
-    })),
-    ...paginatedSitemapUrls().map((path) => ({
-      url: `${origin}${path}`,
-      lastModified: modified('src/app/tools/page.tsx', 'data/catalog.json'),
     })),
     ...staticRoutes.map(({ path, sources }) => ({
       url: `${origin}${path}/`,
@@ -116,7 +138,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((p) => productPublication(p).sitemapEligible)
       .map((p) => ({
         url: `${origin}/tool/${p.slug}/`,
-        lastModified: modified('data/catalog.json'),
+        lastModified: modified(...productSources(p)),
       })),
   ];
+}
+
+/** Which shard file holds a product's keywords/FAQs, keyed by product id. */
+function shardFileByProduct(dir: string): Map<string, string> {
+  const byProduct = new Map<string, string>();
+  for (const file of readdirSync(join(process.cwd(), dir))) {
+    if (!file.startsWith('part-') || !file.endsWith('.json')) continue;
+    const data = JSON.parse(readFileSync(join(process.cwd(), dir, file), 'utf8')) as {
+      products?: Record<string, unknown>;
+    };
+    for (const id of Object.keys(data.products ?? {}))
+      byProduct.set(id, `${dir}/${file}`);
+  }
+  return byProduct;
 }

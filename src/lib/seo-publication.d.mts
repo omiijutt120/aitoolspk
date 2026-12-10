@@ -28,7 +28,11 @@ export function publicationDecision(
   review?: EditorialReview,
   now?: Date
 ): PublicationDecision;
-export function productSearchCopy(product: Product): {
+export function productDisplayH1(product: Product, allProducts?: Product[]): string;
+export function productSearchCopy(
+  product: Product,
+  allProducts?: Product[]
+): {
   title: string;
   description: string;
   h1: string;

@@ -17,6 +17,7 @@ import {
   pageDescription,
   pageNumber,
   pagePath,
+  pageRobots,
 } from '@/lib/pagination';
 import { JsonLd, metadata, origin } from '@/lib/seo';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -152,19 +153,22 @@ export async function generateMetadata({
     .find((text) => text && (prefix + head + text + '. ' + tail).length <= 160);
   // A collection with one listing has a price, not a range, so it says so.
   const single = collection.minPrice === collection.maxPrice;
-  return metadata(
-    base,
-    pageDescription(
-      answered
-        ? `${head}${answered}. ${tail}`
-        : single
-          ? `${head}listed at ${money(collection.minPrice)}. ${tail}`
-          : `Typical listed ${name} quote ${money(collection.medianPrice)}, range ${money(collection.minPrice)}–${money(collection.maxPrice)} across ${collection.count} plans. ${tail}`,
-      page
+  return {
+    ...metadata(
+      base,
+      pageDescription(
+        answered
+          ? `${head}${answered}. ${tail}`
+          : single
+            ? `${head}listed at ${money(collection.minPrice)}. ${tail}`
+            : `Typical listed ${name} quote ${money(collection.medianPrice)}, range ${money(collection.minPrice)}–${money(collection.maxPrice)} across ${collection.count} plans. ${tail}`,
+        page
+      ),
+      pagePath(`/plans/${slug}/`, page),
+      `/og/collections/${slug}.png`
     ),
-    pagePath(`/plans/${slug}/`, page),
-    `/og/collections/${slug}.png`
-  );
+    robots: pageRobots(page),
+  };
 }
 export default async function PlansPage({
   params,

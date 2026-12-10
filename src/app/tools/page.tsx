@@ -9,20 +9,24 @@ import {
   pageDescription,
   pageNumber,
   pagePath,
+  pageRobots,
 } from '@/lib/pagination';
 import { PAGE_SIZE } from '@/lib/pagination';
 import { CollectionSchema } from '@/components/collection-schema';
 type Props = { params: Promise<{ page?: string }> };
 export async function generateMetadata({ params }: Props) {
   const page = pageNumber((await params).page);
-  return makeMetadata(
-    `AI Tools & Subscriptions in Pakistan${page > 1 ? ` — Page ${page}` : ''}`,
-    pageDescription(
-      'Search AI tools, compare exact subscriptions and retail PKR prices, and filter by brand, duration, warranty, access and availability.',
-      page
+  return {
+    ...makeMetadata(
+      `AI Tools & Subscriptions in Pakistan${page > 1 ? ` — Page ${page}` : ''}`,
+      pageDescription(
+        'Search AI tools, compare exact subscriptions and retail PKR prices, and filter by brand, duration, warranty, access and availability.',
+        page
+      ),
+      pagePath('/tools/', page)
     ),
-    pagePath('/tools/', page)
-  );
+    robots: pageRobots(page),
+  };
 }
 export default async function Tools({ params }: Props) {
   const page = pageNumber((await params).page);

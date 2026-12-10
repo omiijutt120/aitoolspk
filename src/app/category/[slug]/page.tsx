@@ -11,6 +11,7 @@ import {
   pageDescription,
   pageNumber,
   pagePath,
+  pageRobots,
 } from '@/lib/pagination';
 import { PAGE_SIZE } from '@/lib/pagination';
 import { CollectionSchema } from '@/components/collection-schema';
@@ -27,16 +28,19 @@ export async function generateMetadata({
   const page = pageNumber(value);
   const c = categories.find((c) => c.slug === slug);
   return c
-    ? metadata(
-        // Page 1 carries the descriptive hub title; later pages use the short
-        // form so " - Page 2" cannot push the title past the SERP cut.
-        page > 1 ? `${c.name} in Pakistan - Page ${page}` : c.title,
-        pageDescription(
-          c.description + ' Compare exact plans and PKR prices.',
-          page
+    ? {
+        ...metadata(
+          // Page 1 carries the descriptive hub title; later pages use the short
+          // form so " - Page 2" cannot push the title past the SERP cut.
+          page > 1 ? `${c.name} in Pakistan - Page ${page}` : c.title,
+          pageDescription(
+            c.description + ' Compare exact plans and PKR prices.',
+            page
+          ),
+          pagePath(`/category/${slug}/`, page)
         ),
-        pagePath(`/category/${slug}/`, page)
-      )
+        robots: pageRobots(page),
+      }
     : {};
 }
 export default async function Category({

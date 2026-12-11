@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 import catalog from '../../data/catalog.json';
+import type { Product } from '../../src/lib/types';
+import { isStale } from '../../src/lib/commerce.mjs';
+import { collectionSlug } from '../../src/lib/catalog-identity.mjs';
 
 test('category navigation uses clean URLs when the category cannot narrow the collection', async ({
   page,
@@ -129,14 +132,30 @@ test('hyphenated catalog terms reach product pages and the exact WhatsApp enquir
 test('price index separates seller approval from stock and stale quote freshness', async ({
   page,
 }) => {
+  // Stale counts are date-derived, never hardcoded: the Dec-04 quotes crossed
+  // the 7-day window at midnight Dec 11, so the fresh build renders 815 stale
+  // (was 105) and Telegram 20 (was 1). Hardcoding the count broke the deploy
+  // (run 48644184957 failed at test:browser) the same way the hardcoded
+  // boundary broke run #74. Compute from the catalog with production's own
+  // isStale, exactly as premium-products.spec.ts already does.
+  const now = new Date();
+  const eligible = (catalog as Product[]).filter(
+    (p) => p.approval !== 'excluded'
+  );
+  const staleOffers = eligible.filter((p) => isStale(p, now)).length;
+  const telegramStale = eligible.filter(
+    (p) => collectionSlug(p) === 'tele' && isStale(p, now)
+  ).length;
   await page.goto('/price-index/');
   await expect(page.locator('main')).toContainText('98 are awaiting commercial verification');
-  await expect(page.locator('main')).toContainText('105 have quotes older than seven days');
+  await expect(page.locator('main')).toContainText(
+    `${staleOffers} have quotes older than seven days`
+  );
   const telegram = page.locator('table').last().getByRole('row').filter({
     hasText: 'Telegram',
   });
   await expect(telegram).toContainText('1 pending verification');
-  await expect(telegram).toContainText('1 quotes need refresh');
+  await expect(telegram).toContainText(`${telegramStale} quotes need refresh`);
   await page.goto(
     '/tool/chatgpt-free-gmail-account-no-warranty-pk-2fedd78a1da7/'
   );

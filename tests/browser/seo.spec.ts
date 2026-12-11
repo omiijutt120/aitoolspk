@@ -53,7 +53,13 @@ test('canonical tags are present once in server head, including pagination and t
     expect(head).toContain(
       `rel="canonical" href="https://aitoolspk.tech${canonical}"`
     );
-    expect(head).not.toContain('noindex');
+    // Page 2+ listings are intentionally noindex since PR #23 (Dec 10);
+    // every other canonical copy must be indexable.
+    if (/\/page\/\d+\//.test(path)) {
+      expect(head).toContain('noindex, follow');
+    } else {
+      expect(head).not.toContain('noindex');
+    }
   }
   await page.goto('/tools/page/2/?sort=price-asc&utm_source=canonical-audit');
   await expect(page.locator('.collection-card').first()).toBeVisible();

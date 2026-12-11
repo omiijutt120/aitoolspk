@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 
 const workflow = () => readFileSync('.github/workflows/pages.yml', 'utf8');
 
-test('only one manual Pages publisher remains with supported Node and full gates', () => {
+test('only one Pages publisher remains with supported Node and full gates', () => {
   assert.equal(existsSync('.github/workflows/nextjs.yml'), false, 'Remove the obsolete Node20 publisher');
   const publishers = readdirSync('.github/workflows').filter((file) =>
     /uses: actions\/deploy-pages@/.test(readFileSync(`.github/workflows/${file}`, 'utf8'))
@@ -13,7 +13,13 @@ test('only one manual Pages publisher remains with supported Node and full gates
   assert.deepEqual(publishers, ['pages.yml']);
   const source = workflow();
   assert.match(source, /workflow_dispatch:/);
-  assert.doesNotMatch(source, /^  (push|pull_request|workflow_run|schedule):/m);
+  // Policy change 2026-12-11 (owner direction: deploys must run without a
+  // manual "Run workflow" trip): pushes to main deploy automatically, gated
+  // by the same launch:check + test:browser gates. Main only changes through
+  // reviewed PR merges, so the merge is the release review. PR, scheduled
+  // and chained triggers stay forbidden.
+  assert.match(source, /^  push:\n    branches: \[main\]/m);
+  assert.doesNotMatch(source, /^  (pull_request|workflow_run|schedule):/m);
   assert.match(source, /node-version-file: \.nvmrc/);
   assert.equal(readFileSync('.nvmrc', 'utf8').trim(), '24');
   for (const gate of ['npm ci', 'npm run launch:check', 'npx playwright install --with-deps chromium', 'npm run test:browser'])
@@ -21,7 +27,7 @@ test('only one manual Pages publisher remains with supported Node and full gates
   assert.match(source, /needs: build/);
   assert.match(source, /group: pages/);
   assert.match(source, /cancel-in-progress: false/);
-  assert.match(source, /if: inputs.custom_domain_ready/);
+  assert.match(source, /github\.event_name == 'push' \|\| inputs\.custom_domain_ready/);
 });
 
 test('release refuses a non-main ref or a different expected commit', () => {

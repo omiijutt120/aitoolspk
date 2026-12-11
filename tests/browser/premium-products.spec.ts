@@ -4,6 +4,7 @@ import catalog from '../../data/catalog.json';
 import type { Product } from '../../src/lib/types';
 import { isStale } from '../../src/lib/commerce.mjs';
 import { displayName } from '../../src/lib/product-name';
+import { productDisplayH1 } from '../../src/lib/seo-publication.mjs';
 
 const added = (catalog as Product[]).filter(
   (p) => p.sourceType === 'seller-listed'
@@ -24,7 +25,12 @@ test('all six new offers retain exact prices, honest eligibility, canonical, war
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const p of added) {
     await page.goto(`/tool/${p.slug}/`);
-    await expect(page.locator('h1')).toHaveText(p.name);
+    // Twin listings share one name, so the H1 carries the differentiating
+    // fact (duration first, else price) since PR #23 — assert the displayed
+    // H1 from production's own helper, not the bare catalog name.
+    await expect(page.locator('h1')).toHaveText(
+      productDisplayH1(p, catalog as Product[])
+    );
     await expect(page.locator('.detail-price')).toHaveText(
       `PKR ${p.price.toLocaleString('en-PK')}`
     );

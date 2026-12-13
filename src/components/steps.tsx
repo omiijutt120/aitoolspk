@@ -14,7 +14,7 @@ export function Steps() {
     {
       icon: Check,
       title: 'Confirm, then order',
-      text: 'Confirm eligibility, availability, payment and delivery with the seller.',
+      text: 'Confirm eligibility, availability and the final PKR amount on WhatsApp, pay via Easypaisa or JazzCash (Binance for international clients), and share the transaction proof. Delivery terms are agreed in writing before payment.',
     },
   ];
   return (

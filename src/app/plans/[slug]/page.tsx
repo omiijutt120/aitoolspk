@@ -49,7 +49,7 @@ const collectionSeoOverrides: Record<
     description:
       'ChatGPT in Pakistan: 52 seller quotes from PKR 29 to PKR 96,936 (typical PKR 4,001). Cheapest 1-month PKR 112 — shared slot vs private, confirm before paying.',
     intro:
-      'ChatGPT quotes in Pakistan start at PKR 29 across 52 listed plans — typically PKR 4,001 — but the PKR 29 listing has no stated term; the cheapest real 1-month plan is PKR 112, and the dearest is PKR 96,936 for ChatGPT Pro $500 (1 month). Every figure is a seller quote from 19 October 2026, still awaiting commercial verification — confirm duration, access and warranty on WhatsApp before paying.',
+      'ChatGPT quotes in Pakistan start at PKR 29 across 52 listed plans — typically PKR 4,001 — but the PKR 29 listing has no stated term; the cheapest real 1-month plan is PKR 112, and the dearest is PKR 96,936 for ChatGPT Pro $500 (1 month). Every figure is a seller quote dated 19 October – 4 December 2026, still awaiting commercial verification — confirm duration, access and warranty on WhatsApp before paying.',
   },
   netflix: {
     title: 'Netflix Price in Pakistan: From PKR 400',
@@ -310,6 +310,23 @@ export default async function PlansPage({
             passwords, cookies, recovery keys or security codes. Read the{' '}
             <Link href="/how-to-order/">ordering checklist</Link> and{' '}
             <Link href="/refund-policy/">refund policy</Link> before deciding.
+          </p>
+        </section>
+      )}
+      {slug === 'chatgpt' && page === 1 && (
+        <section className="page-intro" aria-labelledby="chatgpt-how-to-pay">
+          <h2 id="chatgpt-how-to-pay">How to pay for ChatGPT in Pakistan</h2>
+          <p>
+            Official ChatGPT billing needs a card or app-store payment.
+            Through AiToolsPk you confirm the exact plan on WhatsApp and pay
+            in PKR via Easypaisa or JazzCash — no international card needed.
+            International clients can pay via Binance. Prices above are dated
+            seller quotes, not live stock — confirm duration, access and
+            warranty for your product ID before paying.
+          </p>
+          <p>
+            Payment Easypaisa/JazzCash se ho sakti hai — pehle WhatsApp par
+            exact plan aur final price confirm karein, phir payment karein.
           </p>
         </section>
       )}

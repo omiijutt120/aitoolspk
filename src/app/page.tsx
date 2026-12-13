@@ -101,6 +101,11 @@ export default function Home() {
               Order on WhatsApp
             </span>
           </div>
+          <p className="hero-payment">
+            Pay in PKR via Easypaisa or JazzCash — no international card
+            needed. International clients can pay via Binance. Confirm the
+            exact plan and price on WhatsApp before paying.
+          </p>
         </div>
         <div className="tool-wall">
           <div className="tool-wall-top">

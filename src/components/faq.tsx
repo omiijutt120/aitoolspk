@@ -4,6 +4,10 @@ export const faqs = [
     'Choose an exact plan and read its duration, access and warranty terms. Buy Now opens WhatsApp with the selected product, plan, warranty, PKR price and ID. For unverified or stale offers, the message asks for confirmation first. The seller confirms availability and exact terms before you decide to pay.',
   ],
   [
+    'How do I pay?',
+    'After the seller confirms your exact plan and final PKR price on WhatsApp, you pay via Easypaisa or JazzCash in Pakistan, or Binance if you are outside Pakistan. No card details are collected on this website. Never share passwords, OTPs or recovery codes.',
+  ],
+  [
     'What happens when a plan is unverified or out of stock?',
     'The WhatsApp button stays usable. Unverified or stale plans open an availability enquiry; out-of-stock plans show Restock and ask about future availability. An enquiry does not reserve a plan, confirm eligibility or create a purchase.',
   ],

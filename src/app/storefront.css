@@ -183,6 +183,13 @@ body {
   align-items: center;
   gap: 7px;
 }
+.hero-payment {
+  margin: 14px 0 0;
+  max-width: 34rem;
+  color: #3f444b;
+  font-size: 14px;
+  line-height: 1.55;
+}
 .tool-wall {
   position: relative;
   width: 100%;

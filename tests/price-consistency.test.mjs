@@ -117,11 +117,11 @@ test(
     for (const card of cards) {
       const slug = /href="\/plans\/([^"/]+)\//.exec(card)?.[1];
       assert.ok(slug, 'homepage card links to a collection');
-      if (card.includes('Listed by term')) {
+      if (card.includes('1 month from')) {
         /* Monthly and yearly floors separately, never a median across
          * unlike terms. */
         const month = money(
-          /1 month from (?:<!-- -->)?PKR ([\d,]+)/.exec(card)[1]
+          /<strong>PKR ([\d,]+)<\/strong>/.exec(card)[1]
         );
         const year = money(/1 year from (?:<!-- -->)?PKR ([\d,]+)/.exec(card)[1]);
         assert.equal(

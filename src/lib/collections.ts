@@ -136,6 +136,16 @@ export function groupCollections(input: Product[]): PlanCollection[] {
   ];
 }
 
+/**
+ * The figure a collection card leads with, and therefore the figure price
+ * sorting must order by: the monthly floor when both monthly and yearly
+ * terms are listed (a median across unlike terms describes no purchase),
+ * otherwise the typical (median) approved quote.
+ */
+export function cardPrice(c: PlanCollection): number {
+  return c.bands.month && c.bands.year ? c.bands.month.minPrice : c.medianPrice;
+}
+
 export function homeCollections(input: Product[]): PlanCollection[] {
   const featured = new Set(homeSelection(input).map(collectionSlug));
   return groupCollections(input).filter((g) => featured.has(g.slug) || g.isApi);

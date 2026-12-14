@@ -89,8 +89,8 @@ export function CollectionCard({
              * annual row read as a PKR 38,678 entry price). Show each term's
              * own floor instead; the collection page compares the rows. */
             <>
-              <span>Listed by term</span>
-              <strong>1 month from {money(c.bands.month.minPrice)}</strong>
+              <span>1 month from</span>
+              <strong>{money(c.bands.month.minPrice)}</strong>
               <small className="collection-range">
                 1 year from {money(c.bands.year.minPrice)}
               </small>

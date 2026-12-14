@@ -25,6 +25,7 @@ import type { Product } from '@/lib/types';
 import { categories } from '@/lib/categories';
 import { orderCatalog } from '@/lib/catalog-order';
 import {
+  cardPrice,
   collectionProducts,
   groupCollections,
   type PlanCollection,
@@ -307,9 +308,9 @@ export function CatalogBrowser({
   const grouped = !collection;
   const collections = useMemo(() => {
     const result = all ? groupCollections(filtered) : [...initialCollections];
-    if (params.get('sort') === 'price-asc') result.sort((a, b) => a.medianPrice - b.medianPrice);
+    if (params.get('sort') === 'price-asc') result.sort((a, b) => cardPrice(a) - cardPrice(b));
     else if (params.get('sort') === 'price-desc')
-      result.sort((a, b) => b.medianPrice - a.medianPrice);
+      result.sort((a, b) => cardPrice(b) - cardPrice(a));
     else if (params.get('sort') === 'name')
       result.sort((a, b) => a.title.localeCompare(b.title));
     return result;

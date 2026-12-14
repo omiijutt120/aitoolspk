@@ -81,8 +81,9 @@ test('homepage has one parent per tool, exact counts, starting prices and workin
     );
     if (g.bands.month && g.bands.year) {
       /* Term-separated floors, never a median across unlike terms. */
+      await expect(cards.nth(i)).toContainText('1 month from');
       await expect(cards.nth(i).locator('strong')).toHaveText(
-        `1 month from PKR ${g.bands.month.minPrice.toLocaleString('en-PK')}`
+        `PKR ${g.bands.month.minPrice.toLocaleString('en-PK')}`
       );
       await expect(cards.nth(i).locator('.collection-range')).toContainText(
         `1 year from PKR ${g.bands.year.minPrice.toLocaleString('en-PK')}`

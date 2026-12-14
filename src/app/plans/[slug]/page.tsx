@@ -47,7 +47,7 @@ const collectionSeoOverrides: Record<
   chatgpt: {
     title: 'ChatGPT Price in Pakistan: PKR 112–96,936',
     description:
-      'ChatGPT in Pakistan: 50 approved seller quotes from PKR 112 to PKR 96,936 (typical PKR 4,396). Cheapest 1-month PKR 112 — shared slot vs private, confirm before paying.',
+      'ChatGPT in Pakistan: 50 approved quotes PKR 112–96,936, typical PKR 4,396. Cheapest 1-month PKR 112 — shared vs private, confirm before paying.',
     intro:
       'Approved ChatGPT quotes in Pakistan start at PKR 112 across 50 approved plans — typically PKR 4,396 — and the dearest is PKR 96,936 for ChatGPT Pro $500 (1 month). Two further listed offers are still pending verification, including a PKR 29 Gmail-account listing with no stated term, so they are excluded from these figures. Every figure is a seller quote dated 19 October – 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
   },

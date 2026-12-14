@@ -68,9 +68,14 @@ export function priceIndex(
       /* The cheapest row, so the index can show the date that figure was
          captured. Ties resolve to the most recent quote, because a newer
          capture is the one a reader can still ask the seller about. */
-      fromDate: [...plans].sort(
-        (a, b) => a.price - b.price || b.date.localeCompare(a.date)
-      )[0].date,
+      /* Same basis as group.minPrice: approved rows when any exist, so the
+       * date belongs to the row behind the advertised floor. */
+      fromDate: [
+        ...(plans.some((p) => p.approval === 'approved')
+          ? plans.filter((p) => p.approval === 'approved')
+          : plans),
+      ].sort((a, b) => a.price - b.price || b.date.localeCompare(a.date))[0]
+        .date,
       newestQuote: plans
         .map((p) => p.date)
         .sort()

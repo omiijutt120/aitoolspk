@@ -5,7 +5,7 @@ import { money } from '@/lib/commerce.mjs';
 import { author, authorPath } from '@/lib/author';
 import { displayName } from '@/lib/product-name';
 import { productLinkRel } from '@/lib/product-link';
-import { collectionFacts } from '@/lib/collection-facts';
+import { collectionFacts, priceBasis } from '@/lib/collection-facts';
 import { PriceSource } from './price-source';
 
 const DEFAULT_CHECKED = '2026-10-23';
@@ -74,7 +74,10 @@ export function CollectionGuide({
   // plans.length is checked above, so the facts object always exists here.
   const facts = collectionFacts(plans)!;
 
-  const prices = [...plans.map((p) => p.price)].sort((a, b) => a - b);
+  /* Headline figures use approved rows when any exist, matching the cards:
+   * a pending, unverified row must not set the advertised floor or typical. */
+  const basis = priceBasis(plans);
+  const prices = [...basis.map((p) => p.price)].sort((a, b) => a - b);
   const minPrice = prices[0];
   const maxPrice = prices.at(-1) as number;
   const middle = Math.floor((prices.length - 1) / 2);
@@ -86,8 +89,15 @@ export function CollectionGuide({
   // First sentence is the extractable answer: a direct number, then the range.
   const priceAnswer = (
     <>
-      A typical listed {brand} quote is {money(medianPrice)}, across{' '}
-      {plans.length} variants priced from {money(minPrice)} to {money(maxPrice)}
+      A typical {facts.approvedBasis ? 'approved ' : 'listed '}
+      {brand} quote is {money(medianPrice)}, across {basis.length}{' '}
+      {facts.approvedBasis ? 'approved ' : ''}variants priced from{' '}
+      {money(minPrice)} to {money(maxPrice)}
+      {facts.approvedBasis
+        ? `; ${plans.length - basis.length} further listed ${
+            plans.length - basis.length === 1 ? 'offer is' : 'offers are'
+          } still pending verification and excluded from these figures`
+        : ''}
       . <PriceSource brand={plans[0]?.brand || brand} brandSlug={slug} /> These
       are seller quotes for different packages, not one standard vendor price. A
       low figure usually means a shorter duration or a smaller allowance;
@@ -126,7 +136,7 @@ export function CollectionGuide({
     'A shared slot is one seat on a plan the seller administers, so other people hold the same subscription; your access can end if the seller removes you. Seller warranty is a promise the seller makes, not the software vendor’s warranty. It covers a stated period and remedy only, and it does not make the offer an official vendor subscription.';
 
   const romanUrduQuestion = `${brand} ka plan Pakistan mein kitne ka hai?`;
-  const romanUrduPrice = `Is collection mein ${brand} ke ${plans.length} plans listed hain. Typical quote ${money(medianPrice)} hai, aur range ${money(minPrice)} se ${money(maxPrice)} tak hai. Duration, access aur warranty har product ID ke liye confirm karein. Sirf sab se kam price dekh kar decide na karein.`;
+  const romanUrduPrice = `Is collection mein ${brand} ke ${plans.length} plans listed hain. ${facts.approvedBasis ? 'Approved plans ki typical quote' : 'Typical quote'} ${money(medianPrice)} hai, aur ${facts.approvedBasis ? 'approved ' : ''}range ${money(minPrice)} se ${money(maxPrice)} tak hai. Duration, access aur warranty har product ID ke liye confirm karein. Sirf sab se kam price dekh kar decide na karein.`;
 
   const warrantyQuestion =
     'Does full seller warranty mean official vendor warranty?';
@@ -211,7 +221,9 @@ export function CollectionGuide({
       <h2>Which {brand} listing is cheapest, and which is dearest?</h2>
       <p>
         {listingSentence(
-          'The lowest quote in this collection is',
+          facts.approvedBasis
+            ? 'The lowest approved quote in this collection is'
+            : 'The lowest quote in this collection is',
           facts.cheapest.plan
         )}{' '}
         {facts.count > 1 && (
@@ -263,8 +275,9 @@ export function CollectionGuide({
       )}
 
       <p className="policy-date">
-        Every figure above is counted from the {facts.count} listed rows on this
-        page. Each named amount links to the record that carries its product ID
+        Every figure above is counted from the {facts.count} listed rows on
+        this page, with headline prices taken from the {facts.basisCount}{' '}
+        {facts.approvedBasis ? 'approved rows' : 'listed rows'}. Each named amount links to the record that carries its product ID
         and quote date. The same numbers, with the date of the cheapest quote,
         sit in the{' '}
         <Link href={`/price-index/#tool-${slug}`} prefetch={false}>

@@ -312,8 +312,10 @@ export default function Home() {
         </div>
         <p>
           Every figure is a seller quote taken from the current list, with the
-          date it was recorded. Cards show the typical (median) quote, so a
-          single one-day trial does not stand in for a whole collection. No
+          date it was recorded. Cards show the typical (median) approved
+          quote — or the monthly and yearly floors separately where both
+          terms are listed — so a single one-day trial or a pending,
+          unverified row does not stand in for a whole collection. No
           figure here is a vendor list price or a promise of today&apos;s
           amount: confirm the exact product ID and the current price in WhatsApp
           before paying.
@@ -325,8 +327,9 @@ export default function Home() {
           </li>
           <li>
             <strong>Range, not a bait price.</strong> Each collection lists the
-            typical quote and the lowest to highest quote, because a cheaper row
-            usually means a shorter duration or a smaller allowance.
+            typical approved quote and the lowest to highest approved quote,
+            because a cheaper row usually means a shorter duration or a
+            smaller allowance, and a pending row is not a confirmed price.
           </li>
           <li>
             <strong>Unverified means unverified.</strong> Listings that the

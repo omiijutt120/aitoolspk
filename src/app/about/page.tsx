@@ -41,9 +41,11 @@ export default function About() {
         <p>
           Every PKR amount is a seller quote taken from the current supplier
           list, stored with the date it was quoted and the exact product ID.
-          Collection cards show the typical (median) quote and the lowest to
-          highest range, because the cheapest row is usually a shorter duration
-          or a smaller allowance. None of these figures is a vendor list price,
+          Collection cards show the typical (median) approved quote and the
+          lowest to highest approved range — monthly and yearly floors
+          separately where both terms are listed — because the cheapest row
+          is usually a shorter duration or a smaller allowance, and pending
+          rows are not confirmed prices. None of these figures is a vendor list price,
           and none of them is a promise of today&apos;s amount.
         </p>
         <p>

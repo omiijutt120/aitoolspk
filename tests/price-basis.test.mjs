@@ -1,0 +1,83 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { collectionFacts, priceBasis } from '../src/lib/collection-facts.ts';
+import { collectionSlug } from '../src/lib/catalog-identity.mjs';
+
+/*
+ * Headline figures must come from approved rows.
+ *
+ * A pending row is an unverified offer whose detail page is deliberately
+ * noindex. When it also set the collection floor, Microsoft advertised a
+ * PKR 7 range start from a pending Hotmail account and Claude a PKR 415
+ * floor against a PKR 5,268 cheapest approved row. Pending rows stay listed
+ * and counted; they do not set the typical, range or term-band figures.
+ * groupCollections itself is not node-importable (extensionless Next
+ * imports), so its basis rule is guarded by source check plus the built
+ * HTML assertions below, mirroring price-consistency.test.mjs.
+ */
+const catalog = JSON.parse(readFileSync('data/catalog.json', 'utf8')).filter(
+  (p) => p.approval !== 'excluded'
+);
+const rowsFor = (slug) => catalog.filter((p) => collectionSlug(p) === slug);
+const median = (prices) => {
+  const sorted = [...prices].sort((a, b) => a - b);
+  const mid = Math.floor((sorted.length - 1) / 2);
+  return sorted.length % 2 === 0
+    ? Math.round((sorted[mid] + sorted[mid + 1]) / 2)
+    : sorted[mid];
+};
+
+test('price basis is approved rows, falling back to listed rows', () => {
+  for (const slug of new Set(catalog.map(collectionSlug))) {
+    const rows = rowsFor(slug);
+    const approved = rows.filter((p) => p.approval === 'approved');
+    assert.deepEqual(
+      priceBasis(rows).map((p) => p.id ?? p.slug),
+      (approved.length ? approved : rows).map((p) => p.id ?? p.slug),
+      slug
+    );
+  }
+});
+
+test('microsoft headline figures exclude the PKR 7 pending account', () => {
+  const basis = priceBasis(rowsFor('microsoft'));
+  const prices = basis.map((p) => p.price);
+  assert.equal(Math.min(...prices), 347);
+  assert.equal(median(prices), 1224);
+  assert.equal(Math.max(...prices), 4676);
+});
+
+test('groupCollections feeds prices and bands from the approved basis', () => {
+  const source = readFileSync('src/lib/collections.ts', 'utf8');
+  assert.match(source, /slugsWithApproved/);
+  assert.match(source, /if \(inBasis\(p\)\) \{/);
+});
+
+test('licence-like terms do not become a per-30-day figure', () => {
+  const microsoft = rowsFor('microsoft');
+  const facts = collectionFacts(microsoft);
+  assert.equal(facts.approvedBasis, true);
+  assert.equal(facts.cheapest.plan.price, 347);
+  // The 100-year key (PKR 1,383) must not be the "cheapest twelve-month row"
+  // at ~PKR 1 per 30 days; the yearly pick is a real 12-month-scale row.
+  assert.ok(facts.yearly.months <= 36);
+  assert.ok(facts.yearly.perMonth > 10);
+  // Duration/warranty counts still describe every listed row.
+  assert.equal(facts.count, microsoft.length);
+  assert.equal(facts.stated + facts.unstated, microsoft.length);
+});
+
+test('built pages show term-separated cursor and approved microsoft figures', (t) => {
+  if (!existsSync('out/plans/microsoft/index.html')) {
+    t.skip('export not built');
+    return;
+  }
+  const microsoft = readFileSync('out/plans/microsoft/index.html', 'utf8');
+  assert.match(microsoft.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /typical approved Microsoft quote is PKR 1,224/);
+  assert.doesNotMatch(microsoft, /priced from PKR 7 to/);
+  const cursor = readFileSync('out/plans/cursor/index.html', 'utf8');
+  assert.match(cursor.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /No Cursor Pro monthly listing/);
+  const home = readFileSync('out/index.html', 'utf8');
+  assert.doesNotMatch(home, /Range PKR 7–/);
+});

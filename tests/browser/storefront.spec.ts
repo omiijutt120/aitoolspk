@@ -49,7 +49,13 @@ test('parents partition every offer once; API, APIGPT and ZAPI stay separate fro
   for (const g of groups) {
     const plans = collectionProducts(products, g.slug);
     expect(g.count).toBe(plans.length);
-    expect(g.minPrice).toBe(Math.min(...plans.map((p) => p.price)));
+    /* Headline figures use approved rows when any exist; pending rows stay
+     * listed/counted but do not set the floor. */
+    const approved = plans.filter((p) => p.approval === 'approved');
+    const basis = approved.length ? approved : plans;
+    expect(g.approvedCount).toBe(approved.length);
+    expect(g.minPrice).toBe(Math.min(...basis.map((p) => p.price)));
+    expect(g.maxPrice).toBe(Math.max(...basis.map((p) => p.price)));
   }
 });
 
@@ -73,13 +79,23 @@ test('homepage has one parent per tool, exact counts, starting prices and workin
     await expect(cards.nth(i).locator('.collection-count')).toContainText(
       String(g.count)
     );
-    await expect(cards.nth(i).locator('strong')).toHaveText(
-      `PKR ${g.medianPrice.toLocaleString('en-PK')}`
-    );
-    if (g.maxPrice > g.minPrice) {
-      await expect(cards.nth(i).locator('.collection-range')).toContainText(
-        `Range PKR ${g.minPrice.toLocaleString('en-PK')}`
+    if (g.bands.month && g.bands.year) {
+      /* Term-separated floors, never a median across unlike terms. */
+      await expect(cards.nth(i).locator('strong')).toHaveText(
+        `1 month from PKR ${g.bands.month.minPrice.toLocaleString('en-PK')}`
       );
+      await expect(cards.nth(i).locator('.collection-range')).toContainText(
+        `1 year from PKR ${g.bands.year.minPrice.toLocaleString('en-PK')}`
+      );
+    } else {
+      await expect(cards.nth(i).locator('strong')).toHaveText(
+        `PKR ${g.medianPrice.toLocaleString('en-PK')}`
+      );
+      if (g.maxPrice > g.minPrice) {
+        await expect(cards.nth(i).locator('.collection-range')).toContainText(
+          `Range PKR ${g.minPrice.toLocaleString('en-PK')}`
+        );
+      }
     }
     expect((await request.get(`/plans/${g.slug}/`)).status()).toBe(200);
   }

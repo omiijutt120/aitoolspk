@@ -17,6 +17,8 @@ export type PlanCollection = {
   brand: string;
   logo: string | null;
   count: number;
+  /** Listed rows with seller approval recorded; the rest are pending. */
+  approvedCount: number;
   minPrice: number;
   maxPrice: number;
   /**
@@ -60,24 +62,40 @@ export function groupCollections(input: Product[]): PlanCollection[] {
   const groups = new Map<string, PlanCollection>();
   const prices = new Map<string, number[]>();
   const bandTotals = new Map<string, { month?: number[]; year?: number[] }>();
-  for (const p of orderCatalog(
-    input.filter((p) => p.approval !== 'excluded')
-  )) {
+  const listed = orderCatalog(input.filter((p) => p.approval !== 'excluded'));
+  /* Advertised figures (typical, range, term bands) come from approved rows
+   * when the collection has any. A pending row is an unverified offer whose
+   * detail page is deliberately noindex; letting it set the collection's
+   * floor advertised a bait price the seller has not confirmed (Microsoft's
+   * range started at a PKR 7 pending Hotmail account). Pending rows stay
+   * listed and counted; they just do not set the headline figures. A
+   * collection with no approved row falls back to its listed rows. */
+  const slugsWithApproved = new Set(
+    listed.filter((p) => p.approval === 'approved').map(collectionSlug)
+  );
+  const inBasis = (p: Product) =>
+    p.approval === 'approved' || !slugsWithApproved.has(collectionSlug(p));
+  for (const p of listed) {
     const slug = collectionSlug(p);
     const existing = groups.get(slug);
-    const bucket = prices.get(slug);
-    if (bucket) bucket.push(p.price);
-    else prices.set(slug, [p.price]);
-    const band = durationBand(p.duration);
-    if (band) {
-      const totals = bandTotals.get(slug) ?? {};
-      (totals[band] ??= []).push(p.price);
-      bandTotals.set(slug, totals);
+    if (inBasis(p)) {
+      const bucket = prices.get(slug);
+      if (bucket) bucket.push(p.price);
+      else prices.set(slug, [p.price]);
+      const band = durationBand(p.duration);
+      if (band) {
+        const totals = bandTotals.get(slug) ?? {};
+        (totals[band] ??= []).push(p.price);
+        bandTotals.set(slug, totals);
+      }
     }
     if (existing) {
       existing.count++;
-      existing.minPrice = Math.min(existing.minPrice, p.price);
-      existing.maxPrice = Math.max(existing.maxPrice, p.price);
+      if (p.approval === 'approved') existing.approvedCount++;
+      if (inBasis(p)) {
+        existing.minPrice = Math.min(existing.minPrice, p.price);
+        existing.maxPrice = Math.max(existing.maxPrice, p.price);
+      }
       if (!existing.categories.includes(p.category))
         existing.categories.push(p.category);
       if (!existing.logo && p.logo) existing.logo = p.logo;
@@ -88,8 +106,9 @@ export function groupCollections(input: Product[]): PlanCollection[] {
         brand: slug === 'api' ? 'APIs & developer tools' : p.brand,
         logo: slug === 'api' ? null : p.logo,
         count: 1,
-        minPrice: p.price,
-        maxPrice: p.price,
+        approvedCount: p.approval === 'approved' ? 1 : 0,
+        minPrice: inBasis(p) ? p.price : Number.POSITIVE_INFINITY,
+        maxPrice: inBasis(p) ? p.price : Number.NEGATIVE_INFINITY,
         medianPrice: p.price,
         bands: { month: null, year: null },
         categories: [p.category],

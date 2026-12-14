@@ -45,11 +45,11 @@ const collectionSeoOverrides: Record<
   { title: string; description: string; intro: string }
 > = {
   chatgpt: {
-    title: 'ChatGPT Price in Pakistan: PKR 29–96,936',
+    title: 'ChatGPT Price in Pakistan: PKR 112–96,936',
     description:
-      'ChatGPT in Pakistan: 52 seller quotes from PKR 29 to PKR 96,936 (typical PKR 4,001). Cheapest 1-month PKR 112 — shared slot vs private, confirm before paying.',
+      'ChatGPT in Pakistan: 50 approved seller quotes from PKR 112 to PKR 96,936 (typical PKR 4,396). Cheapest 1-month PKR 112 — shared slot vs private, confirm before paying.',
     intro:
-      'ChatGPT quotes in Pakistan start at PKR 29 across 52 listed plans — typically PKR 4,001 — but the PKR 29 listing has no stated term; the cheapest real 1-month plan is PKR 112, and the dearest is PKR 96,936 for ChatGPT Pro $500 (1 month). Every figure is a seller quote dated 19 October – 4 December 2026, still awaiting commercial verification — confirm duration, access and warranty on WhatsApp before paying.',
+      'Approved ChatGPT quotes in Pakistan start at PKR 112 across 50 approved plans — typically PKR 4,396 — and the dearest is PKR 96,936 for ChatGPT Pro $500 (1 month). Two further listed offers are still pending verification, including a PKR 29 Gmail-account listing with no stated term, so they are excluded from these figures. Every figure is a seller quote dated 19 October – 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
   },
   netflix: {
     title: 'Netflix Price in Pakistan: From PKR 400',

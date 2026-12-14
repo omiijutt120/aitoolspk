@@ -83,12 +83,32 @@ export function CollectionCard({
       </div>
       <div className="collection-card-bottom">
         <div>
-          <span>Typical listed price</span>
-          <strong>{money(c.medianPrice)}</strong>
-          {c.maxPrice > c.minPrice && (
-            <small className="collection-range">
-              Range {money(c.minPrice)}–{money(c.maxPrice).replace('PKR ', '')}
-            </small>
+          {c.bands.month && c.bands.year ? (
+            /* A single typical across monthly and yearly rows is a median of
+             * unlike purchases (Cursor: two Ultra monthly rows and one Pro
+             * annual row read as a PKR 38,678 entry price). Show each term's
+             * own floor instead; the collection page compares the rows. */
+            <>
+              <span>Listed by term</span>
+              <strong>1 month from {money(c.bands.month.minPrice)}</strong>
+              <small className="collection-range">
+                1 year from {money(c.bands.year.minPrice)}
+              </small>
+            </>
+          ) : (
+            <>
+              <span>
+                Typical {c.approvedCount < c.count ? 'approved' : 'listed'}{' '}
+                price
+              </span>
+              <strong>{money(c.medianPrice)}</strong>
+              {c.maxPrice > c.minPrice && (
+                <small className="collection-range">
+                  Range {money(c.minPrice)}–
+                  {money(c.maxPrice).replace('PKR ', '')}
+                </small>
+              )}
+            </>
           )}
         </div>
         <span className="collection-cta">

@@ -33,7 +33,11 @@ const money = (amount) =>
 let written = 0;
 for (const [slug, plans] of groups) {
   const brand = slug === 'api' ? 'APIs & developer tools' : plans[0].brand;
-  const sortedPrices = plans.map((p) => p.price).sort((a, b) => a - b);
+  /* Approved rows set the advertised figures when any exist, matching the
+   * cards: a pending row must not become the share-card floor. */
+  const approved = plans.filter((p) => p.approval === 'approved');
+  const basis = approved.length ? approved : plans;
+  const sortedPrices = basis.map((p) => p.price).sort((a, b) => a - b);
   const middle = Math.floor((sortedPrices.length - 1) / 2);
   const typicalPrice =
     sortedPrices.length % 2 === 0

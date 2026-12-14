@@ -24,8 +24,26 @@ const byCollection = new Map();
 for (const product of catalog) {
   const slug = collectionSlug(product);
   if (!byCollection.has(slug)) byCollection.set(slug, []);
-  byCollection.get(slug).push(product.price);
+  byCollection.get(slug).push(product);
 }
+
+/* Headline figures use approved rows when any exist: a pending, unverified
+ * row stays listed and counted but must not set the advertised floor,
+ * typical or term band (see tests/price-basis.test.mjs). */
+const basisPrices = (slug) => {
+  const rows = byCollection.get(slug);
+  const approved = rows.filter((p) => p.approval === 'approved');
+  return (approved.length ? approved : rows).map((p) => p.price);
+};
+const bandFloor = (slug, labels) => {
+  const rows = byCollection.get(slug);
+  const approved = rows.filter((p) => p.approval === 'approved');
+  const basis = approved.length ? approved : rows;
+  const prices = basis
+    .filter((p) => labels.includes(String(p.duration).trim().toLowerCase()))
+    .map((p) => p.price);
+  return prices.length ? Math.min(...prices) : null;
+};
 
 function median(prices) {
   const sorted = [...prices].sort((a, b) => a - b);
@@ -68,9 +86,10 @@ test(
     const rows = priceIndexRows();
     assert.equal(rows.length, byCollection.size);
     for (const row of rows) {
-      const prices = byCollection.get(row.slug);
-      assert.ok(prices, `price index lists an unknown collection: ${row.slug}`);
-      assert.equal(row.plans, prices.length, `${row.slug} plan count`);
+      const listed = byCollection.get(row.slug);
+      assert.ok(listed, `price index lists an unknown collection: ${row.slug}`);
+      const prices = basisPrices(row.slug);
+      assert.equal(row.plans, listed.length, `${row.slug} plan count`);
       assert.equal(row.from, Math.min(...prices), `${row.slug} starting price`);
       assert.equal(
         row.ceiling,
@@ -98,12 +117,27 @@ test(
     for (const card of cards) {
       const slug = /href="\/plans\/([^"/]+)\//.exec(card)?.[1];
       assert.ok(slug, 'homepage card links to a collection');
-      const shown = money(/<strong>PKR ([\d,]+)<\/strong>/.exec(card)[1]);
-      assert.equal(
-        shown,
-        median(byCollection.get(slug)),
-        `${slug} card median`
-      );
+      if (card.includes('Listed by term')) {
+        /* Monthly and yearly floors separately, never a median across
+         * unlike terms. */
+        const month = money(
+          /1 month from (?:<!-- -->)?PKR ([\d,]+)/.exec(card)[1]
+        );
+        const year = money(/1 year from (?:<!-- -->)?PKR ([\d,]+)/.exec(card)[1]);
+        assert.equal(
+          month,
+          bandFloor(slug, ['1 month', '1 months', '28 days', '29 days', '30 days', '31 days']),
+          `${slug} card month floor`
+        );
+        assert.equal(
+          year,
+          bandFloor(slug, ['1 year', '1 years', '12 months', '365 days']),
+          `${slug} card year floor`
+        );
+      } else {
+        const shown = money(/<strong>PKR ([\d,]+)<\/strong>/.exec(card)[1]);
+        assert.equal(shown, median(basisPrices(slug)), `${slug} card median`);
+      }
       assert.ok(!seen.has(slug), `homepage repeats ${slug}`);
       seen.add(slug);
     }

@@ -52,6 +52,10 @@ const band = (plan: Product): ListingBand => {
 
 export type CollectionFacts = {
   count: number;
+  /** True when headline figures use approved rows only (pending excluded). */
+  approvedBasis: boolean;
+  /** Rows behind the headline figures. */
+  basisCount: number;
   cheapest: ListingBand;
   dearest: ListingBand;
   /** Cheapest listing whose stated term is roughly one month. */
@@ -70,10 +74,21 @@ const NONE = /^(?:no|without) warranty\b/i;
 const UNSPECIFIED = /^(?:not specified|unknown|n\/?a|-)$/i;
 const warrantyLabel = (plan: Product) => (plan.warranty ?? '').trim();
 
+/**
+ * Rows allowed to set a collection's headline figures: approved rows when
+ * any exist, otherwise every listed row. Pending offers stay listed, but an
+ * unverified row must not become the advertised cheapest/typical figure.
+ */
+export function priceBasis(plans: Product[]): Product[] {
+  const approved = plans.filter((p) => p.approval === 'approved');
+  return approved.length > 0 ? approved : plans;
+}
+
 export function collectionFacts(plans: Product[]): CollectionFacts | null {
   if (plans.length === 0) return null;
 
-  const byPrice = [...plans].sort((a, b) => a.price - b.price);
+  const basis = priceBasis(plans);
+  const byPrice = [...basis].sort((a, b) => a.price - b.price);
   const bands = byPrice.map(band);
   const withTerm = bands.filter((b) => b.months !== null);
 
@@ -84,24 +99,35 @@ export function collectionFacts(plans: Product[]): CollectionFacts | null {
       )
       .sort((a, b) => (a.perMonth as number) - (b.perMonth as number))[0] ??
     null;
+  /* Capped at three years: a 20- or 100-year licence key divided by its term
+   * renders as ~PKR 1 per 30 days, which describes no purchase anyone makes.
+   * Licence-like rows keep their listed price and term; they just do not
+   * become the "cheapest twelve-month row" or a per-30-day figure. */
   const yearly =
     withTerm
-      .filter((b) => (b.months as number) >= 11.5)
+      .filter(
+        (b) => (b.months as number) >= 11.5 && (b.months as number) <= 36
+      )
       .sort((a, b) => (a.perMonth as number) - (b.perMonth as number))[0] ??
     null;
 
-  const byTerm = [...withTerm].sort(
+  const allWithTerm = plans
+    .map(band)
+    .filter((b) => b.months !== null);
+  const byTerm = [...allWithTerm].sort(
     (a, b) => (a.months as number) - (b.months as number)
   );
 
   return {
     count: plans.length,
+    approvedBasis: basis.length !== plans.length,
+    basisCount: basis.length,
     cheapest: bands[0],
     dearest: bands[bands.length - 1],
     monthly,
     yearly,
-    stated: withTerm.length,
-    unstated: plans.length - withTerm.length,
+    stated: allWithTerm.length,
+    unstated: plans.length - allWithTerm.length,
     shortest: byTerm[0] ?? null,
     longest: byTerm[byTerm.length - 1] ?? null,
     warrantyStated: plans.filter((p) => {

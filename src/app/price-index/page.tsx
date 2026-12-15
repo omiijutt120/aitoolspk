@@ -32,13 +32,28 @@ const streaming = rows
 const priorityRows = [...rows]
   .sort((a, b) => b.count - a.count || a.title.localeCompare(b.title, 'en'))
   .slice(0, 32);
+/* Intro and metadata figures derive from the same approved-basis rows as
+   the tables below. They were once hardcoded from the all-rows basis, so
+   the intro said 71 tools under PKR 1,000 and "ChatGPT from PKR 29"
+   (a pending row) while the table on the same page said 69 and PKR 112. */
+const rowBySlug = (slug: string) => rows.find((row) => row.slug === slug);
+const cheapestFrom = Math.min(...rows.map((row) => row.from));
+const cheapestBrands = rows
+  .filter((row) => row.from === cheapestFrom)
+  .map((row) => row.brand)
+  .join(' and ');
+const chatgpt = rowBySlug('chatgpt');
+const canva = rowBySlug('canva');
+const capcut = rowBySlug('capcut');
+const gemini = rowBySlug('gemini');
+const netflix = rowBySlug('netflix');
 
 export const metadata = makeMetadata(
   // This is the largest impression row in the Search Console export and the
   // title never named the query. "Price index" is our internal name; people
   // type "AI tool prices in Pakistan" and the currency, so the title says that.
-  `AI Tool Prices in Pakistan: 108 Tools in PKR`,
-  `Compare 108 AI tools in PKR: ChatGPT from PKR 29, Canva & CapCut from PKR 14, Netflix from PKR 400. 815 seller quotes, ${quoteDateRangeLabel(stats.oldestQuote, stats.newestQuote)} — confirm before paying.`,
+  `AI Tool Prices in Pakistan: ${stats.tools} Tools in PKR`,
+  `Compare ${stats.tools} AI tools in PKR: ChatGPT from PKR ${chatgpt?.from}, Canva & CapCut from PKR ${canva?.from}, Netflix from PKR ${netflix?.from}. ${stats.offers} quotes, ${quoteDateRangeLabel(stats.oldestQuote, stats.newestQuote)} — confirm before paying.`,
   '/price-index/'
 );
 
@@ -132,12 +147,14 @@ export default function PriceIndex() {
         <p className="eyebrow">PRICE INDEX</p>
         <h1>Every listed price, one index.</h1>
         <p>
-          AI tools in Pakistan start from PKR 4 in this index — Discord and
-          Telegram quotes — and 71 of the 108 tools have at least one listed
-          quote at or below PKR 1,000. Popular starting quotes: ChatGPT from PKR
-          29 (52 plans), Canva and CapCut from PKR 14, Gemini from PKR 419,
-          Netflix from PKR 400. Every figure is a seller quote; approved offers
-          carry an owner-confirmed quote date, while pending offers still await
+          AI tools in Pakistan start from PKR {cheapestFrom} in this index —{' '}
+          {cheapestBrands} quotes — and {underThousand.length} of the{' '}
+          {stats.tools} tools have a starting quote at or below PKR 1,000.
+          Popular starting quotes: ChatGPT from PKR {chatgpt?.from} (
+          {chatgpt?.count} plans), Canva from PKR {canva?.from} and CapCut from
+          PKR {capcut?.from}, Gemini from PKR {gemini?.from}, Netflix from PKR{' '}
+          {netflix?.from}. Every figure is a seller quote; approved offers carry
+          an owner-confirmed quote date, while pending offers still await
           commercial verification — use it as a starting point, then confirm the
           exact package, duration and warranty on WhatsApp before paying.
         </p>

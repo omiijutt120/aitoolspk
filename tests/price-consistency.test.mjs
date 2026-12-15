@@ -120,13 +120,20 @@ test(
       if (card.includes('1 month from')) {
         /* Monthly and yearly floors separately, never a median across
          * unlike terms. */
-        const month = money(
-          /<strong>PKR ([\d,]+)<\/strong>/.exec(card)[1]
+        const month = money(/<strong>PKR ([\d,]+)<\/strong>/.exec(card)[1]);
+        const year = money(
+          /1 year from (?:<!-- -->)?PKR ([\d,]+)/.exec(card)[1]
         );
-        const year = money(/1 year from (?:<!-- -->)?PKR ([\d,]+)/.exec(card)[1]);
         assert.equal(
           month,
-          bandFloor(slug, ['1 month', '1 months', '28 days', '29 days', '30 days', '31 days']),
+          bandFloor(slug, [
+            '1 month',
+            '1 months',
+            '28 days',
+            '29 days',
+            '30 days',
+            '31 days',
+          ]),
           `${slug} card month floor`
         );
         assert.equal(
@@ -141,5 +148,71 @@ test(
       assert.ok(!seen.has(slug), `homepage repeats ${slug}`);
       seen.add(slug);
     }
+  }
+);
+
+test(
+  'the price-index intro and metadata agree with its own table',
+  { skip: !BUILT && 'run npm run build first' },
+  () => {
+    /* Regression: the intro/metadata once hardcoded all-rows figures
+     * (71 tools under PKR 1,000, "ChatGPT from PKR 29", cheapest PKR 4
+     * credited to Discord and Telegram) while the approved-basis table
+     * on the same page said 69, PKR 112 and Discord from PKR 347. */
+    const html = readFileSync('out/price-index/index.html', 'utf8');
+    const text = html
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+    const floors = new Map(priceIndexRows().map((row) => [row.slug, row.from]));
+    const under = [...floors.values()].filter((from) => from <= 1000).length;
+
+    const intro = new RegExp(
+      `(\\d+) of the ${floors.size} tools have a starting quote at or below PKR 1,000`
+    ).exec(text);
+    assert.ok(intro, 'intro states the under-PKR-1,000 count');
+    assert.equal(Number(intro[1]), under, 'intro count matches the table');
+
+    const section = new RegExp(
+      `(\\d+) of the ${floors.size} tools have at least one listed quote at or below PKR 1,000`
+    ).exec(text);
+    assert.ok(section, 'section states the under-PKR-1,000 count');
+    assert.equal(Number(section[1]), under, 'section count matches the table');
+
+    for (const [name, slug] of [
+      ['ChatGPT', 'chatgpt'],
+      ['Canva', 'canva'],
+      ['CapCut', 'capcut'],
+      ['Gemini', 'gemini'],
+      ['Netflix', 'netflix'],
+    ]) {
+      assert.match(
+        text,
+        new RegExp(`${name} from PKR ${floors.get(slug)}\\b`),
+        `${name} intro floor matches the table`
+      );
+    }
+
+    const cheapest = Math.min(...floors.values());
+    const cheapestIntro = new RegExp(
+      `start from PKR ${cheapest} in this index — ([^—]+) quotes —`
+    ).exec(text);
+    assert.ok(cheapestIntro, 'intro credits the cheapest quote');
+    for (const [slug, from] of floors) {
+      if (from > cheapest) {
+        assert.ok(
+          !cheapestIntro[1].toLowerCase().includes(slug),
+          `cheapest credit must not name ${slug} (from PKR ${from})`
+        );
+      }
+    }
+
+    const description = /<meta name="description" content="([^"]+)"/.exec(html);
+    assert.ok(description, 'meta description present');
+    assert.match(
+      description[1],
+      new RegExp(`ChatGPT from PKR ${floors.get('chatgpt')}\\b`),
+      'metadata ChatGPT floor matches the table'
+    );
   }
 );

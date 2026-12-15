@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import { author, authorPath } from '@/lib/author';
 export function Footer() {
   return (
     <footer className="footer">
@@ -10,7 +11,7 @@ export function Footer() {
             <Link className="brand" href="/">
               <Image
                 src="/brand/symbol-small.webp"
-                alt=""
+                alt="AiToolsPk logo"
                 width={34}
                 height={34}
                 sizes="34px"
@@ -54,6 +55,9 @@ export function Footer() {
             <p className="footer-label">THE DETAILS</p>
             <Link href="/about/">About AiToolsPk</Link>
             <Link href="/editorial-policy/">How we compare plans</Link>
+            <Link href={authorPath}>
+              {author.name}, {author.role.toLowerCase()}
+            </Link>
             <Link href="/privacy-policy/">Privacy policy</Link>
             <Link href="/terms/">Terms of service</Link>
             <span className="muted text-sm">Pakistan · Prices in PKR</span>

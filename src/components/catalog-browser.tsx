@@ -591,7 +591,7 @@ export function CatalogBrowser({
                       width={24}
                       height={24}
                       sizes="24px"
-                      alt=""
+                      alt={`${p.title} logo`}
                     />
                   )}
                   <span>
@@ -703,7 +703,7 @@ export function CatalogBrowser({
                     width={18}
                     height={18}
                     sizes="18px"
-                    alt=""
+                    alt={`${p.brand} logo`}
                   />
                 )}
                 {p.brand}

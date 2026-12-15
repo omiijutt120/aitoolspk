@@ -84,6 +84,56 @@ for (const [slug, plans] of groups) {
 }
 await writeFile(cachePath, `${JSON.stringify(nextCache, null, 2)}\n`);
 
+// One share card per category, so category links do not all fall back to the
+// default social image. Category names come from the same source the pages
+// render (src/lib/categories.ts); figures follow the approved-row basis.
+await mkdir('public/og/categories', { recursive: true });
+const categorySource = await readFile('src/lib/categories.ts', 'utf8');
+const categoryDefs = [
+  ...categorySource.matchAll(/slug: '([^']+)',\s*\n\s*name: '([^']+)'/g),
+].map((match) => ({ slug: match[1], name: match[2] }));
+for (const category of categoryDefs) {
+  const plans = catalog.filter(
+    (p) => p.approval !== 'excluded' && p.category === category.slug
+  );
+  const approved = plans.filter((p) => p.approval === 'approved');
+  const basis = approved.length ? approved : plans;
+  const sortedPrices = basis.map((p) => p.price).sort((a, b) => a - b);
+  const middle = Math.floor((sortedPrices.length - 1) / 2);
+  const typicalPrice = sortedPrices.length
+    ? sortedPrices.length % 2 === 0
+      ? Math.round((sortedPrices[middle] + sortedPrices[middle + 1]) / 2)
+      : sortedPrices[middle]
+    : null;
+  const chunks =
+    category.name.match(/.{1,30}(?:\s|$)|\S{1,30}/g) || [category.name];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+    <rect width="1200" height="630" fill="#f5f5f3"/><rect x="32" y="32" width="1136" height="566" rx="30" fill="#fff" stroke="#dededb"/>
+    <text x="82" y="107" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#18191b">AiToolsPk</text>
+    <text x="1118" y="105" text-anchor="end" font-family="Arial,sans-serif" font-size="22" fill="#666">aitoolspk.tech</text>
+    ${chunks
+      .slice(0, 2)
+      .map(
+        (line, i) =>
+          `<text x="82" y="${322 + i * 65}" font-family="Arial,sans-serif" font-size="57" font-weight="700" fill="#18191b">${escape(line.trim())}</text>`
+      )
+      .join('')}
+    <text x="82" y="453" font-family="Arial,sans-serif" font-size="27" fill="#555">${plans.length} listed ${plans.length === 1 ? 'plan' : 'plans'}${typicalPrice ? ` · Typical ${escape(money(typicalPrice))}` : ''}</text>
+    <line x1="82" y1="489" x2="1118" y2="489" stroke="#e4e4e0"/>
+    <text x="82" y="542" font-family="Arial,sans-serif" font-size="25" fill="#333">Compare duration, access &amp; seller warranty</text>
+    <text x="1118" y="542" text-anchor="end" font-family="Arial,sans-serif" font-size="21" fill="#666">Confirm current quote</text>
+  </svg>`;
+  const hash = createHash('sha256').update(svg).digest('hex');
+  const output = `public/og/categories/${category.slug}.png`;
+  const cacheKey = `category:${category.slug}`;
+  nextCache[cacheKey] = hash;
+  if (cache[cacheKey] === hash && (await stat(output).catch(() => null)))
+    continue;
+  await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(output);
+  written++;
+}
+await writeFile(cachePath, `${JSON.stringify(nextCache, null, 2)}\n`);
+
 // One share card per article. Reusing the collection image on every post made
 // a shared link look identical whether it opened the ChatGPT guide or the
 // Notion one, so each post gets its own title card.

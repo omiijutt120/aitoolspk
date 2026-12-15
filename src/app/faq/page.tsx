@@ -1,6 +1,6 @@
 import { Document } from '@/components/document';
-import { FaqList } from '@/components/faq';
-import { metadata as makeMetadata } from '@/lib/seo';
+import { FaqList, faqs } from '@/components/faq';
+import { JsonLd, metadata as makeMetadata } from '@/lib/seo';
 export const metadata = makeMetadata(
   'AI subscription FAQ: PKR prices, access, warranty',
   'Answers about PKR pricing, WhatsApp orders, product approval, warranty terms, account safety and refunds at AiToolsPk.',
@@ -15,6 +15,17 @@ export default function Faq() {
       lead="Read these answers before placing an order. Exact product terms always matter."
     >
       <FaqList />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map(([q, a]) => ({
+            '@type': 'Question',
+            name: q,
+            acceptedAnswer: { '@type': 'Answer', text: a },
+          })),
+        }}
+      />
     </Document>
   );
 }

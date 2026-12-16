@@ -207,18 +207,20 @@ test('pending premium and legacy offers stay out of indexing and purchase-rich s
   }
 });
 
-test('unknown paths remain real 404s and buyer FAQs remain visible without retired rich-result markup', async ({
+test('unknown paths remain real 404s and buyer FAQs remain visible with FAQPage schema', async ({
   page,
   request,
 }) => {
   expect((await request.get('/guides/not-a-real-guide/')).status()).toBe(404);
   await page.goto('/faq/');
   await expect(page.locator('.faq-list details')).toHaveCount(faqs.length);
+  // Owner checklist 2026-12-16: FAQ schema is required site-wide; /faq/
+  // emits FAQPage from its visible Q&As (PR #32), matching product pages.
   expect(
     (
       await page.locator('script[type="application/ld+json"]').allTextContents()
     ).some((t) => JSON.parse(t)['@type'] === 'FAQPage')
-  ).toBe(false);
+  ).toBe(true);
 });
 
 test.describe('guide reading without JavaScript', () => {

@@ -40,7 +40,7 @@ export function Header() {
         <Link href="/" className="brand" aria-label="AiToolsPk home">
           <Image
             src="/brand/symbol-small.webp"
-            alt=""
+            alt="AiToolsPk logo"
             width={38}
             height={38}
             sizes="38px"

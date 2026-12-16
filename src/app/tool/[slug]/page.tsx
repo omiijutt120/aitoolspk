@@ -40,7 +40,12 @@ export async function generateMetadata({
   const copy = productSearchCopy(p);
   const publication = productPublication(p);
   return {
-    ...metadata(copy.title, copy.description, `/tool/${slug}/`),
+    ...metadata(
+      copy.title,
+      copy.description,
+      `/tool/${slug}/`,
+      `/og/collections/${collectionSlug(p)}.png`
+    ),
     robots: publication.indexable
       ? { index: true, follow: true }
       : { index: false, follow: true },
@@ -438,12 +443,27 @@ export default async function ProductDetail({
             {
               '@type': 'ListItem',
               position: 2,
+              name: 'Tools',
+              item: `${origin}/tools/`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
               name: categoryName(p.category),
               item: `${origin}/category/${p.category}/`,
             },
             {
               '@type': 'ListItem',
-              position: 3,
+              position: 4,
+              name:
+                collectionSlug(p) === 'api'
+                  ? 'API plans'
+                  : `${p.brand} plans`,
+              item: `${origin}/plans/${collectionSlug(p)}/`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 5,
               name: p.name,
               item: `${origin}/tool/${p.slug}/`,
             },

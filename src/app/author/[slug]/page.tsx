@@ -100,7 +100,7 @@ export default async function AuthorPage({
           '@id': `${origin}${authorPath}#page`,
           url: `${origin}${authorPath}`,
           name: `${author.name} — ${author.role}`,
-          about: { '@id': `${origin}#author-${author.slug}` },
+          about: { '@id': `${origin}/#author-${author.slug}` },
           isPartOf: { '@id': `${origin}/#website` },
           inLanguage: 'en-PK',
           mainEntity: authorSchema(origin),

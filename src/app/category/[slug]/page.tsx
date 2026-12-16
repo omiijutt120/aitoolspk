@@ -37,7 +37,8 @@ export async function generateMetadata({
             c.description + ' Compare exact plans and PKR prices.',
             page
           ),
-          pagePath(`/category/${slug}/`, page)
+          pagePath(`/category/${slug}/`, page),
+          `/og/categories/${slug}.png`
         ),
         robots: pageRobots(page),
       }

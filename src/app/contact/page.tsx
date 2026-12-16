@@ -1,6 +1,7 @@
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 import { Document } from '@/components/document';
+import { ContactForm } from '@/components/contact-form';
 import { metadata as makeMetadata } from '@/lib/seo';
 export const metadata = makeMetadata(
   'Contact and order support',
@@ -37,6 +38,21 @@ export default function Contact() {
           payment card details, recovery keys or security codes.
         </p>
       </div>
+      <h2>Send us a message</h2>
+      <p>
+        Fill this in and it opens WhatsApp with your message ready to send to
+        the same number. Prefer to write it yourself? Use the WhatsApp button
+        above instead.
+      </p>
+      <ContactForm />
+      <h2>How payment works</h2>
+      <p>
+        Orders are confirmed on WhatsApp first — exact plan, duration and
+        final PKR price. In Pakistan you then pay via Easypaisa or JazzCash;
+        no international card is needed. International clients can pay via
+        Binance. Confirm the exact plan and price on WhatsApp before paying,
+        and never share passwords, OTPs or recovery codes.
+      </p>
       <h2>Before you send a message</h2>
       <p>
         AiToolsPk is an independent catalog and seller contact. We do not claim

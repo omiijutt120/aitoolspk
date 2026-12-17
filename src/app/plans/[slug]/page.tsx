@@ -38,8 +38,9 @@ export function generateStaticParams() {
   return collections.map((c) => ({ slug: c.slug }));
 }
 // Per-collection snippet overrides (2026-11-30 SEO pack). Titles are base
-// titles; the layout appends " | AiToolsPk". Figures are the pages' own
-// seller quotes dated 2026-10-19 (Gemini 19-24 Oct), unverified.
+// titles; the layout appends " | AiToolsPk". Figures use the approved-row
+// basis the collection headline uses (pending rows excluded); the intro
+// regression test keeps them in step with data/catalog.json.
 const collectionSeoOverrides: Record<
   string,
   { title: string; description: string; intro: string }
@@ -54,25 +55,45 @@ const collectionSeoOverrides: Record<
   netflix: {
     title: 'Netflix Price in Pakistan: From PKR 400',
     description:
-      'Netflix in Pakistan costs Rs 250–Rs 1,100/month. Seller quotes start at PKR 400 for 1 month (typical PKR 895) — shared slot vs private, confirm before paying.',
+      'Netflix in Pakistan costs Rs 250–Rs 1,100/month. Approved seller quotes start at PKR 400 for 1 month (typical PKR 895) — confirm before paying.',
     intro:
-      "Netflix's own Pakistan plans start at Rs 250/month (Rs 250–Rs 1,100). Reseller quotes listed here start at PKR 400 for 1 month — typically PKR 895, up to PKR 4,676 for 6 months — because most are shared slots, not your own membership. Every figure is a seller quote from 19 October 2026, still awaiting commercial verification — confirm access, duration and warranty on WhatsApp before paying.",
+      "Netflix's own Pakistan plans start at Rs 250/month (Rs 250–Rs 1,100). Approved reseller quotes listed here start at PKR 400 for 1 month — typically PKR 895, up to PKR 4,676 for 6 months — because most are shared slots, not your own membership. Every figure is a seller quote dated 4 December 2026 — confirm access, duration and warranty on WhatsApp before paying.",
   },
   canva: {
     title: 'Canva Plans in Pakistan: 1 Month from PKR 72',
     description:
-      'Canva in Pakistan: 13 seller quotes from PKR 14 to PKR 20,928 (typical PKR 675). Cheapest 1-month plan PKR 72 — shared slot vs edu, confirm before paying.',
+      'Canva in Pakistan: 13 approved quotes PKR 14–20,928, typical PKR 675. Cheapest 1-month plan PKR 72 — shared slot vs edu, confirm before paying.',
     intro:
-      'Canva quotes in Pakistan start at PKR 14 across 13 listed plans — typically PKR 675 — but the PKR 14 listing is a 3-year edu slot; the cheapest real 1-month plan is PKR 72, and the dearest is PKR 20,928 for a 50-slot admin plan (12 months). Every figure is a seller quote from 19 October 2026, still awaiting commercial verification — confirm duration, access and warranty on WhatsApp before paying.',
+      'Approved Canva quotes in Pakistan start at PKR 14 across 13 approved plans — typically PKR 675 — but the PKR 14 listing is a 3-year edu slot; the cheapest real 1-month plan is PKR 72, and the dearest is PKR 20,928 for a 50-slot admin plan (12 months). Every figure is a seller quote dated 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
   },
   gemini: {
     title: 'Gemini Price in Pakistan: From PKR 419',
     description:
-      'Gemini in Pakistan: 40 seller quotes from PKR 419 to PKR 151,234 (typical PKR 29,111). Cheapest 1-month PKR 419 — shared slot vs bundle, confirm before paying.',
+      'Gemini in Pakistan: 38 approved quotes PKR 419–151,234, typical PKR 35,578. Cheapest 1-month PKR 419 — shared slot vs bundle, confirm before paying.',
     intro:
-      'Gemini quotes in Pakistan start at PKR 419 across 40 listed plans — typically PKR 29,111 — with the cheapest 1-month plan at PKR 419 and the dearest at PKR 151,234 for a 6-month Veo/Ultra bundle. The wide range is different products, not one plan at different prices. Every figure is a seller quote from 19–24 October 2026, still awaiting commercial verification — confirm duration, access and warranty on WhatsApp before paying.',
+      'Approved Gemini quotes in Pakistan start at PKR 419 across 38 approved plans — typically PKR 35,578 — with the cheapest 1-month plan at PKR 419 and the dearest at PKR 151,234 for a 6-month Veo/Ultra bundle. The wide range is different products, not one plan at different prices. Two further listed offers are still pending verification, so they are excluded from these figures. Every figure is a seller quote dated 24 October – 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
   },
 };
+
+// Priority collections that state the verified payment methods on-page
+// (Easypaisa/JazzCash in Pakistan, Binance for international clients —
+// owner-confirmed 2026-12-13). Payment, not price, is the buyer blocker in
+// this market, so the answer belongs on the landing page, not only in the
+// homepage/FAQ. Facts only: no account titles, fees or delivery terms.
+const paymentCollections = new Set([
+  'chatgpt',
+  'gemini',
+  'claude',
+  'canva',
+  'capcut',
+  'elevenlabs',
+  'lovable',
+  'cursor',
+  'perplexity',
+  'figma',
+  'adobe',
+  'netflix',
+]);
 
 export async function generateMetadata({
   params,
@@ -313,11 +334,18 @@ export default async function PlansPage({
           </p>
         </section>
       )}
-      {slug === 'chatgpt' && page === 1 && (
-        <section className="page-intro" aria-labelledby="chatgpt-how-to-pay">
-          <h2 id="chatgpt-how-to-pay">How to pay for ChatGPT in Pakistan</h2>
+      {paymentCollections.has(slug) && page === 1 && (
+        <section
+          className="page-intro"
+          aria-labelledby={`${slug}-how-to-pay`}
+        >
+          <h2 id={`${slug}-how-to-pay`}>
+            How to pay for {c.brand} in Pakistan
+          </h2>
           <p>
-            Official ChatGPT billing needs a card or app-store payment.
+            {slug === 'chatgpt'
+              ? 'Official ChatGPT billing needs a card or app-store payment. '
+              : ''}
             Through AiToolsPk you confirm the exact plan on WhatsApp and pay
             in PKR via Easypaisa or JazzCash — no international card needed.
             International clients can pay via Binance. Prices above are dated

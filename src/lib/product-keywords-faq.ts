@@ -25,6 +25,44 @@ type FaqsFile = {
   products: Record<string, { faqs: [string, string, string][] }>;
 };
 
+/**
+ * Owner-confirmed store payment methods (2026-12-13): Easypaisa/JazzCash in
+ * Pakistan, Binance for international clients. The generated FAQ shards
+ * predate that confirmation and still say payment methods are "not stated"
+ * on most products (and brands whose research PAA slots replaced the
+ * payment question, e.g. Veo/Gemini, mention Easypaisa nowhere). Normalize
+ * those stale answers here so every product page states the verified
+ * methods without regenerating 21 FAQ shards. Account title, fees,
+ * delivery and refund specifics were not provided and are not invented.
+ */
+const VERIFIED_PAYMENT_ANSWER =
+  'Yes. In Pakistan you can pay via Easypaisa or JazzCash; international clients can pay via Binance. Confirm the exact plan and price on WhatsApp at +92 371 4549245 before paying.';
+
+function verifiedPaymentAnswer(answer: string): string {
+  if (
+    answer.startsWith(
+      'The payment methods accepted for this offer are not stated'
+    )
+  ) {
+    return VERIFIED_PAYMENT_ANSWER;
+  }
+  if (answer.includes('Which payment methods the seller accepts is not stated')) {
+    return answer.replace(
+      / Which payment methods the seller accepts is not stated in the listing — confirm on WhatsApp at \+92 371 4549245 before payment\./,
+      ' In Pakistan you can pay via Easypaisa or JazzCash; international clients can pay via Binance. Confirm the exact plan and price on WhatsApp at +92 371 4549245 before paying.'
+    );
+  }
+  if (
+    answer.includes('Which payment methods the seller accepts is confirmed')
+  ) {
+    return answer.replace(
+      / Which payment methods the seller accepts is confirmed before payment\./,
+      ' In Pakistan you can pay via Easypaisa or JazzCash; international clients can pay via Binance. Confirm the exact plan and price on WhatsApp before paying.'
+    );
+  }
+  return answer;
+}
+
 const keywords = keywordsProducts as unknown as KeywordsFile['products'];
 const faqs = faqsProducts as unknown as FaqsFile['products'];
 
@@ -49,7 +87,11 @@ export function productKeywordsFor(productId: string): KeywordEntry[] {
 export function productFaqsFor(productId: string): FaqEntry[] {
   const entry = faqs[productId];
   if (!entry) return [];
-  return entry.faqs.map(([topic, q, a]) => ({ topic, q, a }));
+  return entry.faqs.map(([topic, q, a]) => ({
+    topic,
+    q,
+    a: verifiedPaymentAnswer(a),
+  }));
 }
 
 /** The FAQs shown in FAQPage JSON-LD: only the first 10, which are the ones

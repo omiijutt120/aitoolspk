@@ -67,6 +67,11 @@ const LEGACY_FAQS_FILE = path.join(ROOT, 'data/seo/product-faqs.json');
 export const WHATSAPP_NUMBER = '+92 371 4549245';
 export const WHATSAPP_URL = 'https://wa.me/923714549245';
 export const CONFIRM = 'Not verified — confirm on WhatsApp before payment.';
+// Owner-confirmed store payment methods (2026-12-13): Easypaisa/JazzCash in
+// Pakistan, Binance for international clients. Account title, fees, delivery
+// and refund specifics were NOT provided and must never be invented here.
+export const VERIFIED_PAYMENT_ANSWER =
+  `Yes. In Pakistan you can pay via Easypaisa or JazzCash; international clients can pay via Binance. Confirm the exact plan and price on WhatsApp at ${WHATSAPP_NUMBER} before paying.`;
 
 /** Exact commercial queries from the owner GSC export (2026-12-04, window 2026-12-03).
  *  ai#### numeric queries excluded (fake pattern). "ai tools pak" is site-level. */
@@ -734,9 +739,9 @@ const FAQ_TEMPLATES = [
       ? `This offer costs ${x.priceText} for 1 month.`
       : `This offer costs ${x.priceText} for ${x.durationText}. A per-month cost is not listed for it. ${CONFIRM}`],
   ['gsc-query', (x) => `Can I pay for ${x.name} with JazzCash or Easypaisa?`,
-    (x) => `The payment methods accepted for this offer are not stated in the listing. Order by messaging on WhatsApp at ${WHATSAPP_NUMBER} and confirm the accepted payment method before payment.`],
+    () => VERIFIED_PAYMENT_ANSWER],
   ['gsc-query', (x) => `Can I buy ${x.brand} without a credit card?`,
-    (x) => `You order by messaging AiToolsPk on WhatsApp at ${WHATSAPP_NUMBER} — no card details are entered on this website. Which payment methods the seller accepts is confirmed before payment.`],
+    () => `Yes. You order by messaging AiToolsPk on WhatsApp at ${WHATSAPP_NUMBER} — no card details are entered on this website. In Pakistan you can pay via Easypaisa or JazzCash; international clients can pay via Binance. Confirm the exact plan and price on WhatsApp before paying.`],
   ['gsc-query', (x) => `Is there a free ${x.brand} plan?`,
     (x) => `No free plan is listed for this offer. The listed price is ${x.priceText} for ${x.durationText}.`],
   ['gsc-query', (x) => `Where can I buy ${x.brand} in Pakistan?`,
@@ -761,8 +766,8 @@ export function researchPaaAnswer(question, ctx) {
     return `Whether it is worth buying depends on what you need it for — no worth or performance claim is made here. This offer is ${x.priceText} for ${x.durationText}.`;
   if (/easypaisa|jazzcash|meezan|telenor balance|pay in rupees|charge in rupees/.test(q))
     return q.includes('rupees')
-      ? `The listed price is ${x.priceText} in Pakistani rupees (PKR). Which payment methods the seller accepts is not stated in the listing — confirm on WhatsApp at ${WHATSAPP_NUMBER} before payment.`
-      : `The payment methods accepted for this offer are not stated in the listing. Order by messaging on WhatsApp at ${WHATSAPP_NUMBER} and confirm the accepted payment method before payment.`;
+      ? `The listed price is ${x.priceText} in Pakistani rupees (PKR). In Pakistan you can pay via Easypaisa or JazzCash; international clients can pay via Binance. Confirm the exact plan and price on WhatsApp at ${WHATSAPP_NUMBER} before paying.`
+      : VERIFIED_PAYMENT_ANSWER;
   if (/cheaper than/.test(q))
     return `Prices differ by offer. This ${x.brand} offer is ${x.priceText} for ${x.durationText}. Compare all ${x.brand} plans at ${x.collectionUrl}.`;
   if (/cheapest/.test(q))
@@ -776,7 +781,7 @@ export function researchPaaAnswer(question, ctx) {
   if (/student/.test(q))
     return `No student plan or discount is listed for this offer. ${CONFIRM}`;
   if (/without a credit card|without an international card|pakistani card/.test(q))
-    return `You order by messaging AiToolsPk on WhatsApp at ${WHATSAPP_NUMBER} — no card details are entered on this website. Which payment methods the seller accepts is confirmed before payment.`;
+    return `Yes. You order by messaging AiToolsPk on WhatsApp at ${WHATSAPP_NUMBER} — no card details are entered on this website. In Pakistan you can pay via Easypaisa or JazzCash; international clients can pay via Binance. Confirm the exact plan and price on WhatsApp before paying.`;
   if (/warranty/.test(q))
     return x.noWarranty
       ? `This offer lists no warranty.`

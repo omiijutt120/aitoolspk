@@ -233,6 +233,13 @@ export default async function ProductDetail({
                   .
                 </p>
               )}
+              <h2>How to pay</h2>
+              <p>
+                For accepted orders, payment in Pakistan is via Easypaisa or
+                JazzCash — no international card needed. International
+                clients can pay via Binance. Confirm the exact plan, price
+                and availability on WhatsApp before paying.
+              </p>
               <h2>How delivery works</h2>
               <p>
                 Buy Now opens WhatsApp with the exact product and terms.

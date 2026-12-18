@@ -25,6 +25,7 @@ import {
   productPrimaryKeyword,
 } from '@/lib/product-keywords-faq';
 import { productLinkRel } from '@/lib/product-link';
+import { differentiationFor } from '@/lib/product-differentiation';
 export const dynamicParams = false;
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -80,8 +81,28 @@ export default async function ProductDetail({
   // Per-product keyword + FAQ depth (2026-12-07). Data exists for every
   // product, but FAQs render ONLY for indexable products: pending/noindex
   // products keep no FAQ section and no FAQPage JSON-LD.
-  const faqs = publication.indexable ? productFaqsFor(p.id) : [];
-  const visibleFaqs = publication.indexable ? productFaqsVisible(p.id) : [];
+  // T-03 differentiation batch: same-name groups with an override render a
+  // distinct intro, sibling comparison and pruned product-specific FAQs
+  // instead of the 70-question template block. FAQPage JSON-LD below uses
+  // visibleFaqs, so schema always matches what is visible on the page.
+  const differentiation = publication.indexable
+    ? differentiationFor(p.id)
+    : null;
+  const groupSiblings = differentiation
+    ? products
+        .filter((v) => differentiation.groupIds.includes(v.id))
+        .sort((a, b) => a.price - b.price)
+    : [];
+  const faqs = differentiation
+    ? differentiation.faqs
+    : publication.indexable
+      ? productFaqsFor(p.id)
+      : [];
+  const visibleFaqs = differentiation
+    ? differentiation.faqs
+    : publication.indexable
+      ? productFaqsVisible(p.id)
+      : [];
   const primaryKeyword = publication.indexable
     ? productPrimaryKeyword(p.id)
     : null;
@@ -121,7 +142,35 @@ export default async function ProductDetail({
             </div>
             <div className="detail-info">
               <h2>About this offer</h2>
-              <p>{p.description}</p>
+              <p>{differentiation ? differentiation.intro : p.description}</p>
+              {differentiation && groupSiblings.length > 1 && (
+                <>
+                  <h2>Compare the {groupSiblings.length} listings in this group</h2>
+                  <p>
+                    Every listing below is the same 1-month ChatGPT Pro $500
+                    offer name; what differs is the warranty length and the
+                    price. Where two listings share a warranty tier at
+                    different prices, the catalog states no access difference
+                    — ask the seller on WhatsApp what the premium buys before
+                    paying.
+                  </p>
+                  <ul>
+                    {groupSiblings.map((v) => (
+                      <li key={v.id}>
+                        {v.id === p.id ? (
+                          <strong>
+                            This listing — {v.warranty}, {money(v.price)}
+                          </strong>
+                        ) : (
+                          <Link className="underline" href={`/tool/${v.slug}/`}>
+                            {v.warranty} — {money(v.price)}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
               {!!p.features?.length && (
                 <>
                   <h2>Included features</h2>

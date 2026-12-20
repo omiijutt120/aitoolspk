@@ -87,11 +87,23 @@ export function productKeywordsFor(productId: string): KeywordEntry[] {
 export function productFaqsFor(productId: string): FaqEntry[] {
   const entry = faqs[productId];
   if (!entry) return [];
-  return entry.faqs.map(([topic, q, a]) => ({
+  const normalized = entry.faqs.map(([topic, q, a]) => ({
     topic,
     q,
     a: verifiedPaymentAnswer(a),
   }));
+  // Brands with extra research PAA questions (e.g. Gemini/Veo) lost the
+  // payment-methods FAQ slot entirely, so normalization alone leaves them
+  // with no Easypaisa/JazzCash answer. Insert the verified payment FAQ
+  // (after the price questions, inside the visible first 10) when missing.
+  if (!normalized.some((faq) => faq.a.includes('Easypaisa'))) {
+    normalized.splice(7, 0, {
+      topic: 'payment',
+      q: 'Can I pay with Easypaisa or JazzCash?',
+      a: VERIFIED_PAYMENT_ANSWER,
+    });
+  }
+  return normalized;
 }
 
 /** The FAQs shown in FAQPage JSON-LD: only the first 10, which are the ones

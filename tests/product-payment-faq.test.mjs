@@ -89,6 +89,21 @@ test('loader normalizes stale shard payment answers catalog-wide', () => {
   assert.match(loader, /international clients can pay via Binance/);
 });
 
+test('loader inserts payment FAQ when research PAA displaced it', () => {
+  // Gemini/Veo-type products lost the payment slot to extra brand
+  // questions (confirmed live 2026-12-20: 70 FAQs, none mentioning
+  // Easypaisa). The loader must insert the verified payment FAQ.
+  let missingInShards = 0;
+  for (const entry of Object.values(faqsFile.products)) {
+    if (!entry.faqs.some(([, , a]) => a.includes('Easypaisa'))) {
+      missingInShards += 1;
+    }
+  }
+  assert.ok(missingInShards > 0, 'some products lack a payment FAQ in shards');
+  assert.match(loader, /Can I pay with Easypaisa or JazzCash\?/);
+  assert.match(loader, /!normalized\.some\(\(faq\) => faq\.a\.includes\('Easypaisa'\)\)/);
+});
+
 test('every product page template states how to pay', () => {
   assert.match(productPage, /<h2>How to pay<\/h2>/);
   assert.match(productPage, /payment in Pakistan is via Easypaisa or/);

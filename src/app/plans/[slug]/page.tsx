@@ -48,28 +48,28 @@ const collectionSeoOverrides: Record<
   chatgpt: {
     title: 'ChatGPT Price in Pakistan: PKR 112–96,936',
     description:
-      'ChatGPT in Pakistan: 50 approved quotes PKR 112–96,936, typical PKR 4,396. Cheapest 1-month PKR 112 — shared vs private, confirm before paying.',
+      'ChatGPT price in Pakistan: PKR 112–96,936, typical PKR 4,396. Pay via Easypaisa/JazzCash, no card needed — confirm plan before paying.',
     intro:
       'Approved ChatGPT quotes in Pakistan start at PKR 112 across 50 approved plans — typically PKR 4,396 — and the dearest is PKR 96,936 for ChatGPT Pro $500 (1 month). Two further listed offers are still pending verification, including a PKR 29 Gmail-account listing with no stated term, so they are excluded from these figures. Every figure is a seller quote dated 19 October – 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
   },
   netflix: {
     title: 'Netflix Price in Pakistan: From PKR 400',
     description:
-      'Netflix in Pakistan costs Rs 250–Rs 1,100/month. Approved seller quotes start at PKR 400 for 1 month (typical PKR 895) — confirm before paying.',
+      'Netflix price in Pakistan from PKR 400/month (typical PKR 895). Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
     intro:
       "Netflix's own Pakistan plans start at Rs 250/month (Rs 250–Rs 1,100). Approved reseller quotes listed here start at PKR 400 for 1 month — typically PKR 895, up to PKR 4,676 for 6 months — because most are shared slots, not your own membership. Every figure is a seller quote dated 4 December 2026 — confirm access, duration and warranty on WhatsApp before paying.",
   },
   canva: {
-    title: 'Canva Plans in Pakistan: 1 Month from PKR 72',
+    title: 'Canva Pro Price in Pakistan: 1 Month from PKR 72',
     description:
-      'Canva in Pakistan: 13 approved quotes PKR 14–20,928, typical PKR 675. Cheapest 1-month plan PKR 72 — shared slot vs edu, confirm before paying.',
+      'Canva Pro price in Pakistan: 1 month from PKR 72, typical PKR 675. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
     intro:
       'Approved Canva quotes in Pakistan start at PKR 14 across 13 approved plans — typically PKR 675 — but the PKR 14 listing is a 3-year edu slot; the cheapest real 1-month plan is PKR 72, and the dearest is PKR 20,928 for a 50-slot admin plan (12 months). Every figure is a seller quote dated 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
   },
   gemini: {
     title: 'Gemini Price in Pakistan: From PKR 419',
     description:
-      'Gemini in Pakistan: 38 approved quotes PKR 419–151,234, typical PKR 35,578. Cheapest 1-month PKR 419 — shared slot vs bundle, confirm before paying.',
+      'Gemini price in Pakistan: PKR 419–151,234, typical PKR 35,578. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
     intro:
       'Approved Gemini quotes in Pakistan start at PKR 419 across 38 approved plans — typically PKR 35,578 — with the cheapest 1-month plan at PKR 419 and the dearest at PKR 151,234 for a 6-month Veo/Ultra bundle. The wide range is different products, not one plan at different prices. Two further listed offers are still pending verification, so they are excluded from these figures. Every figure is a seller quote dated 24 October – 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
   },
@@ -152,9 +152,16 @@ export async function generateMetadata({
   const head = entertainment
     ? `${name} plans in Pakistan: `
     : `${name} in Pakistan: `;
-  const tail = `${collection.count} dated seller ${
-    collection.count === 1 ? 'quote' : 'quotes'
-  }, compared by duration, access and warranty.`;
+  // Priority collections lead the snippet tail with the verified payment
+  // answer (Easypaisa/JazzCash, no card — owner-confirmed 2026-12-13): it is
+  // the documented buyer blocker, and the snippet is what earns the click.
+  const tail = paymentCollections.has(slug)
+    ? `${collection.count} dated seller ${
+        collection.count === 1 ? 'quote' : 'quotes'
+      }. Pay via Easypaisa/JazzCash, no card needed.`
+    : `${collection.count} dated seller ${
+        collection.count === 1 ? 'quote' : 'quotes'
+      }, compared by duration, access and warranty.`;
   const monthBand = collection.bands.month;
   const yearBand = collection.bands.year;
   const monthText = monthBand ? describeBand('1 month', monthBand) : null;

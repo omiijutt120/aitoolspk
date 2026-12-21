@@ -47,7 +47,7 @@ export function MotionLayer() {
 
     // Desktop-only soft cursor halo; never replaces the native cursor.
     let halo: HTMLDivElement | undefined;
-    let moveHandler: ((event: PointerEvent) => void) | undefined;
+    let moveHandler: ((event: PointerEvent) => void) | undefined;\n    let leaveHandler: (() => void) | undefined;
     if (!reduceMotion && finePointer) {
       halo = document.createElement('div');
       halo.className = 'lux-cursor-halo';
@@ -66,7 +66,7 @@ export function MotionLayer() {
       window.removeEventListener('scroll', updateProgress);
       window.removeEventListener('resize', updateProgress);
       observer?.disconnect();
-      if (moveHandler) window.removeEventListener('pointermove', moveHandler);
+      if (moveHandler) window.removeEventListener('pointermove', moveHandler);\n      if (leaveHandler) window.removeEventListener('pointerleave', leaveHandler);
       halo?.remove();
       document.documentElement.style.removeProperty('--scroll-progress');
     };

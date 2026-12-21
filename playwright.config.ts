@@ -19,6 +19,11 @@ export default defineConfig({
   workers: 1,
   use: {
     baseURL,
+    // The redesign's reveal/drift animations leave elements mid-fade or
+    // perpetually moving, which axe reads as near-zero contrast and
+    // Playwright reads as unstable click targets. Tests audit the settled
+    // page; real visitors still get the full motion.
+    reducedMotion: 'reduce',
     launchOptions: {
       ...(executablePath ? { executablePath } : process.env.CI ? { channel: 'chrome' } : {}),
       chromiumSandbox,

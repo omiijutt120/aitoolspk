@@ -16,15 +16,15 @@ import { readFileSync } from 'node:fs';
 const source = readFileSync('src/app/plans/[slug]/page.tsx', 'utf8');
 const PAYMENT_LINE = 'Pay via Easypaisa/JazzCash, no card needed';
 
-test('all four collection snippet overrides carry the payment line', () => {
+test('all collection snippet overrides carry the payment line', () => {
   const overrides = source.slice(
     source.indexOf('const collectionSeoOverrides'),
-    source.indexOf('const paymentCollections')
+    source.indexOf('// Every collection states')
   );
   const descriptions = [...overrides.matchAll(/description:\s*\n?\s*'([^']+)'/g)].map(
     (m) => m[1]
   );
-  assert.equal(descriptions.length, 4);
+  assert.equal(descriptions.length, 5);
   for (const description of descriptions) {
     assert.ok(
       description.includes(PAYMENT_LINE),
@@ -41,11 +41,21 @@ test('all four collection snippet overrides carry the payment line', () => {
   }
 });
 
-test('generic priority-collection meta tail carries the payment line', () => {
+test('generic collection meta tail carries the payment line for every collection', () => {
+  // Extended 2026-12-21 from the 12 priority collections to all collections
+  // (TradingView, GSC position 19, was the verified gap): no slug gate.
   assert.ok(
-    source.includes('paymentCollections.has(slug)') &&
-      source.includes(`. ${PAYMENT_LINE}.`),
-    'priority-collection tail no longer states Easypaisa/JazzCash payment'
+    !source.includes('paymentCollections') &&
+      source.includes(`}. ${PAYMENT_LINE}.`),
+    'collection tail no longer states Easypaisa/JazzCash payment for all collections'
+  );
+  assert.ok(
+    source.includes("title: 'TradingView Price in Pakistan: From PKR 690'"),
+    'TradingView override title drifted'
+  );
+  assert.ok(
+    source.includes("title: 'Netflix Packages Price in Pakistan: From PKR 400'"),
+    'Netflix title drifted from observed "netflix packages price in pakistan" demand'
   );
 });
 

@@ -39,12 +39,14 @@ function approvedStats(slug) {
   };
 }
 
-test('priority collections state the verified payment methods on-page', () => {
-  const set = /const paymentCollections = new Set\(\[([\s\S]*?)\]\)/.exec(
-    source
+test('every collection states the verified payment methods on-page', () => {
+  // Extended 2026-12-21 from the 12 priority collections to all collections
+  // under the owner's every-product/every-page mandate; TradingView (GSC
+  // position 19) was the verified gap. No slug gate may return.
+  assert.ok(
+    !source.includes('paymentCollections'),
+    'payment section is gated to a slug set again'
   );
-  assert.ok(set, 'paymentCollections set present');
-  const slugs = [...set[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   for (const slug of [
     'chatgpt',
     'gemini',
@@ -58,14 +60,15 @@ test('priority collections state the verified payment methods on-page', () => {
     'figma',
     'adobe',
     'netflix',
+    'tradingview',
+    'notion',
+    'midjourney',
   ]) {
-    assert.ok(slugs.includes(slug), `${slug} shows the payment section`);
     assert.ok(
       catalog.some((p) => collectionSlug(p) === slug),
       `${slug} is a real collection`
     );
   }
-  assert.match(source, /paymentCollections\.has\(slug\) && page === 1/);
   assert.match(source, /How to pay for \{c\.brand\} in Pakistan/);
   assert.match(source, /pay\s+in PKR via Easypaisa or JazzCash/);
   assert.match(source, /International clients can pay via Binance/);

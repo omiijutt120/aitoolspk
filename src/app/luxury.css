@@ -311,7 +311,10 @@ hr { border-color: #e8e4db; }
   .catalog-entry-actions .button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto !important; }
+  .store-hero-copy, .tool-wall, .tool-wall-icons a, .api-spotlight::after, .store-hero::before {
+    animation: none !important;
+  }
 }
 
 

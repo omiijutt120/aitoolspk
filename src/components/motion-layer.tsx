@@ -58,8 +58,9 @@ export function MotionLayer() {
         document.documentElement.style.setProperty('--pointer-y', event.clientY + 'px');
         halo?.classList.add('is-active');
       };
+      leaveHandler = () => halo?.classList.remove('is-active');
       window.addEventListener('pointermove', moveHandler, { passive: true });
-      window.addEventListener('pointerleave', () => halo?.classList.remove('is-active'));
+      window.addEventListener('pointerleave', leaveHandler);
     }
 
     return () => {

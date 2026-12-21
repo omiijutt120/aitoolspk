@@ -5,6 +5,7 @@ import { JsonLd, origin } from '@/lib/seo';
 import './globals.css';
 import './storefront.css';
 import './blog.css';
+import './luxury.css';
 import { EventBridge } from '@/components/event-bridge';
 import { CanonicalGuard } from '@/components/canonical-guard';
 export const metadata: Metadata = {

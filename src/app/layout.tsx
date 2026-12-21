@@ -8,6 +8,7 @@ import './blog.css';
 import './luxury.css';
 import { EventBridge } from '@/components/event-bridge';
 import { CanonicalGuard } from '@/components/canonical-guard';
+import { MotionLayer } from '@/components/motion-layer';
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: {
@@ -71,6 +72,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <MotionLayer />
         <Header />
         <main id="main">{children}</main>
         <Footer />

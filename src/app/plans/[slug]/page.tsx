@@ -53,7 +53,7 @@ const collectionSeoOverrides: Record<
       'Approved ChatGPT quotes in Pakistan start at PKR 112 across 50 approved plans — typically PKR 4,396 — and the dearest is PKR 96,936 for ChatGPT Pro $500 (1 month). Two further listed offers are still pending verification, including a PKR 29 Gmail-account listing with no stated term, so they are excluded from these figures. Every figure is a seller quote dated 19 October – 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
   },
   netflix: {
-    title: 'Netflix Price in Pakistan: From PKR 400',
+    title: 'Netflix Packages Price in Pakistan: From PKR 400',
     description:
       'Netflix price in Pakistan from PKR 400/month (typical PKR 895). Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
     intro:
@@ -73,27 +73,23 @@ const collectionSeoOverrides: Record<
     intro:
       'Approved Gemini quotes in Pakistan start at PKR 419 across 38 approved plans — typically PKR 35,578 — with the cheapest 1-month plan at PKR 419 and the dearest at PKR 151,234 for a 6-month Veo/Ultra bundle. The wide range is different products, not one plan at different prices. Two further listed offers are still pending verification, so they are excluded from these figures. Every figure is a seller quote dated 24 October – 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
   },
+  tradingview: {
+    title: 'TradingView Price in Pakistan: From PKR 690',
+    description:
+      'TradingView price in Pakistan from PKR 690. Pay via Easypaisa/JazzCash, no card needed — confirm plan before paying.',
+    intro:
+      'Approved TradingView quotes in Pakistan start at PKR 690 across 2 approved plans — a 14-day Ultimate listing at PKR 690 and a 30-day Premium listing at PKR 827. Every figure is a seller quote dated 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
+  },
 };
 
-// Priority collections that state the verified payment methods on-page
+// Every collection states the verified payment methods on-page
 // (Easypaisa/JazzCash in Pakistan, Binance for international clients —
 // owner-confirmed 2026-12-13). Payment, not price, is the buyer blocker in
-// this market, so the answer belongs on the landing page, not only in the
-// homepage/FAQ. Facts only: no account titles, fees or delivery terms.
-const paymentCollections = new Set([
-  'chatgpt',
-  'gemini',
-  'claude',
-  'canva',
-  'capcut',
-  'elevenlabs',
-  'lovable',
-  'cursor',
-  'perplexity',
-  'figma',
-  'adobe',
-  'netflix',
-]);
+// this market, so the answer belongs on every landing page, not only the
+// 12 priority collections covered first (2026-12-17/20). TradingView
+// (GSC position 19, 2026-12-20 export) was the verified gap that prompted
+// extending this to all collections (2026-12-21). Facts only: no account
+// titles, fees or delivery terms.
 
 export async function generateMetadata({
   params,
@@ -152,16 +148,12 @@ export async function generateMetadata({
   const head = entertainment
     ? `${name} plans in Pakistan: `
     : `${name} in Pakistan: `;
-  // Priority collections lead the snippet tail with the verified payment
+  // Every collection leads the snippet tail with the verified payment
   // answer (Easypaisa/JazzCash, no card — owner-confirmed 2026-12-13): it is
   // the documented buyer blocker, and the snippet is what earns the click.
-  const tail = paymentCollections.has(slug)
-    ? `${collection.count} dated seller ${
-        collection.count === 1 ? 'quote' : 'quotes'
-      }. Pay via Easypaisa/JazzCash, no card needed.`
-    : `${collection.count} dated seller ${
-        collection.count === 1 ? 'quote' : 'quotes'
-      }, compared by duration, access and warranty.`;
+  const tail = `${collection.count} dated seller ${
+    collection.count === 1 ? 'quote' : 'quotes'
+  }. Pay via Easypaisa/JazzCash, no card needed.`;
   const monthBand = collection.bands.month;
   const yearBand = collection.bands.year;
   const monthText = monthBand ? describeBand('1 month', monthBand) : null;
@@ -341,7 +333,7 @@ export default async function PlansPage({
           </p>
         </section>
       )}
-      {paymentCollections.has(slug) && page === 1 && (
+      {page === 1 && (
         <section
           className="page-intro"
           aria-labelledby={`${slug}-how-to-pay`}

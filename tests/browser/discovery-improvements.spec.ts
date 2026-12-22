@@ -14,7 +14,7 @@ test('small logo slots use generated thumbnails that load on mobile and desktop'
   for (const width of [375, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const heroLogo = page.locator('.tool-wall-icons img').first();
+    const heroLogo = page.locator('.reference-float-logo').first();
     const cardLogo = page.locator('.collection-card img').first();
     await expect(heroLogo).toHaveAttribute('src', /\.small\.webp$/);
     await expect(cardLogo).toHaveAttribute('src', /\.card\.webp$/);

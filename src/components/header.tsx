@@ -28,7 +28,7 @@ export function Header() {
     <header className="header">
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="AiToolsPak home">
-          <Image src="/brand/symbol-small.webp" alt="AiToolsPak logo" width={40} height={40} sizes="40px" priority />
+          <Image src="/brand/symbol-small.webp" alt="AiToolsPk logo" width={40} height={40} sizes="40px" priority />
           <span className="brand-copy"><b>Ai Tools Pak</b><small>Your Premium AI Tools Store</small></span>
         </Link>
         <nav aria-label="Main navigation" className="desktop-nav">

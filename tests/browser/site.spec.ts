@@ -57,11 +57,11 @@ test('homepage, details and rendered UI produce no console errors', async ({
   await page.goto('/');
   await page
     .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'How to order' })
+    .getByRole('link', { name: /Products/ })
     .hover();
   await page.waitForLoadState('networkidle');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'AI tools and subscriptions in Pakistan.'
+    'Unlock the power of AI'
   );
   await expect(page.locator('.collection-card').first()).toBeVisible();
   await page.locator('.collection-card').first().click();

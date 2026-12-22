@@ -33,6 +33,15 @@ export type PlanCollection = {
    * stating that duration - it is never inferred from a different band.
    */
   bands: { month: BandSummary | null; year: BandSummary | null };
+  /**
+   * True only when the cheapest monthly and cheapest yearly listings are the
+   * same product family, so the pair can be shown side by side. When the
+   * floors come from unlike products (ElevenLabs Creator monthly vs
+   * ElevenReader yearly, Adobe Full App vs Express, Cursor Ultra vs Pro)
+   * the pair reads as one plan whose year costs less than its month, so
+   * cards and snippets fall back to typical + range instead.
+   */
+  bandsComparable: boolean;
   categories: string[];
   isApi: boolean;
 };
@@ -62,6 +71,7 @@ export function groupCollections(input: Product[]): PlanCollection[] {
   const groups = new Map<string, PlanCollection>();
   const prices = new Map<string, number[]>();
   const bandTotals = new Map<string, { month?: number[]; year?: number[] }>();
+  const bandFloors = new Map<string, { month?: Product; year?: Product }>();
   const listed = orderCatalog(input.filter((p) => p.approval !== 'excluded'));
   /* Advertised figures (typical, range, term bands) come from approved rows
    * when the collection has any. A pending row is an unverified offer whose
@@ -87,6 +97,9 @@ export function groupCollections(input: Product[]): PlanCollection[] {
         const totals = bandTotals.get(slug) ?? {};
         (totals[band] ??= []).push(p.price);
         bandTotals.set(slug, totals);
+        const floors = bandFloors.get(slug) ?? {};
+        if (!floors[band] || p.price < floors[band].price) floors[band] = p;
+        bandFloors.set(slug, floors);
       }
     }
     if (existing) {
@@ -111,6 +124,7 @@ export function groupCollections(input: Product[]): PlanCollection[] {
         maxPrice: inBasis(p) ? p.price : Number.NEGATIVE_INFINITY,
         medianPrice: p.price,
         bands: { month: null, year: null },
+        bandsComparable: false,
         categories: [p.category],
         isApi: slug === 'api',
       });
@@ -128,6 +142,12 @@ export function groupCollections(input: Product[]): PlanCollection[] {
       month: summarizeBand(totals?.month),
       year: summarizeBand(totals?.year),
     };
+    const floors = bandFloors.get(group.slug);
+    group.bandsComparable = Boolean(
+      floors?.month &&
+        floors?.year &&
+        sameFamily(floors.month, floors.year)
+    );
   }
   const collections = [...groups.values()];
   return [
@@ -143,7 +163,39 @@ export function groupCollections(input: Product[]): PlanCollection[] {
  * otherwise the typical (median) approved quote.
  */
 export function cardPrice(c: PlanCollection): number {
-  return c.bands.month && c.bands.year ? c.bands.month.minPrice : c.medianPrice;
+  return c.bands.month && c.bands.year && c.bandsComparable
+    ? c.bands.month.minPrice
+    : c.medianPrice;
+}
+
+const FAMILY_STOPWORDS = new Set([
+  'official','package','full','warranty','month','months','year','years',
+  'day','days','plan','plans','premium','version','access','account',
+  'subscription','the','and','for','with','without','no','slot','code',
+  'credit','credits','redeem','link','gift','one','time','per','in','on',
+]);
+
+/** Distinguishing product tokens: name minus brand, terms and seller noise. */
+function familyStem(p: Product): Set<string> {
+  const brandTokens = new Set(
+    p.brand.toLowerCase().split(/[^a-z]+/).filter(Boolean)
+  );
+  return new Set(
+    p.name
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter(
+        (t) =>
+          t.length > 2 && !brandTokens.has(t) && !FAMILY_STOPWORDS.has(t)
+      )
+  );
+}
+
+function sameFamily(a: Product, b: Product): boolean {
+  const stemA = familyStem(a);
+  const stemB = familyStem(b);
+  if (stemA.size === 0 || stemB.size === 0) return stemA.size === stemB.size;
+  return [...stemA].some((t) => stemB.has(t));
 }
 
 export function homeCollections(input: Product[]): PlanCollection[] {

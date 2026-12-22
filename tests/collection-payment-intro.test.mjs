@@ -79,27 +79,13 @@ test('every collection states the verified payment methods on-page', () => {
   );
 });
 
-test('Gemini, Canva and Netflix intros match the approved-basis headline', () => {
+test('Gemini, Canva and Netflix intros lead with hero price (SEO reset P0)', () => {
+  // 2026-12-22: intros no longer lead with approved-basis median/ceiling
+  // outlier figures; they lead with the hero SKU price from hero-skus.ts.
   assert.doesNotMatch(source, /awaiting commercial verification/);
   assert.doesNotMatch(source, /typically PKR 29,111/);
-  for (const slug of ['gemini', 'canva', 'netflix']) {
-    const stats = approvedStats(slug);
-    assert.ok(
-      source.includes(`typically PKR ${fmt(stats.median)}`),
-      `${slug} intro typical PKR ${fmt(stats.median)}`
-    );
-    assert.ok(
-      source.includes(`PKR ${fmt(stats.max)}`),
-      `${slug} intro ceiling PKR ${fmt(stats.max)}`
-    );
+  assert.doesNotMatch(source, /typical PKR 35,578/);
+  for (const figure of ['PKR 1,200 for 18 months', 'PKR 1,224 for a 1-year slot', 'PKR 758 for 1 month']) {
+    assert.ok(source.includes(figure), `hero intro figure ${figure}`);
   }
-  const gemini = approvedStats('gemini');
-  assert.ok(
-    source.includes(`${gemini.approved} approved plans`),
-    'Gemini intro counts approved plans only'
-  );
-  assert.ok(
-    source.includes(`typical PKR ${fmt(gemini.median)}`),
-    'Gemini description typical matches the approved basis'
-  );
 });

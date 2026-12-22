@@ -63,6 +63,9 @@ export function CollectionCostAnswer({
         {mixed
           ? ' Where the middle figure sits far above the cheapest, the listings in that duration are different products (credit packs or team seats) rather than one plan at different prices.'
           : ''}
+        {rows.length > 1 && !c.bandsComparable
+          ? ' The monthly and yearly floors come from different products, so they are not one plan at two terms — compare the named plans below.'
+          : ''}
       </p>
     </div>
   );

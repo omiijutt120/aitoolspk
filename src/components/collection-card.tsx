@@ -5,6 +5,7 @@ import type { PlanCollection } from '@/lib/collections';
 import { categoryName } from '@/lib/categories';
 import { money } from '@/lib/commerce.mjs';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
+import { heroPrice } from '@/lib/hero-skus';
 
 /**
  * The shape of the terms a collection actually lists.
@@ -83,7 +84,15 @@ export function CollectionCard({
       </div>
       <div className="collection-card-bottom">
         <div>
-          {c.bands.month && c.bands.year && c.bandsComparable ? (
+          {c.hero ? (
+            <>
+              <span>{c.hero.label}</span>
+              <strong>{heroPrice(c.hero)}</strong>
+              <small className="collection-range">
+                {c.hero.warranty} · quote {c.hero.quoteDate}
+              </small>
+            </>
+          ) : c.bands.month && c.bands.year && c.bandsComparable ? (
             /* A single typical across monthly and yearly rows is a median of
              * unlike purchases (Cursor: two Ultra monthly rows and one Pro
              * annual row read as a PKR 38,678 entry price). Show each term's

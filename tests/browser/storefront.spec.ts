@@ -79,24 +79,23 @@ test('homepage has one parent per tool, exact counts, starting prices and workin
     await expect(cards.nth(i).locator('.collection-count')).toContainText(
       String(g.count)
     );
-    if (g.bands.month && g.bands.year && g.bandsComparable) {
-      /* Term-separated floors, never a median across unlike terms. */
+    if (g.hero) {
+      /* SEO reset: cards lead with the hero plan price, not a median/range. */
+      await expect(cards.nth(i).locator('strong')).toHaveText(
+        `PKR ${g.hero.price.toLocaleString('en-PK')}/${g.hero.period}`
+      );
+      await expect(cards.nth(i).locator('.collection-range')).toContainText(
+        g.hero.warranty
+      );
+    } else if (g.bands.month && g.bands.year && g.bandsComparable) {
       await expect(cards.nth(i)).toContainText('1 month from');
       await expect(cards.nth(i).locator('strong')).toHaveText(
         `PKR ${g.bands.month.minPrice.toLocaleString('en-PK')}`
-      );
-      await expect(cards.nth(i).locator('.collection-range')).toContainText(
-        `1 year from PKR ${g.bands.year.minPrice.toLocaleString('en-PK')}`
       );
     } else {
       await expect(cards.nth(i).locator('strong')).toHaveText(
         `PKR ${g.medianPrice.toLocaleString('en-PK')}`
       );
-      if (g.maxPrice > g.minPrice) {
-        await expect(cards.nth(i).locator('.collection-range')).toContainText(
-          `Range PKR ${g.minPrice.toLocaleString('en-PK')}`
-        );
-      }
     }
     expect((await request.get(`/plans/${g.slug}/`)).status()).toBe(200);
   }

@@ -122,8 +122,8 @@ export function productSearchCopy(product, allProducts = []) {
     .trim();
   const title = `${cleanName} Price in Pakistan — ${product.duration}, ${money(product.price)}`;
   const description = product.summary
-    ? `${cleanName} price in Pakistan: ${money(product.price)} for ${product.duration}. Seller warranty for the purchased duration. Confirm on WhatsApp.`
-    : `${cleanName} price in Pakistan: ${money(product.price)} for ${product.duration}. ${product.approval === 'approved' ? 'Read exact access and warranty terms.' : 'Listed seller quote; confirm current price, access and availability on WhatsApp.'}`;
+    ? `${cleanName} price in Pakistan: ${money(product.price)} for ${product.duration}. Seller warranty for the purchased duration. Pay via Easypaisa/JazzCash — confirm on WhatsApp.`
+    : `${cleanName} price in Pakistan: ${money(product.price)} for ${product.duration}. ${product.approval === 'approved' ? 'Pay via Easypaisa/JazzCash, no card needed — confirm access and warranty on WhatsApp.' : 'Listed seller quote; confirm current price, access and availability on WhatsApp.'}`;
   return {
     title,
     description,

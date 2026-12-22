@@ -23,6 +23,7 @@ import {
   productFaqsVisible,
   productKeywordsFor,
   productPrimaryKeyword,
+  productSpecificFaqs,
 } from '@/lib/product-keywords-faq';
 import { productLinkRel } from '@/lib/product-link';
 import { differentiationFor } from '@/lib/product-differentiation';
@@ -93,16 +94,14 @@ export default async function ProductDetail({
         .filter((v) => differentiation.groupIds.includes(v.id))
         .sort((a, b) => a.price - b.price)
     : [];
+  // SEO reset (2026-12-22): product-specific fact FAQs replace the
+  // 70-question templated quota block on every indexable product.
   const faqs = differentiation
     ? differentiation.faqs
     : publication.indexable
-      ? productFaqsFor(p.id)
+      ? productSpecificFaqs(p)
       : [];
-  const visibleFaqs = differentiation
-    ? differentiation.faqs
-    : publication.indexable
-      ? productFaqsVisible(p.id)
-      : [];
+  const visibleFaqs = faqs;
   const primaryKeyword = publication.indexable
     ? productPrimaryKeyword(p.id)
     : null;
@@ -142,7 +141,12 @@ export default async function ProductDetail({
             </div>
             <div className="detail-info">
               <h2>About this offer</h2>
-              <p>{differentiation ? differentiation.intro : p.description}</p>
+              <p>
+                {differentiation
+                  ? differentiation.intro
+                  : `${p.name} in Pakistan is listed at ${money(p.price)} for ${p.duration} (${p.warranty}), seller quote dated ${p.date}. ${p.access} Confirm the exact plan on WhatsApp, then pay via Easypaisa or JazzCash — no international card needed.`}
+              </p>
+              {!differentiation && <p>{p.description}</p>}
               {differentiation && groupSiblings.length > 1 && (
                 <>
                   <h2>Compare the {groupSiblings.length} listings in this group</h2>

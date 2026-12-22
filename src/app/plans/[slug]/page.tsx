@@ -176,7 +176,7 @@ export async function generateMetadata({
   if (page === 1 && collection.hero && !collection.isApi) {
     const hero = collection.hero;
     const title = `${name} Price in Pakistan: PKR ${hero.price.toLocaleString('en-PK')}/${hero.period}`;
-    const description = `${name} price in Pakistan: ${hero.label} PKR ${hero.price.toLocaleString('en-PK')}/${hero.period} (${hero.warranty}). Pay via Easypaisa/JazzCash, no card needed.`;
+    const description = `${name} price in Pakistan: PKR ${hero.price.toLocaleString('en-PK')}/${hero.period} (${hero.warranty}). Pay via Easypaisa/JazzCash, no card needed — confirm before paying.`;
     if (title.length <= 52 && description.length <= 160) {
       return metadata(
         title,

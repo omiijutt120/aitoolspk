@@ -246,6 +246,7 @@ function pickHero(slug: string, basis: Product[]): HeroSku | null {
  * otherwise the typical (median) approved quote.
  */
 export function cardPrice(c: PlanCollection): number {
+  if (c.hero) return c.hero.price;
   return c.bands.month && c.bands.year && c.bandsComparable
     ? c.bands.month.minPrice
     : c.medianPrice;

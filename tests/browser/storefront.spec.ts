@@ -257,7 +257,7 @@ test('price filters and sort apply before grouping and survive opening a collect
   await page.locator('#sort').selectOption('price-desc');
   const prices = (
     await page.locator('.collection-card strong').allTextContents()
-  ).map((p) => Number(p.replace(/\D/g, '')));
+  ).map((p) => Number(p.match(/PKR ([\d,]+)/)?.[1].replace(/,/g, '')));
   expect(prices).toEqual([...prices].sort((a, b) => b - a));
   const first = page.locator('.collection-card').first();
   const slug = await first.getAttribute('data-collection');

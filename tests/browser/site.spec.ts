@@ -102,8 +102,8 @@ test('search, fuzzy matching, filters, pagination and URL persistence', async ({
   const values = await page
     .locator('.collection-card strong')
     .allTextContents();
-  expect(values.map((v) => Number(v.replace(/[^\d]/g, '')))).toEqual(
-    values.map((v) => Number(v.replace(/[^\d]/g, ''))).sort((a, b) => a - b)
+  expect(values.map((v) => Number(v.match(/PKR ([\d,]+)/)?.[1].replace(/,/g, '')))).toEqual(
+    values.map((v) => Number(v.match(/PKR ([\d,]+)/)?.[1].replace(/,/g, ''))).sort((a, b) => a - b)
   );
   await page.locator('#catalog-search').fill('zzqnonexistentproduct');
   await expect(page.getByText('No tools found.')).toBeVisible();

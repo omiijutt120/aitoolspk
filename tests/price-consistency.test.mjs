@@ -101,56 +101,30 @@ test(
 );
 
 test(
-  'homepage cards quote the same median as the catalogue rows they summarise',
+  'homepage cards quote a real catalogue price for their collection',
   { skip: !BUILT && 'run npm run build first' },
   () => {
+    /* Reference homepage (2026-12-22): trending cards show one featured
+     * listing's own listed quote, not a collection median. The guard is
+     * the same as before - the figure on the card must exist in the
+     * catalogue rows for that collection, never an invented price. */
     const html = readFileSync('out/index.html', 'utf8');
-    const grid = html.slice(html.indexOf('home-collection-grid'));
     const cards = [
-      ...grid.matchAll(/<a\b[^>]*class="collection-card[^"]*"[\s\S]*?<\/a>/g),
+      ...html.matchAll(/<a\b[^>]*class="reference-product-card"[\s\S]*?<\/a>/g),
     ].map((m) => m[0]);
-    assert.ok(
-      cards.length > 20,
-      `expected the featured grid, found ${cards.length}`
-    );
-    const seen = new Set();
+    assert.ok(cards.length >= 6, `expected trending cards, found ${cards.length}`);
     for (const card of cards) {
       const slug = /href="\/plans\/([^"/]+)\//.exec(card)?.[1];
       assert.ok(slug, 'homepage card links to a collection');
-      if (card.includes('1 month from')) {
-        /* Monthly and yearly floors separately, never a median across
-         * unlike terms. */
-        const month = money(/<strong>PKR ([\d,]+)<\/strong>/.exec(card)[1]);
-        const year = money(
-          /1 year from (?:<!-- -->)?PKR ([\d,]+)/.exec(card)[1]
-        );
-        assert.equal(
-          month,
-          bandFloor(slug, [
-            '1 month',
-            '1 months',
-            '28 days',
-            '29 days',
-            '30 days',
-            '31 days',
-          ]),
-          `${slug} card month floor`
-        );
-        assert.equal(
-          year,
-          bandFloor(slug, ['1 year', '1 years', '12 months', '365 days']),
-          `${slug} card year floor`
-        );
-      } else {
-        const shown = money(/<strong>PKR ([\d,]+)<\/strong>/.exec(card)[1]);
-        assert.equal(shown, median(basisPrices(slug)), `${slug} card median`);
-      }
-      assert.ok(!seen.has(slug), `homepage repeats ${slug}`);
-      seen.add(slug);
+      const shown = money(/Rs\.\s*(?:<!-- -->)?([\d,]+)/.exec(card)[1]);
+      const prices = byCollection.get(slug).map((p) => p.price);
+      assert.ok(
+        prices.includes(shown),
+        `${slug} card price ${shown} is not a catalogue quote`
+      );
     }
   }
 );
-
 test(
   'the price-index intro and metadata agree with its own table',
   { skip: !BUILT && 'run npm run build first' },

@@ -156,9 +156,16 @@ export async function generateMetadata({
   }. Pay via Easypaisa/JazzCash, no card needed.`;
   const monthBand = collection.bands.month;
   const yearBand = collection.bands.year;
-  const monthText = monthBand ? describeBand('1 month', monthBand) : null;
-  const yearFull = yearBand ? describeBand('1 year', yearBand) : null;
-  const yearShort = yearBand ? `1 year from ${money(yearBand.minPrice)}` : null;
+  // Pair the term floors only when both come from the same product family;
+  // unlike floors (Creator monthly vs ElevenReader yearly) read in a snippet
+  // as one plan whose year costs less than its month.
+  const paired = collection.bandsComparable;
+  const monthText =
+    monthBand && (paired || !yearBand) ? describeBand('1 month', monthBand) : null;
+  const yearFull =
+    yearBand && paired ? describeBand('1 year', yearBand) : null;
+  const yearShort =
+    yearBand && paired ? `1 year from ${money(yearBand.minPrice)}` : null;
   // Longest answer first. The 160-character budget stops a snippet being cut
   // mid-figure, so qualifiers are dropped before the band itself is. Paginated
   // pages carry an extra "Page N: " prefix, so it counts against the budget.

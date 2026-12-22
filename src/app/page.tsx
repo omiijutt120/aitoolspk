@@ -7,6 +7,8 @@ import { CategoryIcon } from '@/components/icon';
 import { Steps } from '@/components/steps';
 import { FaqList } from '@/components/faq';
 import { BlogCard } from '@/components/blog-card';
+import { CollectionCard } from '@/components/collection-card';
+import { groupCollections, homeCollections } from '@/lib/collections';
 import { blogPosts } from '@/lib/blog';
 import type { Metadata } from 'next';
 import { metadata as makeMetadata, origin } from '@/lib/seo';
@@ -22,6 +24,8 @@ const money = (value: number) => new Intl.NumberFormat('en-PK', { maximumFractio
 
 export default function Home() {
   const picks = featured.slice(0, 6);
+  const selected = homeCollections(products);
+  const collectionCount = groupCollections(products).length;
   return (
     <main className="reference-home">
       <section className="reference-hero">
@@ -33,6 +37,7 @@ export default function Home() {
             <Link className="reference-primary" href="/tools/">Browse products <ArrowRight size={17}/></Link>
             <Link className="reference-secondary" href="/how-to-order/">How it works <ArrowUpRight size={16}/></Link>
           </div>
+          <p className="reference-payment">Pay in PKR via Easypaisa or JazzCash — no international card needed. International clients can pay via Binance. Confirm the exact plan and price on WhatsApp before paying.</p>
           <div className="reference-trust">
             <span><ShieldCheck/> <b>Clear plan details</b></span>
             <span><Zap/> <b>Quick order support</b></span>
@@ -43,10 +48,10 @@ export default function Home() {
           <div className="reference-orbit orbit-one"/><div className="reference-orbit orbit-two"/>
           <div className="reference-art-glow"/>
           <div className="reference-art-title">YOUR AI TOOLKIT<br/><b>STARTS HERE.</b></div>
-          <div className="reference-float-card float-chat"><span className="reference-logo-mark">◎</span><b>ChatGPT</b><small>Think bigger</small></div>
-          <div className="reference-float-card float-google"><span className="google-g">G</span><b>Google AI</b><small>Create faster</small></div>
-          <div className="reference-float-card float-canva"><span className="canva-c">C</span><b>Canva</b><small>Design beautifully</small></div>
-          <div className="reference-center-orb"><div className="orb-face"><i/><i/></div><span>AI</span></div>
+          <div className="reference-float-card float-chat"><Image className="reference-float-logo" src="/logos/chatgpt.small.webp" alt="ChatGPT logo" width={38} height={38} unoptimized/><b>ChatGPT</b><small>Think bigger</small></div>
+          <div className="reference-float-card float-google"><Image className="reference-float-logo" src="/logos/google.small.webp" alt="Google logo" width={38} height={38} unoptimized/><b>Google AI</b><small>Create faster</small></div>
+          <div className="reference-float-card float-canva"><Image className="reference-float-logo" src="/logos/canva.small.webp" alt="Canva logo" width={38} height={38} unoptimized/><b>Canva</b><small>Design beautifully</small></div>
+          <Image className="reference-robot" src="/brand/robot-mascot.webp" alt="Ai Tools Pak robot mascot" width={420} height={420} priority />
           <div className="reference-art-caption">Smarter tools. Better possibilities. <ArrowUpRight size={15}/></div>
         </div>
       </section>
@@ -80,6 +85,18 @@ export default function Home() {
         <div className="reference-benefit-copy"><span className="reference-overline">WHY CHOOSE AI TOOLS PAK?</span><h2>Your trusted place to discover digital tools.</h2><p>Compare plan details, understand what is included and get help confirming the right option before you order.</p><Link className="reference-primary" href="/about/">About us <ArrowRight size={16}/></Link></div>
         <div className="reference-benefit-list"><div><ShieldCheck/><b>Transparent listings</b><small>Clear details before you decide.</small></div><div><Zap/><b>Fast assistance</b><small>Get help with plan questions.</small></div><div><Headphones/><b>Personal support</b><small>Talk through your requirements.</small></div></div>
         <Link className="reference-promo" href="/tools/"><span>THE RIGHT TOOLS<br/>FOR YOUR NEXT IDEA.</span><b>Find your next favourite tool <ArrowUpRight size={18}/></b></Link>
+      </section>
+
+      <section className="reference-catalog" aria-labelledby="featured-heading">
+        <div className="reference-section-heading featured-catalog-heading">
+          <div><span className="reference-overline">✦ EXPLORE THE CATALOGUE</span><h2 id="featured-heading">Featured tools</h2><p className="featured-catalog-count">{selected.length} featured collections · <strong>{products.length} plans</strong> across {collectionCount} collections</p></div>
+          <span className="reference-catalog-actions"><Link className="reference-secondary" href="/tools/?focus=search">Find your next tool</Link><Link className="reference-view-all" href="/tools/">Show all tools <ArrowRight size={16}/></Link></span>
+        </div>
+        <div className="collection-grid home-collection-grid">
+          {selected.map((collection) => (
+            <CollectionCard key={collection.slug} collection={collection} />
+          ))}
+        </div>
       </section>
 
       <section className="reference-how" id="ordering"><div><span className="reference-overline">SIMPLE & STRAIGHTFORWARD</span><h2>Find it. Confirm it. Get started.</h2></div><Steps/></section>

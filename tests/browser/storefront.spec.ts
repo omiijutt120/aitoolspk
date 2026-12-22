@@ -72,14 +72,14 @@ test('homepage has one parent per tool, exact counts, starting prices and workin
   const cards = page.locator('.home-collection-grid .collection-card');
   await expect(cards).toHaveCount(home.length);
   await expect(page.locator('.product-card')).toHaveCount(0);
-  await expect(page.locator('.brand').first()).toHaveText('AiToolsPk');
+  await expect(page.locator('.brand').first()).toContainText('Ai Tools Pak');
   for (let i = 0; i < home.length; i++) {
     const g = home[i];
     await expect(cards.nth(i).locator('h3')).toHaveText(g.title);
     await expect(cards.nth(i).locator('.collection-count')).toContainText(
       String(g.count)
     );
-    if (g.bands.month && g.bands.year) {
+    if (g.bands.month && g.bands.year && g.bandsComparable) {
       /* Term-separated floors, never a median across unlike terms. */
       await expect(cards.nth(i)).toContainText('1 month from');
       await expect(cards.nth(i).locator('strong')).toHaveText(
@@ -281,9 +281,7 @@ test('brand showcase opens all Canva plans and global keyboard search returns pa
   page,
 }) => {
   await page.goto('/');
-  await page
-    .getByRole('link', { name: 'Browse Canva plans', exact: true })
-    .click();
+  await page.locator('.reference-product-card[href="/plans/canva/"]').click();
   await expect(page).toHaveURL(/\/plans\/canva\//);
   await expect(page.locator('.result-count strong')).toHaveText(
     String(collectionProducts(products, 'canva').length)
@@ -314,7 +312,7 @@ test.describe('phone touch flow', () => {
     await page.getByRole('button', { name: 'Open navigation' }).tap();
     await page
       .getByRole('navigation', { name: 'Mobile navigation' })
-      .getByRole('link', { name: 'All tools', exact: true })
+      .getByRole('link', { name: 'Products', exact: true })
       .tap();
     await expect(page).toHaveURL(/\/tools\/$/);
     await page.locator('[data-collection="chatgpt"]').tap();

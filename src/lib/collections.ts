@@ -2,6 +2,7 @@ import type { Product } from './types';
 import { homeSelection, orderCatalog } from './catalog-order';
 import { collectionSlug } from './catalog-identity.mjs';
 import { durationBand } from './duration-band';
+import { heroSkus, type HeroSku } from './hero-skus';
 export { collectionSlug } from './catalog-identity.mjs';
 
 /** Cheapest and middle listed quote inside one normalized duration band. */
@@ -44,6 +45,8 @@ export type PlanCollection = {
   bandsComparable: boolean;
   categories: string[];
   isApi: boolean;
+  /** Most buyable standard plan; titles/cards lead with its price. */
+  hero: HeroSku | null;
 };
 
 export function collectionProducts(input: Product[], slug: string): Product[] {
@@ -72,6 +75,7 @@ export function groupCollections(input: Product[]): PlanCollection[] {
   const prices = new Map<string, number[]>();
   const bandTotals = new Map<string, { month?: number[]; year?: number[] }>();
   const bandFloors = new Map<string, { month?: Product; year?: Product }>();
+  const basisProducts = new Map<string, Product[]>();
   const listed = orderCatalog(input.filter((p) => p.approval !== 'excluded'));
   /* Advertised figures (typical, range, term bands) come from approved rows
    * when the collection has any. A pending row is an unverified offer whose
@@ -89,6 +93,9 @@ export function groupCollections(input: Product[]): PlanCollection[] {
     const slug = collectionSlug(p);
     const existing = groups.get(slug);
     if (inBasis(p)) {
+      const bp = basisProducts.get(slug);
+      if (bp) bp.push(p);
+      else basisProducts.set(slug, [p]);
       const bucket = prices.get(slug);
       if (bucket) bucket.push(p.price);
       else prices.set(slug, [p.price]);
@@ -127,6 +134,7 @@ export function groupCollections(input: Product[]): PlanCollection[] {
         bandsComparable: false,
         categories: [p.category],
         isApi: slug === 'api',
+        hero: null,
       });
     }
   }
@@ -148,12 +156,89 @@ export function groupCollections(input: Product[]): PlanCollection[] {
         floors?.year &&
         sameFamily(floors.month, floors.year)
     );
+    group.hero = pickHero(group.slug, basisProducts.get(group.slug) ?? []);
   }
   const collections = [...groups.values()];
   return [
     ...collections.filter((g) => !g.isApi),
     ...collections.filter((g) => g.isApi),
   ];
+}
+
+
+/**
+ * Hero plan for a collection: the most buyable standard offer, so titles,
+ * snippets and cards lead with one real price instead of an outlier range
+ * (SEO reset 2026-12-22). Hand-curated brands use hero-skus.ts; every other
+ * brand is scored from catalog facts only — approved, standard monthly (or
+ * yearly where that is the norm) term, full warranty, and penalties for
+ * API/shared/slot/edu/trial rows that describe a different purchase.
+ */
+function periodLabel(duration: string): string {
+  const d = duration.toLowerCase();
+  if (/^(30 days|1 month|31 days)$/.test(d)) return 'month';
+  if (/^(1 year|12 months|365 days)$/.test(d)) return 'year';
+  return duration;
+}
+
+function accessNote(p: Product): string {
+  const n = p.name.toLowerCase();
+  if (n.includes('slot')) return 'shared slot, not your own subscription';
+  if (n.includes('shared')) return 'shared access';
+  if (n.includes('edu')) return 'education account — eligibility applies';
+  if (n.includes('api')) return 'API access, not an app subscription';
+  if (n.includes('invite') || n.includes('join link'))
+    return 'invite-link access';
+  if (n.includes('personal')) return 'personal plan';
+  if (n.includes('owned') || n.includes('official account'))
+    return 'officially owned account';
+  return 'access type confirmed on WhatsApp before payment';
+}
+
+function heroScore(p: Product): number {
+  const n = p.name.toLowerCase();
+  const d = p.duration.toLowerCase();
+  let score = 0;
+  if (p.approval === 'approved') score += 40;
+  if (d === '1 month' || d === '30 days') score += 30;
+  else if (d === '1 year' || d === '12 months') score += 18;
+  else if (/month/.test(d)) score += 8;
+  if (/full warranty/i.test(p.warranty)) score += 15;
+  else if (/warranty/i.test(p.warranty) && !/no warranty/i.test(p.warranty))
+    score += 6;
+  if (p.stock === 'in-stock') score += 5;
+  if (/api/.test(n)) score -= 25;
+  if (/shared|slot/.test(n)) score -= 12;
+  if (/edu|student/.test(n)) score -= 10;
+  if (/trial|free|gift|code|redeem/.test(n)) score -= 20;
+  if (/credit|token/.test(n)) score -= 6;
+  if (/ultra|unlimited/.test(n)) score -= 18;
+  if (p.price <= 0) score -= 100;
+  // Prefer the middle of the price distribution over extremes.
+  score -= Math.min(28, Math.abs(Math.log10(Math.max(p.price, 1)) - 3) * 14);
+  score -= Math.min(10, p.name.length / 12);
+  return score;
+}
+
+function pickHero(slug: string, basis: Product[]): HeroSku | null {
+  const hand = heroSkus[slug];
+  // Hand hero only when that row survives the current filter set;
+  // otherwise the card would advertise a price outside the filter.
+  if (hand && basis.some((p) => p.id === hand.productId)) return hand;
+  if (!basis.length) return null;
+  const best = [...basis].sort(
+    (a, b) => heroScore(b) - heroScore(a) || a.price - b.price
+  )[0];
+  return {
+    productId: best.id,
+    label: best.name,
+    price: best.price,
+    period: periodLabel(best.duration),
+    duration: best.duration,
+    warranty: best.warranty,
+    access: accessNote(best),
+    quoteDate: best.date,
+  };
 }
 
 /**
@@ -163,6 +248,7 @@ export function groupCollections(input: Product[]): PlanCollection[] {
  * otherwise the typical (median) approved quote.
  */
 export function cardPrice(c: PlanCollection): number {
+  if (c.hero) return c.hero.price;
   return c.bands.month && c.bands.year && c.bandsComparable
     ? c.bands.month.minPrice
     : c.medianPrice;

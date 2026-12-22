@@ -31,6 +31,7 @@ import { PriceSource } from '@/components/price-source';
 import { PAGE_SIZE } from '@/lib/pagination';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
 import { blogPostsForCollection } from '@/lib/blog';
+import { heroPrice } from '@/lib/hero-skus';
 
 const collections = groupCollections(products);
 export const dynamicParams = false;
@@ -45,40 +46,101 @@ const collectionSeoOverrides: Record<
   string,
   { title: string; description: string; intro: string }
 > = {
+  // SEO reset P0 (2026-12-22): one hero price per priority collection,
+  // copied from the catalog hero SKU in src/lib/hero-skus.ts. Outlier
+  // ranges (the old ChatGPT range) no longer lead titles, snippets or
+  // intros — they answered nothing and earned no clicks. Every figure is
+  // a dated seller quote; confirm on WhatsApp before paying.
   chatgpt: {
-    title: 'ChatGPT Price in Pakistan: PKR 112–96,936',
+    title: 'ChatGPT Price in Pakistan: Plus PKR 2,917/month',
     description:
-      'ChatGPT price in Pakistan: PKR 112–96,936, typical PKR 4,396. Pay via Easypaisa/JazzCash, no card needed — confirm plan before paying.',
+      'ChatGPT Plus price in Pakistan: PKR 2,917/month. Pay via Easypaisa/JazzCash, no card needed — confirm plan on WhatsApp before paying.',
     intro:
-      'Approved ChatGPT quotes in Pakistan start at PKR 112 across 50 approved plans — typically PKR 4,396 — and the dearest is PKR 96,936 for ChatGPT Pro $500 (1 month). Two further listed offers are still pending verification, including a PKR 29 Gmail-account listing with no stated term, so they are excluded from these figures. Every figure is a seller quote dated 19 October – 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
+      'ChatGPT Plus in Pakistan is listed at PKR 2,917 for 30 days (24H warranty), seller quote dated 4 December 2026. Shared and budget Go options cost less; Pro tiers cost far more — compare the exact edition, access and warranty below. To order: confirm the plan on WhatsApp, then pay in PKR via Easypaisa or JazzCash — no international card needed.',
   },
   netflix: {
     title: 'Netflix Packages Price in Pakistan: From PKR 400',
     description:
-      'Netflix price in Pakistan from PKR 400/month (typical PKR 895). Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+      'Netflix packages price in Pakistan: 4K Premium slot PKR 758/month. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
     intro:
-      "Netflix's own Pakistan plans start at Rs 250/month (Rs 250–Rs 1,100). Approved reseller quotes listed here start at PKR 400 for 1 month — typically PKR 895, up to PKR 4,676 for 6 months — because most are shared slots, not your own membership. Every figure is a seller quote dated 4 December 2026 — confirm access, duration and warranty on WhatsApp before paying.",
+      "A Netflix Premium 4K slot in Pakistan is listed at PKR 758 for 1 month (full warranty), seller quote dated 4 December 2026. That is a shared slot, not your own membership — Netflix's own Pakistan plans start at Rs 250/month. Confirm access, duration and warranty on WhatsApp, then pay via Easypaisa or JazzCash.",
   },
   canva: {
-    title: 'Canva Pro Price in Pakistan: 1 Month from PKR 72',
+    title: 'Canva Pro Price in Pakistan: PKR 1,224/year',
     description:
-      'Canva Pro price in Pakistan: 1 month from PKR 72, typical PKR 675. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+      'Canva Pro price in Pakistan: slot PKR 1,224/year, 1-month invite from PKR 72. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
     intro:
-      'Approved Canva quotes in Pakistan start at PKR 14 across 13 approved plans — typically PKR 675 — but the PKR 14 listing is a 3-year edu slot; the cheapest real 1-month plan is PKR 72, and the dearest is PKR 20,928 for a 50-slot admin plan (12 months). Every figure is a seller quote dated 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
+      'Canva Pro in Pakistan is listed at PKR 1,224 for a 1-year slot (full warranty), seller quote dated 4 December 2026; 1-month invite-link options start at PKR 72. A slot means a seat on a Pro team, not your own subscription. Confirm access and warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
   },
   gemini: {
-    title: 'Gemini Price in Pakistan: From PKR 419',
+    title: 'Gemini Price in Pakistan: PKR 1,200/18 months',
     description:
-      'Gemini price in Pakistan: PKR 419–151,234, typical PKR 35,578. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+      'Gemini Pro price in Pakistan: PKR 1,200 for 18 months. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
     intro:
-      'Approved Gemini quotes in Pakistan start at PKR 419 across 38 approved plans — typically PKR 35,578 — with the cheapest 1-month plan at PKR 419 and the dearest at PKR 151,234 for a 6-month Veo/Ultra bundle. The wide range is different products, not one plan at different prices. Two further listed offers are still pending verification, so they are excluded from these figures. Every figure is a seller quote dated 24 October – 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
+      'Gemini Pro in Pakistan is listed at PKR 1,200 for 18 months (full seller warranty), seller quote dated 24 October 2026. API and Veo/Ultra bundles are different products at far higher prices and are labelled separately below. Confirm the exact plan on WhatsApp, then pay via Easypaisa or JazzCash.',
   },
   tradingview: {
-    title: 'TradingView Price in Pakistan: From PKR 690',
+    title: 'TradingView Price in Pakistan: PKR 827/month',
     description:
-      'TradingView price in Pakistan from PKR 690. Pay via Easypaisa/JazzCash, no card needed — confirm plan before paying.',
+      'TradingView Premium price in Pakistan: PKR 827/month. Pay via Easypaisa/JazzCash, no card needed — confirm plan before paying.',
     intro:
-      'Approved TradingView quotes in Pakistan start at PKR 690 across 2 approved plans — a 14-day Ultimate listing at PKR 690 and a 30-day Premium listing at PKR 827. Every figure is a seller quote dated 4 December 2026 — confirm duration, access and warranty on WhatsApp before paying.',
+      'TradingView Premium in Pakistan is listed at PKR 827 for 30 days (24h warranty), seller quote dated 4 December 2026; a 14-day Ultimate listing is PKR 690. Confirm duration, access and warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
+  },
+  lovable: {
+    title: 'Lovable Price in Pakistan: PKR 1,444/month',
+    description:
+      'Lovable Pro price in Pakistan: PKR 1,444/month for 100 credits. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+    intro:
+      'Lovable Pro in Pakistan is listed at PKR 1,444 for 1 month with 100 credits (7 days warranty), seller quote dated 4 December 2026. Credits are the real unit — compare credit quantity and warranty below, not just duration. Confirm the plan on WhatsApp, then pay via Easypaisa or JazzCash.',
+  },
+  adobe: {
+    title: 'Adobe Price in Pakistan: PKR 3,369/month',
+    description:
+      'Adobe All Apps price in Pakistan: slot PKR 3,369/month, full warranty. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+    intro:
+      'Adobe All Apps in Pakistan is listed at PKR 3,369 for a 1-month slot (full warranty), seller quote dated 4 December 2026. A slot is shared access, not your own Adobe subscription; single-app and Express options below are different products. Confirm access and warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
+  },
+  cursor: {
+    title: 'Cursor Price in Pakistan: PKR 4,250/month',
+    description:
+      'Cursor Pro price in Pakistan: PKR 4,250/month, 400 credits/day. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+    intro:
+      'Cursor Pro in Pakistan is listed at PKR 4,250 for 1 month as API access with 400 credits/day (full warranty), seller quote dated 4 December 2026. Ultra tiers at PKR 35,739 and above are a different tier, not the typical Cursor price. Confirm credits, access and warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
+  },
+  elevenlabs: {
+    title: 'ElevenLabs Price in Pakistan: PKR 3,192/month',
+    description:
+      'ElevenLabs Creator price in Pakistan: PKR 3,192/month, 131K credits. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+    intro:
+      'ElevenLabs Creator in Pakistan is listed at PKR 3,192 for 30 days with 131K credits (full warranty, official package), seller quote dated 4 December 2026. Compare credit quantity and warranty below — cheaper rows carry shorter warranty or fewer credits. Confirm the plan on WhatsApp, then pay via Easypaisa or JazzCash.',
+  },
+  claude: {
+    title: 'Claude Price in Pakistan: Pro PKR 5,268/month',
+    description:
+      'Claude Pro price in Pakistan: PKR 5,268/month upgrade. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+    intro:
+      'Claude Pro in Pakistan is listed at PKR 5,268 for a 1-month upgrade (20 days warranty), seller quote dated 4 December 2026. API credit rows below are a different product and are labelled as API. Confirm access and warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
+  },
+  capcut: {
+    title: 'CapCut Pro Price in Pakistan: PKR 776/month',
+    description:
+      'CapCut Pro price in Pakistan: personal plan PKR 776/month. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+    intro:
+      'CapCut Pro Personal in Pakistan is listed at PKR 776 for 30 days (full warranty), seller quote dated 4 December 2026. Confirm the exact plan and warranty on WhatsApp, then pay via Easypaisa or JazzCash — no international card needed.',
+  },
+  perplexity: {
+    title: 'Perplexity Price in Pakistan: PKR 4,127/month',
+    description:
+      'Perplexity Pro price in Pakistan: PKR 4,127/month, officially owned. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+    intro:
+      'Perplexity Pro in Pakistan is listed at PKR 4,127 for 30 days as an officially owned account (full warranty), seller quote dated 4 December 2026; shared options below cost less. Confirm access type and warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
+  },
+  figma: {
+    title: 'Figma Pro Price in Pakistan: PKR 1,513/year',
+    description:
+      'Figma Pro price in Pakistan: Edu account PKR 1,513/year. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
+    intro:
+      'Figma Pro in Pakistan is listed at PKR 1,513 for a 1-year Edu account (full warranty), seller quote dated 4 December 2026. This is an education account, so eligibility applies — confirm that and the warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
   },
 };
 
@@ -110,6 +172,20 @@ export async function generateMetadata({
     );
   }
   const name = collection.isApi ? 'API' : collection.brand;
+  // SEO reset (2026-12-22): every collection leads with its hero price.
+  if (page === 1 && collection.hero && !collection.isApi) {
+    const hero = collection.hero;
+    const title = `${name} Price in Pakistan: PKR ${hero.price.toLocaleString('en-PK')}/${hero.period}`;
+    const description = `${name} price in Pakistan: ${hero.label} PKR ${hero.price.toLocaleString('en-PK')}/${hero.period} (${hero.warranty}). Pay via Easypaisa/JazzCash, no card needed.`;
+    if (title.length <= 52 && description.length <= 160) {
+      return metadata(
+        title,
+        description,
+        pagePath(`/plans/${slug}/`, page),
+        `/og/collections/${slug}.png`
+      );
+    }
+  }
   // The entertainment collections carry the only query cluster with real
   // Pakistani demand in the export (Netflix: 378 impressions across 62
   // queries), and those queries are "netflix plans", "netflix packages" and
@@ -266,8 +342,53 @@ export default async function PlansPage({
           {c.isApi
             ? 'Every API offer, together. Search providers and compare credits, durations and access before choosing a plan.'
             : (collectionSeoOverrides[slug]?.intro ??
-              `All ${c.brand} subscriptions and variants, together. Compare the exact duration, access and warranty before choosing your plan.`)}
+              (c.hero
+                ? `${c.hero.label} in Pakistan is listed at ${heroPrice(c.hero)} (${c.hero.duration}, ${c.hero.warranty}), seller quote dated ${c.hero.quoteDate}. Access: ${c.hero.access}. Confirm the exact plan on WhatsApp, then pay via Easypaisa or JazzCash — no international card needed. Other ${c.brand} variants are compared below.`
+                : `All ${c.brand} subscriptions and variants, together. Compare the exact duration, access and warranty before choosing your plan.`))}
         </p>
+        {page === 1 && c.hero && (
+          <div className="collection-cost-answer">
+            <h2>
+              {c.brand} price in Pakistan: {heroPrice(c.hero)}
+            </h2>
+            <table>
+              <tbody>
+                <tr>
+                  <th scope="row">Most buyable plan</th>
+                  <td>
+                    {c.hero!.label} — {heroPrice(c.hero)} (
+                    {c.hero!.duration})
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Access</th>
+                  <td>{c.hero!.access}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Warranty</th>
+                  <td>{c.hero!.warranty}</td>
+                </tr>
+                <tr>
+                  <th scope="row">How to order</th>
+                  <td>
+                    Confirm the exact plan on WhatsApp (+92 371 4549245),
+                    then pay in PKR via Easypaisa or JazzCash — no
+                    international card needed. International clients can pay
+                    via Binance.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Seller quote dated{' '}
+              <time dateTime={c.hero!.quoteDate}>
+                {c.hero!.quoteDate}
+              </time>
+              ; confirm the current price, access and warranty on WhatsApp
+              before paying.
+            </p>
+          </div>
+        )}
         {page === 1 && (
           <CollectionCostAnswer
             collection={c}
@@ -275,11 +396,22 @@ export default async function PlansPage({
           />
         )}
         <p className="collection-price-context">
-          Listed range:{' '}
-          <strong>
-            {money(c.minPrice)}–{money(c.maxPrice)}
-          </strong>{' '}
-          across different packages; these are seller quotes, not vendor list
+          {c.hero ? (
+            <>
+              Other {c.brand} variants are listed below at different prices
+              for different durations, access types and warranties; these are
+              seller quotes, not vendor list
+            </>
+          ) : (
+            <>
+              Listed range:{' '}
+              <strong>
+                {money(c.minPrice)}–{money(c.maxPrice)}
+              </strong>{' '}
+              across different packages; these are seller quotes, not vendor
+              list
+            </>
+          )}
           prices. <PriceSource brand={c.brand} brandSlug={c.slug} /> Quote
           dates: <time dateTime={quoteDates[0]}>{quoteDates[0]}</time>
           {quoteDates.length > 1 && (

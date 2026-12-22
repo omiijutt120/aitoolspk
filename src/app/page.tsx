@@ -9,12 +9,13 @@ import { FaqList } from '@/components/faq';
 import { BlogCard } from '@/components/blog-card';
 import { CollectionCard } from '@/components/collection-card';
 import { groupCollections, homeCollections } from '@/lib/collections';
+import { heroSkus, heroPrice } from '@/lib/hero-skus';
 import { blogPosts } from '@/lib/blog';
 import type { Metadata } from 'next';
 import { metadata as makeMetadata, origin } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  ...makeMetadata('AiToolsPk: AI tools and subscriptions in Pakistan', `Compare ${products.length} AI, software and digital subscription plans with listed PKR quotes.`, '/'),
+  ...makeMetadata('AiToolsPk: AI tools and subscriptions in Pakistan', `AI tools and subscriptions in Pakistan with clear PKR prices. Pay via Easypaisa or JazzCash, no card needed — ChatGPT Plus, Canva Pro, Netflix and ${products.length} plans.`, '/'),
   title: { absolute: 'AiToolsPk: AI tools and subscriptions in Pakistan' },
   alternates: { canonical: `${origin}/`, types: { 'text/plain': `${origin}/llms.txt` } },
 };
@@ -81,8 +82,27 @@ export default function Home() {
         <p className="reference-price-note">Prices are seller-listed quotes and may change. Confirm the current price, access and warranty before payment.</p>
       </section>
 
+      <section className="reference-products" aria-labelledby="hero-prices-heading">
+        <div className="reference-section-heading">
+          <div><span className="reference-overline">✦ CLEAR PRICES IN PAKISTAN</span><h2 id="hero-prices-heading">Popular tools, one clear price each</h2><p>Most buyable plan per tool. Seller quotes dated December 2026 — confirm on WhatsApp, pay via Easypaisa or JazzCash.</p></div>
+        </div>
+        <table>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Plan</th><th scope="col">Price in Pakistan</th><th scope="col">Warranty</th></tr></thead>
+          <tbody>
+            {Object.entries(heroSkus).map(([slug, hero]) => (
+              <tr key={slug}>
+                <td><Link href={`/plans/${slug}/`}>{hero.label.split(' ')[0]}</Link></td>
+                <td>{hero.label}</td>
+                <td><strong>{heroPrice(hero)}</strong></td>
+                <td>{hero.warranty}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
       <section className="reference-benefits">
-        <div className="reference-benefit-copy"><span className="reference-overline">WHY CHOOSE AI TOOLS PAK?</span><h2>Your trusted place to discover digital tools.</h2><p>Compare plan details, understand what is included and get help confirming the right option before you order.</p><Link className="reference-primary" href="/about/">About us <ArrowRight size={16}/></Link></div>
+        <div className="reference-benefit-copy"><span className="reference-overline">WHY CHOOSE AI TOOLS PK?</span><h2>Your trusted place to discover digital tools.</h2><p>Compare plan details, understand what is included and get help confirming the right option before you order.</p><Link className="reference-primary" href="/about/">About us <ArrowRight size={16}/></Link></div>
         <div className="reference-benefit-list"><div><ShieldCheck/><b>Transparent listings</b><small>Clear details before you decide.</small></div><div><Zap/><b>Fast assistance</b><small>Get help with plan questions.</small></div><div><Headphones/><b>Personal support</b><small>Talk through your requirements.</small></div></div>
         <Link className="reference-promo" href="/tools/"><span>THE RIGHT TOOLS<br/>FOR YOUR NEXT IDEA.</span><b>Find your next favourite tool <ArrowUpRight size={18}/></b></Link>
       </section>

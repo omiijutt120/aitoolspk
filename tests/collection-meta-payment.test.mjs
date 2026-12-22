@@ -24,7 +24,7 @@ test('all collection snippet overrides carry the payment line', () => {
   const descriptions = [...overrides.matchAll(/description:\s*\n?\s*'([^']+)'/g)].map(
     (m) => m[1]
   );
-  assert.equal(descriptions.length, 5);
+  assert.equal(descriptions.length, 13); // SEO reset P0: 13 hero overrides
   for (const description of descriptions) {
     assert.ok(
       description.includes(PAYMENT_LINE),
@@ -50,7 +50,7 @@ test('generic collection meta tail carries the payment line for every collection
     'collection tail no longer states Easypaisa/JazzCash payment for all collections'
   );
   assert.ok(
-    source.includes("title: 'TradingView Price in Pakistan: From PKR 690'"),
+    source.includes("title: 'TradingView Price in Pakistan: PKR 827/month'"),
     'TradingView override title drifted'
   );
   assert.ok(
@@ -61,7 +61,7 @@ test('generic collection meta tail carries the payment line for every collection
 
 test('Canva title matches observed demand phrasing', () => {
   assert.ok(
-    source.includes("title: 'Canva Pro Price in Pakistan: 1 Month from PKR 72'"),
+    source.includes("title: 'Canva Pro Price in Pakistan: PKR 1,224/year'"),
     'Canva override title drifted from "Canva Pro price in Pakistan" demand'
   );
 });

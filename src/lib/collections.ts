@@ -222,7 +222,9 @@ function heroScore(p: Product): number {
 
 function pickHero(slug: string, basis: Product[]): HeroSku | null {
   const hand = heroSkus[slug];
-  if (hand) return hand;
+  // Hand hero only when that row survives the current filter set;
+  // otherwise the card would advertise a price outside the filter.
+  if (hand && basis.some((p) => p.id === hand.productId)) return hand;
   if (!basis.length) return null;
   const best = [...basis].sort(
     (a, b) => heroScore(b) - heroScore(a) || a.price - b.price

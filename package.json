@@ -7,9 +7,9 @@
   },
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
-    "predev": "node scripts/optimize-assets.mjs && node scripts/generate-discovery-assets.mjs",
+    "predev": "node scripts/prepare-brand-assets.mjs && node scripts/optimize-assets.mjs && node scripts/generate-discovery-assets.mjs",
     "catalog:import": "node scripts/import-catalog.mjs",
-    "prebuild": "node scripts/import-catalog.mjs --if-present && node scripts/optimize-assets.mjs && node scripts/validate-public.mjs && node scripts/generate-discovery-assets.mjs && node scripts/seo/run.mjs products",
+    "prebuild": "node scripts/import-catalog.mjs --if-present && node scripts/prepare-brand-assets.mjs && node scripts/optimize-assets.mjs && node scripts/validate-public.mjs && node scripts/generate-discovery-assets.mjs && node scripts/seo/run.mjs products",
     "build": "next build --webpack",
     "postbuild": "node scripts/fix-static-paths.mjs && node scripts/seo/run.mjs validate",
     "start": "serve out -l 3000",

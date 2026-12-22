@@ -72,7 +72,7 @@ test('homepage has one parent per tool, exact counts, starting prices and workin
   const cards = page.locator('.home-collection-grid .collection-card');
   await expect(cards).toHaveCount(home.length);
   await expect(page.locator('.product-card')).toHaveCount(0);
-  await expect(page.locator('.brand').first()).toContainText('Ai Tools Pak');
+  await expect(page.locator('.brand').first()).toContainText('Ai Tools PK');
   for (let i = 0; i < home.length; i++) {
     const g = home[i];
     await expect(cards.nth(i).locator('h3')).toHaveText(g.title);

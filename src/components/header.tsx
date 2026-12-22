@@ -29,7 +29,7 @@ export function Header() {
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="AiToolsPak home">
           <Image src="/brand/symbol-small.webp" alt="AiToolsPk logo" width={40} height={40} sizes="40px" priority />
-          <span className="brand-copy"><b>Ai Tools Pak</b><small>Your Premium AI Tools Store</small></span>
+          <span className="brand-copy"><b>Ai Tools PK</b><small>Your Premium AI Tools Store</small></span>
         </Link>
         <nav aria-label="Main navigation" className="desktop-nav">
           {links.map(([label,href]) => <Link key={href} href={href} prefetch={false}>{label}{label === 'Products' || label === 'Categories' ? <ChevronDown size={12}/> : null}</Link>)}
@@ -47,7 +47,7 @@ export function Header() {
       </div>
       <dialog ref={dialog} className="nav-dialog" onCancel={close} onClick={e => { if(e.target === e.currentTarget) close(); }}>
         <div className="nav-panel">
-          <div className="flex items-center justify-between"><span className="eyebrow">Ai Tools Pak</span><button onClick={close} className="icon-button" aria-label="Close navigation"><X/></button></div>
+          <div className="flex items-center justify-between"><span className="eyebrow">Ai Tools PK</span><button onClick={close} className="icon-button" aria-label="Close navigation"><X/></button></div>
           <nav aria-label="Mobile navigation">{links.map(([label,href]) => <Link onClick={close} key={href} href={href}>{label}<ArrowUpRight size={18}/></Link>)}</nav>
           <a className="button" href="https://wa.me/923714549245" target="_blank" rel="noopener noreferrer">Get Started <ArrowUpRight size={16}/></a>
         </div>

@@ -65,14 +65,14 @@ test('pruned FAQs: specific, no boilerplate non-answers, payment verified', () =
 
 test('template renders override intro, comparison and FAQs; schema matches', () => {
   assert.match(page, /differentiationFor\(p\.id\)/);
-  assert.match(page, /differentiation \? differentiation\.intro/);
+  assert.match(page, /differentiation\s*\?\s*differentiation\.intro/);
   assert.match(page, /Compare the \{groupSiblings\.length\} listings/);
   // Visible FAQs and FAQPage JSON-LD are fed from the same override array.
   assert.match(page, /const faqs = differentiation\s*\?\s*differentiation\.faqs/);
-  assert.match(
-    page,
-    /const visibleFaqs = differentiation\s*\?\s*differentiation\.faqs/
-  );
+  // SEO reset: visible FAQs = the same array fed to FAQPage JSON-LD;
+  // non-pilot products use product-specific fact FAQs, pilot untouched.
+  assert.match(page, /const visibleFaqs = faqs;/);
+  assert.match(page, /productSpecificFaqs\(p\)/);
 });
 
 test('noindex set and prices are untouched by the batch', () => {

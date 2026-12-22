@@ -31,7 +31,7 @@ export default function Home() {
       <section className="reference-hero">
         <div className="reference-hero-copy">
           <span className="reference-kicker"><Sparkles size={14}/> {products.length}+ DIGITAL PLANS TO EXPLORE</span>
-          <h1>Unlock the power of AI with <strong>Ai Tools Pak.</strong></h1>
+          <h1>Unlock the power of AI with <strong>Ai Tools PK.</strong></h1>
           <p>Discover AI tools, premium subscriptions and creative software at clear, competitive prices in Pakistan.</p>
           <div className="reference-actions">
             <Link className="reference-primary" href="/tools/">Browse products <ArrowRight size={17}/></Link>
@@ -51,7 +51,7 @@ export default function Home() {
           <div className="reference-float-card float-chat"><Image className="reference-float-logo" src="/logos/chatgpt.small.webp" alt="ChatGPT logo" width={38} height={38} unoptimized/><b>ChatGPT</b><small>Think bigger</small></div>
           <div className="reference-float-card float-google"><Image className="reference-float-logo" src="/logos/google.small.webp" alt="Google logo" width={38} height={38} unoptimized/><b>Google AI</b><small>Create faster</small></div>
           <div className="reference-float-card float-canva"><Image className="reference-float-logo" src="/logos/canva.small.webp" alt="Canva logo" width={38} height={38} unoptimized/><b>Canva</b><small>Design beautifully</small></div>
-          <Image className="reference-robot" src="/brand/robot-mascot.webp" alt="Ai Tools Pak robot mascot" width={420} height={420} priority />
+          <Image className="reference-robot" src="/brand/robot-mascot.webp" alt="Ai Tools PK robot mascot" width={420} height={420} priority />
           <div className="reference-art-caption">Smarter tools. Better possibilities. <ArrowUpRight size={15}/></div>
         </div>
       </section>
@@ -64,7 +64,7 @@ export default function Home() {
 
       <section className="reference-products" id="featured-tools">
         <div className="reference-section-heading">
-          <div><span className="reference-overline">✦ TRENDING PRODUCTS</span><h2>Popular AI tools</h2><p>Explore real listed plans from the Ai Tools Pak catalogue.</p></div>
+          <div><span className="reference-overline">✦ TRENDING PRODUCTS</span><h2>Popular AI tools</h2><p>Explore real listed plans from the Ai Tools PK catalogue.</p></div>
           <Link className="reference-view-all" href="/tools/">View all products <ArrowRight size={16}/></Link>
         </div>
         <div className="reference-product-grid">

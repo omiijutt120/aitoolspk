@@ -16,3 +16,8 @@ public/brand/symbol-small.webp
 /public/ai.txt
 .env*
 !.env.example
+
+# Generated initial tiles for brands without an official logo asset
+# (scripts/prepare-brand-assets.mjs, run in prebuild)
+public/logos/pixverse.webp
+public/logos/crunchyroll.webp

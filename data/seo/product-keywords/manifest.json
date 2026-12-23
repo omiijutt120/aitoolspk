@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07",
-  "productCount": 817,
+  "generatedAt": "2026-12-22",
+  "productCount": 1094,
   "shardSize": 80,
   "shards": [
     {
@@ -65,9 +65,27 @@
     },
     {
       "file": "part-011.json",
-      "products": 17,
+      "products": 80,
       "firstId": "PK-2DFC2CC916CE",
-      "lastId": "PK-F16DC8691525"
+      "lastId": "PK-2E2EE13A61BE"
+    },
+    {
+      "file": "part-012.json",
+      "products": 80,
+      "firstId": "PK-E4081AAEDFA7",
+      "lastId": "PK-39C389379B5A"
+    },
+    {
+      "file": "part-013.json",
+      "products": 80,
+      "firstId": "PK-F2B876E962E5",
+      "lastId": "PK-B2FA58C9ADEA"
+    },
+    {
+      "file": "part-014.json",
+      "products": 54,
+      "firstId": "PK-86A4A87DAB48",
+      "lastId": "PK-C64D642AB3D0"
     }
   ],
   "evidence": {

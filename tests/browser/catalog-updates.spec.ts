@@ -4,8 +4,12 @@ test('Gemini 18-month filter shows one updated plan and its exact WhatsApp detai
   page,
 }) => {
   await page.goto('/plans/gemini/?duration=18+months');
-  const cards = page.locator('.product-card');
-  await expect(cards).toHaveCount(1);
+  // Two 18-month rows: the consolidated approved plan plus a pending
+  // out-of-stock supplier slot added 2026-12-22. Assertions scope to the
+  // approved card.
+  const allCards = page.locator('.product-card');
+  await expect(allCards).toHaveCount(2);
+  const cards = allCards.filter({ hasText: 'PKR 1,200' });
   await expect(cards.locator('h3')).toHaveText('Gemini Pro — 18 months');
   await expect(cards).toContainText('PKR 1,200');
   await expect(cards).toContainText('Full seller warranty (18 months)');

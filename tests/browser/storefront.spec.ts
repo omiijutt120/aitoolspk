@@ -162,12 +162,20 @@ test('ChatGPT parent exposes every exact variant across pages with correct detai
         cards.nth(i).locator('.product-card-price strong')
       ).toHaveText(`PKR ${p.price.toLocaleString('en-PK')}`);
       await expect(cards.nth(i).locator('.stock-badge')).toHaveText(
-        p.approval === 'approved'
-          ? /Available|Enquiry only|Quote needs refresh|Stock unconfirmed/
-          : 'Pending verification'
+        p.stock === 'out-of-stock'
+          ? 'Out of stock'
+          : p.stock === 'unconfirmed'
+            ? 'Stock unconfirmed'
+            : p.approval === 'approved'
+              ? /Available|Enquiry only|Quote needs refresh|Stock unconfirmed/
+              : 'Pending verification'
       );
       await expect(cards.nth(i).locator('.buy-button')).toContainText(
-        p.approval === 'approved' ? 'Buy Now' : 'Check availability'
+        p.stock === 'out-of-stock'
+          ? 'Restock'
+          : p.approval === 'approved'
+            ? 'Buy Now'
+            : 'Check availability'
       );
       const href = await cards
         .nth(i)

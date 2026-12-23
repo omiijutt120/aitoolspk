@@ -110,13 +110,16 @@ test('clean CI preserves commercial review/exclusion and refuses changed approve
 
 test('legacy records retain the reviewed baseline after term-parser corrections', () => {
   const original = catalog.filter((p) => p.sourceType !== 'seller-listed');
-  assert.equal(original.length, 811);
+  assert.equal(original.length, 1088);
   const changedIds = new Set([
     'PK-8F87F47B2D50',
     'PK-F08F8B73C1FF',
     'PK-1C4151BB27E1',
   ]);
-  const unchanged = original.filter((p) => !changedIds.has(p.id));
+  // Baseline scope: legacy rows only (supplier additions dated 2026-12-22 excluded).
+  const unchanged = original.filter(
+    (p) => !changedIds.has(p.id) && p.date < '2026-12-22'
+  );
   assert.equal(unchanged.length, 808);
   // Reviewed 29 October: 65 term corrections; 30 October: 16 range/age corrections.
   // 2 November: 2 display-name corrections on /plans/x (leaked internal

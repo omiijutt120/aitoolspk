@@ -147,7 +147,7 @@ test('price index separates seller approval from stock and stale quote freshness
     (p) => collectionSlug(p) === 'tele' && isStale(p, now)
   ).length;
   await page.goto('/price-index/');
-  await expect(page.locator('main')).toContainText('98 are awaiting commercial verification');
+  await expect(page.locator('main')).toContainText('276 are awaiting commercial verification');
   await expect(page.locator('main')).toContainText(
     `${staleOffers} have quotes older than seven days`
   );

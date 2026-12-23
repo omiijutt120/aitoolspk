@@ -55,4 +55,16 @@ if (existsSync(robotPath)) {
       writeFileSync(robotPath, decoded);
   }
 }
+// New supplier brands with no official logo asset in the repo get a clean
+// initial tile generated at build time (the supplier API has no images).
+// These are wordmark tiles, not official brand logos.
+for (const [slug, initial, bg] of [
+  ['pixverse', 'P', '#5b3df5'],
+  ['crunchyroll', 'C', '#f47521'],
+]) {
+  const tile = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" rx="56" fill="${bg}"/><text x="128" y="172" font-family="Arial, sans-serif" font-size="140" font-weight="700" fill="#ffffff" text-anchor="middle">${initial}</text></svg>`
+  );
+  await sharp(tile).webp({ quality: 90 }).toFile(`public/logos/${slug}.webp`);
+}
 console.log('Generated brand logo, favicon set and social card from logo.svg.');

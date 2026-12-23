@@ -12,6 +12,9 @@ import kw008 from '../../data/seo/product-keywords/part-008.json';
 import kw009 from '../../data/seo/product-keywords/part-009.json';
 import kw010 from '../../data/seo/product-keywords/part-010.json';
 import kw011 from '../../data/seo/product-keywords/part-011.json';
+import kw012 from '../../data/seo/product-keywords/part-012.json';
+import kw013 from '../../data/seo/product-keywords/part-013.json';
+import kw014 from '../../data/seo/product-keywords/part-014.json';
 
 import faq001 from '../../data/seo/product-faqs/part-001.json';
 import faq002 from '../../data/seo/product-faqs/part-002.json';
@@ -34,6 +37,13 @@ import faq018 from '../../data/seo/product-faqs/part-018.json';
 import faq019 from '../../data/seo/product-faqs/part-019.json';
 import faq020 from '../../data/seo/product-faqs/part-020.json';
 import faq021 from '../../data/seo/product-faqs/part-021.json';
+import faq022 from '../../data/seo/product-faqs/part-022.json';
+import faq023 from '../../data/seo/product-faqs/part-023.json';
+import faq024 from '../../data/seo/product-faqs/part-024.json';
+import faq025 from '../../data/seo/product-faqs/part-025.json';
+import faq026 from '../../data/seo/product-faqs/part-026.json';
+import faq027 from '../../data/seo/product-faqs/part-027.json';
+import faq028 from '../../data/seo/product-faqs/part-028.json';
 
-export const keywordsProducts = { ...kw001.products, ...kw002.products, ...kw003.products, ...kw004.products, ...kw005.products, ...kw006.products, ...kw007.products, ...kw008.products, ...kw009.products, ...kw010.products, ...kw011.products };
-export const faqsProducts = { ...faq001.products, ...faq002.products, ...faq003.products, ...faq004.products, ...faq005.products, ...faq006.products, ...faq007.products, ...faq008.products, ...faq009.products, ...faq010.products, ...faq011.products, ...faq012.products, ...faq013.products, ...faq014.products, ...faq015.products, ...faq016.products, ...faq017.products, ...faq018.products, ...faq019.products, ...faq020.products, ...faq021.products };
+export const keywordsProducts = { ...kw001.products, ...kw002.products, ...kw003.products, ...kw004.products, ...kw005.products, ...kw006.products, ...kw007.products, ...kw008.products, ...kw009.products, ...kw010.products, ...kw011.products, ...kw012.products, ...kw013.products, ...kw014.products };
+export const faqsProducts = { ...faq001.products, ...faq002.products, ...faq003.products, ...faq004.products, ...faq005.products, ...faq006.products, ...faq007.products, ...faq008.products, ...faq009.products, ...faq010.products, ...faq011.products, ...faq012.products, ...faq013.products, ...faq014.products, ...faq015.products, ...faq016.products, ...faq017.products, ...faq018.products, ...faq019.products, ...faq020.products, ...faq021.products, ...faq022.products, ...faq023.products, ...faq024.products, ...faq025.products, ...faq026.products, ...faq027.products, ...faq028.products };

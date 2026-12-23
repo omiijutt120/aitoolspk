@@ -50,8 +50,8 @@ test('public names omit unsupported monetization notes without changing stable s
 const catalogUpdates = JSON.parse(
   readFileSync('data/catalog-updates.json', 'utf8')
 );
-test('all 811 offers retain exact integer retail prices and unique identities', () => {
-  assert.equal(originalCatalog.length, 811);
+test('all 1088 offers retain exact integer retail prices and unique identities', () => {
+  assert.equal(originalCatalog.length, 1088);
   assert.equal(new Set(catalog.map((p) => p.id)).size, catalog.length);
   assert.equal(new Set(catalog.map((p) => p.slug)).size, catalog.length);
   assert.ok(catalog.every((p) => Number.isSafeInteger(p.price) && p.price > 0));
@@ -92,12 +92,15 @@ test('owner-confirmed inventory survives imports without approving unverified of
     const fresh =
       p.date <= today &&
       Date.parse(today) - Date.parse(p.date) < 7 * 86400000;
+    // commerce.mjs: out-of-stock always asks about restock (pending
+    // out-of-stock supplier rows arrived 2026-12-22); otherwise only a
+    // fresh approved in-stock quote can be ordered directly.
     const expected =
-      p.approval === 'approved' && fresh
-        ? p.stock === 'in-stock'
+      p.stock === 'out-of-stock'
+        ? 'restock'
+        : p.approval === 'approved' && fresh && p.stock === 'in-stock'
           ? 'order'
-          : 'restock'
-        : 'confirm';
+          : 'confirm';
     assert.equal(whatsappIntent(p), expected);
   }
   const row = { ...sample, AvailableStock: '0', ListingStatus: 'Out of stock' };

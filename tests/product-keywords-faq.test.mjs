@@ -18,12 +18,12 @@ const keywordsFile = loadKeywordMap();
 const faqsFile = loadFaqMap();
 const researchRaw = JSON.parse(readFileSync('data/seo/research-queries.json', 'utf8'));
 
-test('catalog is unchanged: 817 products, 717 approved / 98 needs-review / 2 excluded', () => {
-  assert.equal(catalog.length, 817);
+test('catalog counts: 1094 products, 816 approved / 276 needs-review / 2 excluded (277 supplier additions 2026-12-22)', () => {
+  assert.equal(catalog.length, 1094);
   const counts = {};
   for (const p of catalog) counts[p.approval] = (counts[p.approval] || 0) + 1;
-  assert.equal(counts.approved, 717);
-  assert.equal(counts.pending, 98);
+  assert.equal(counts.approved, 816);
+  assert.equal(counts.pending, 276);
   assert.equal(counts.excluded, 2);
 });
 
@@ -45,7 +45,7 @@ test('every product has >= 100 keywords with a valid source label', () => {
       if (source === 'RESEARCH') researchTotal += 1;
     }
   }
-  assert.ok(total >= 81700, `total keywords ${total} < 81700`);
+  assert.ok(total >= 109400, `total keywords ${total} < 109400`);
   assert.ok(researchTotal > 10000, `only ${researchTotal} RESEARCH keywords`);
 });
 
@@ -57,7 +57,7 @@ test('every product has exactly 70 FAQs, no duplicates', () => {
     const seen = new Set(entry.faqs.map((f) => f[1].toLowerCase()));
     assert.equal(seen.size, 70, `${p.id}: duplicate FAQ questions`);
   }
-  assert.equal(Object.keys(faqsFile.products).length, 817);
+  assert.equal(Object.keys(faqsFile.products).length, 1094);
 });
 
 test('RESEARCH keywords are observed queries for the product group, not invented', () => {
@@ -192,11 +192,11 @@ test('generator is deterministic and re-runnable: counts hold on a fresh build',
   assert.ok(faqs.some((f) => f.topic === 'research-paa'));
 });
 
-test('audit script passes 817/817', () => {
+test('audit script passes 1094/1094', () => {
   const out = execFileSync('node', ['scripts/catalog/audit-product-keywords-faq.mjs'], {
     encoding: 'utf8',
   });
-  assert.match(out, /AUDIT PASS: 817\/817 products\./);
+  assert.match(out, /AUDIT PASS: 1094\/1094 products\./);
   assert.match(out, /"failures": 0/);
 });
 

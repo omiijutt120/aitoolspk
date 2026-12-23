@@ -2,7 +2,7 @@
  * Full audit for the per-product keyword + FAQ build.
  *
  * User requirement: EVERY single product, without any mistakes.
- * Asserts per product (817/817 or exact failures):
+ * Asserts per product (every catalog product, or exact failures):
  *  - product id present in both sharded maps (data/seo/product-keywords/
  *    and data/seo/product-faqs/, read via their manifests) and no extra
  *    ids in either map
@@ -21,7 +21,7 @@
  *    by one of its 70 FAQs
  *
  * Usage: node scripts/catalog/audit-product-keywords-faq.mjs
- * Exit 0 = 817/817 pass. Exit 1 = failures listed.
+ * Exit 0 = all products pass. Exit 1 = failures listed.
  */
 
 import { readFileSync } from 'node:fs';
@@ -99,7 +99,7 @@ const kwIds = new Set(Object.keys(keywordsFile.products || {}));
 const faqIds = new Set(Object.keys(faqsFile.products || {}));
 const catalogIds = new Set(catalog.map((p) => p.id));
 
-if (catalog.length !== 817) fail('catalog', `expected 817 products, found ${catalog.length}`);
+if (catalog.length !== 1094) fail('catalog', `expected 1094 products, found ${catalog.length}`);
 for (const id of catalogIds) {
   if (!kwIds.has(id)) fail(id, 'missing from product-keywords shards');
   if (!faqIds.has(id)) fail(id, 'missing from product-faqs shards');
@@ -218,4 +218,4 @@ if (failures.length) {
   if (failures.length > 100) console.log(` ... and ${failures.length - 100} more`);
   process.exit(1);
 }
-console.log('AUDIT PASS: 817/817 products.');
+console.log(`AUDIT PASS: ${catalog.length}/${catalog.length} products.`);

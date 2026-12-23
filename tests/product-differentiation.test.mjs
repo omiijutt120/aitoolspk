@@ -77,7 +77,7 @@ test('template renders override intro, comparison and FAQs; schema matches', () 
 
 test('noindex set and prices are untouched by the batch', () => {
   const needsReview = catalog.filter((p) => p.approval !== 'approved');
-  assert.equal(needsReview.length, 100); // 98 pending + 2 excluded
+  assert.equal(needsReview.length, 278); // 276 pending + 2 excluded
   for (const [id] of entries) {
     assert.equal(byId.get(id).approval, 'approved');
   }

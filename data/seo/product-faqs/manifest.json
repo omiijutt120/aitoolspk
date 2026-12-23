@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07",
-  "productCount": 817,
+  "generatedAt": "2026-12-22",
+  "productCount": 1094,
   "shardSize": 40,
   "shards": [
     {
@@ -125,9 +125,51 @@
     },
     {
       "file": "part-021.json",
-      "products": 17,
+      "products": 40,
       "firstId": "PK-2DFC2CC916CE",
-      "lastId": "PK-F16DC8691525"
+      "lastId": "PK-5B191D56E7A2"
+    },
+    {
+      "file": "part-022.json",
+      "products": 40,
+      "firstId": "PK-407DA5902959",
+      "lastId": "PK-2E2EE13A61BE"
+    },
+    {
+      "file": "part-023.json",
+      "products": 40,
+      "firstId": "PK-E4081AAEDFA7",
+      "lastId": "PK-A8B12045DF13"
+    },
+    {
+      "file": "part-024.json",
+      "products": 40,
+      "firstId": "PK-43843ABAE417",
+      "lastId": "PK-39C389379B5A"
+    },
+    {
+      "file": "part-025.json",
+      "products": 40,
+      "firstId": "PK-F2B876E962E5",
+      "lastId": "PK-2FBCD8FA6580"
+    },
+    {
+      "file": "part-026.json",
+      "products": 40,
+      "firstId": "PK-741D86ED26E6",
+      "lastId": "PK-B2FA58C9ADEA"
+    },
+    {
+      "file": "part-027.json",
+      "products": 40,
+      "firstId": "PK-86A4A87DAB48",
+      "lastId": "PK-E876B5A5F29A"
+    },
+    {
+      "file": "part-028.json",
+      "products": 14,
+      "firstId": "PK-ACBF488EDE29",
+      "lastId": "PK-C64D642AB3D0"
     }
   ],
   "evidence": {

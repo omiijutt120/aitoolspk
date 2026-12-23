@@ -12,7 +12,9 @@ const mergedIds = ['PK-8F87F47B2D50', 'PK-F08F8B73C1FF'];
 test('Gemini Pro 18-month listings consolidate to one PKR 1200 full seller warranty plan', () => {
   const active = catalog.filter(
     (p) =>
-      p.approval !== 'excluded' &&
+      // Approved only: a pending out-of-stock supplier row (2026-12-22)
+      // also matches the name/duration shape but is not the consolidated plan.
+      p.approval === 'approved' &&
       p.brandSlug === 'gemini' &&
       p.duration === '18 months' &&
       /pro/i.test(p.name)

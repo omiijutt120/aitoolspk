@@ -117,7 +117,14 @@ test('new collection cards keep descriptions, warranty badges, details and Buy N
   for (const brand of ['helium-10', 'midjourney', 'envato', 'vidiq']) {
     await page.goto(`/plans/${brand}/`);
     const plans = added.filter((p) => p.brandSlug === brand);
-    await expect(page.locator('.product-card')).toHaveCount(plans.length);
+    // Supplier rows can share the collection (vidIQ gained pending rows
+    // 2026-12-22); the premium cards must still all be present and exact.
+    const listed = (catalog as Product[]).filter(
+      (p) => p.brandSlug === brand && p.approval !== 'excluded'
+    );
+    await expect(page.locator('.product-card')).toHaveCount(
+      Math.min(listed.length, 24)
+    );
     for (const p of plans) {
       const card = page
         .locator('.product-card')

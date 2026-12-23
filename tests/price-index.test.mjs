@@ -41,14 +41,14 @@ test('the price-index metadata date range and counts match the catalog', () => {
   const oldestQuote = dates[0];
   const newestQuote = dates.at(-1);
   assert.equal(oldestQuote, '2026-10-19');
-  assert.equal(newestQuote, '2026-12-04');
+  assert.equal(newestQuote, '2026-12-22');
   assert.equal(
     quoteDateRangeLabel(oldestQuote, newestQuote),
-    '19 Oct – 4 Dec 2026'
+    '19 Oct – 22 Dec 2026'
   );
   // The description still states these counts literally; pin them so a
   // catalog change that moves them fails here instead of shipping stale copy.
-  assert.equal(listed.length, 815);
+  assert.equal(listed.length, 1092);
 
   const source = readFileSync('src/app/price-index/page.tsx', 'utf8');
   const metadata = source.slice(source.indexOf('export const metadata'));

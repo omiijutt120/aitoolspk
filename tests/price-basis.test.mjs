@@ -44,7 +44,7 @@ test('microsoft headline figures exclude the PKR 7 pending account', () => {
   const basis = priceBasis(rowsFor('microsoft'));
   const prices = basis.map((p) => p.price);
   assert.equal(Math.min(...prices), 347);
-  assert.equal(median(prices), 1224);
+  assert.equal(median(prices), 1156); // new approved PKR 770 row 2026-12-22
   assert.equal(Math.max(...prices), 4676);
 });
 
@@ -74,7 +74,9 @@ test('built pages show term-separated cursor and approved microsoft figures', (t
     return;
   }
   const microsoft = readFileSync('out/plans/microsoft/index.html', 'utf8');
-  assert.match(microsoft.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /typical approved Microsoft quote is PKR 1,224/);
+  // Hero copy (SEO reset) leads with the most buyable approved plan, not a
+  // median sentence; the pending PKR 7 account must not set the headline.
+  assert.match(microsoft.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /Microsoft price in Pakistan: PKR 1,033\/month/);
   assert.doesNotMatch(microsoft, /priced from PKR 7 to/);
   const cursor = readFileSync('out/plans/cursor/index.html', 'utf8');
   assert.match(cursor.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /No Cursor Pro monthly listing/);

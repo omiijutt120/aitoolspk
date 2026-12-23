@@ -109,6 +109,18 @@ const brandRules = [
   ['kiro', 'Kiro', /kiro/i, 'coding'],
   ['udemy', 'Udemy', /udemy/i, 'productivity'],
   ['genspark', 'Genspark', /genspark/i, 'ai-chat'],
+  ['pixverse', 'PixVerse', /pixverse/i, 'video'],
+  ['crunchyroll', 'Crunchyroll', /crunchyroll/i, 'entertainment'],
+  ['express', 'express', /express\s*vpn/i, 'security'],
+  ['hma-vpn', 'hma vpn', /\bhma\b/i, 'security'],
+  ['proton', 'proton', /proton\s*vpn/i, 'security'],
+  ['openart', 'openart', /open\s?art/i, 'design'],
+  ['krea', 'krea', /\bkrea\b/i, 'design'],
+  ['seedance', 'seedance', /seedance/i, 'video'],
+  ['wispr-flow', 'wispr flow', /wispr flow/i, 'productivity'],
+  ['vidiq', 'vidIQ', /vidiq/i, 'youtube-seo'],
+  ['meitu', 'meitu', /meitu/i, 'design'],
+  ['wink', 'wink', /\bwink\b/i, 'video'],
 ];
 export function normalize(row, approvals = {}, brands = {}, inventory = {}) {
   if (!row.ProductID || !row.Name) throw new Error('Missing required identity');

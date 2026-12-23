@@ -21,8 +21,6 @@ import { productSearchCopy } from '@/lib/seo-publication.mjs';
 import {
   productFaqsFor,
   productFaqsVisible,
-  productKeywordsFor,
-  productPrimaryKeyword,
   productSpecificFaqs,
 } from '@/lib/product-keywords-faq';
 import { productLinkRel } from '@/lib/product-link';
@@ -135,15 +133,6 @@ export default async function ProductDetail({
       ? productSpecificFaqs(p)
       : [];
   const visibleFaqs = faqs;
-  const primaryKeyword = publication.indexable
-    ? productPrimaryKeyword(p.id)
-    : null;
-  const relatedSearches = publication.indexable
-    ? productKeywordsFor(p.id)
-        .filter((k) => k.source === 'PATTERN' && k.keyword !== primaryKeyword)
-        .slice(0, 3)
-        .map((k) => k.keyword)
-    : [];
   return (
     <>
       <div className="container">
@@ -179,7 +168,11 @@ export default async function ProductDetail({
                   ? differentiation.intro
                   : `${p.name} in Pakistan is listed at ${money(p.price)} for ${p.duration} (${p.warranty}), seller quote dated ${p.date}. ${p.access} Confirm the exact plan on WhatsApp, then pay via Easypaisa or JazzCash — no international card needed.`}
               </p>
-              {!differentiation && <p>{p.description}</p>}
+              {!differentiation && (
+                  <p>
+                    {p.description.replace('Access: Access is', 'Access is')}
+                  </p>
+                )}
               {differentiation && groupSiblings.length > 1 && (
                 <>
                   <h2>Compare the {groupSiblings.length} listings in this group</h2>
@@ -254,9 +247,8 @@ export default async function ProductDetail({
                     ? 'Seller-listed price confirmed '
                     : 'Price snapshot dated '}
                   {p.date}.{' '}
-                  {isStale(p)
-                    ? 'This quote is stale; request an updated price and stock check.'
-                    : 'Confirm the current price and availability before payment.'}
+Confirm the current price and availability on WhatsApp before
+                  payment.
                 </li>
                 <li>
                   {stockCheck
@@ -433,7 +425,7 @@ export default async function ProductDetail({
                         ? 'Seller-listed package; terms reviewed'
                         : 'Commercial verification pending'
                       : p.approval === 'approved'
-                        ? 'Approved for sale'
+                        ? 'Listed — confirm on WhatsApp'
                         : 'Pending verification'}
                   </dd>
                 </div>
@@ -448,7 +440,7 @@ export default async function ProductDetail({
                     ? 'This offer is out of stock. Ask about restock; no order can be placed.'
                     : p.approval !== 'approved'
                       ? 'This offer requires resale and fulfilment review. An enquiry does not reserve or purchase this product.'
-                      : 'Availability or price needs reconfirmation before ordering.'}
+                      : 'Confirm current price and availability on WhatsApp before ordering.'}
                 </p>
               )}
             </div>
@@ -488,17 +480,8 @@ export default async function ProductDetail({
             aria-label="Frequently asked questions"
           >
             <div className="section-heading">
-              <h2>
-                {primaryKeyword
-                  ? `${primaryKeyword} — frequently asked questions`
-                  : `Frequently asked questions about ${p.name}`}
-              </h2>
+<h2>Frequently asked questions</h2>
             </div>
-            {relatedSearches.length > 0 && (
-              <p>
-                People also search for {relatedSearches.join(', ')}.
-              </p>
-            )}
             {faqs.map((faq, i) => (
               <details key={faq.q} open={i < 10}>
                 <summary>{faq.q}</summary>

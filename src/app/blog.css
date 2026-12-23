@@ -108,7 +108,7 @@
   border-bottom: 1px solid var(--store-border);
 }
 .blog-card-topic {
-  font-size: 11px;
+  font-size: 12.5px;
   color: #555b61;
 }
 .blog-card-art img {
@@ -409,7 +409,7 @@
   color: #25282c;
 }
 .blog-prose .store-eyebrow {
-  font-size: 11px;
+  font-size: 12.5px;
 }
 .blog-answer {
   padding: 32px;

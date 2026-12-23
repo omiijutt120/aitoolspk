@@ -91,7 +91,9 @@ export function publicationDecision(product, review = {}, now = new Date()) {
     indexable,
     robots: indexable ? 'index, follow' : 'noindex, follow',
     sitemapEligible: indexable,
-    productSchemaEligible: indexable && product.approval === 'approved',
+    // Phase B: a Product block without a valid Offer is invalid for Google
+    // rich results; emit Product only with a fresh, buyable Offer.
+    productSchemaEligible: indexable && canBuy(product, now),
     offerSchemaEligible: indexable && canBuy(product, now),
     contentFingerprint: fingerprint,
     reasons,
@@ -105,14 +107,19 @@ export function publicationDecision(product, review = {}, now = new Date()) {
  *  to Google. No fact is invented: duration/price come from the catalog row
  *  itself. Products without a same-name twin keep the plain name, and the
  *  catalog `name` (hence the editorial content fingerprint) never changes. */
+export function cleanDisplayName(name) {
+  let out = String(name).replace(/[^\p{L}\p{N}\s\-+&/().,'$—–]/gu, ' ').replace(/\s+/g, ' ').trim();
+  if (out.length > 8 && out === out.toUpperCase()) out = out.toLowerCase().replace(/\b\p{L}/gu, c => c.toUpperCase());
+  return out;
+}
 export function productDisplayH1(product, allProducts = []) {
   const twins = allProducts.filter(
     (other) => other.name === product.name && other.id !== product.id
   );
-  if (!twins.length) return product.name;
+  if (!twins.length) return cleanDisplayName(product.name);
   if (twins.some((other) => other.duration !== product.duration))
-    return `${product.name} — ${product.duration}`;
-  return `${product.name} — ${money(product.price)}`;
+    return `${cleanDisplayName(product.name)} — ${product.duration}`;
+  return `${cleanDisplayName(product.name)} — ${money(product.price)}`;
 }
 
 /*

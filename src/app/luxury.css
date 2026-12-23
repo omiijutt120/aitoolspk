@@ -2,14 +2,9 @@
    Layered over the existing storefront styles so routes, data and SEO remain intact. */
 :root {
   --lux-paper: #fbfaf7;
-  --lux-white: #ffffff;
   --lux-ink: #171815;
-  --lux-muted: #77786f;
   --lux-line: #e8e5de;
-  --lux-soft: #f2f0e9;
-  --lux-accent: #8c806b;
   --lux-shadow: 0 18px 55px rgba(32, 29, 22, .07);
-  --lux-radius: 22px;
 }
 html { scroll-behavior: smooth; background: var(--lux-paper); }
 body {
@@ -17,7 +12,7 @@ body {
   background:
     radial-gradient(ellipse at 82% 0%, rgba(232, 226, 211, .34), transparent 34rem),
     var(--lux-paper);
-  font-family: var(--font-geist-sans), Geist, Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

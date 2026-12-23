@@ -4,7 +4,15 @@ import { ArrowUpRight } from 'lucide-react';
 import { blogCollections, readingMinutes, type BlogPost } from '@/lib/blog';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
 
-export function BlogCard({ post }: { post: BlogPost }) {
+export function BlogCard({
+  post,
+  eager = false,
+}: {
+  post: BlogPost;
+  /* Only the first row of /blog/ may eager-load; below-fold logos were
+   * competing with the LCP resource on the homepage and blog index. */
+  eager?: boolean;
+}) {
   const collection = blogCollections.find((c) => c.slug === post.collection)!;
   return (
     <article className="blog-card">
@@ -17,7 +25,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
             width={64}
             height={64}
             sizes="64px"
-            loading="eager"
+            loading={eager ? 'eager' : 'lazy'}
           />
         )}
         <span className="blog-card-brand">{collection.brand}</span>

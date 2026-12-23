@@ -685,19 +685,19 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     checked: '2026-11-09',
   },
   cursor: {
-    heading: 'Cursor Ultra monthly and Pro annual are different purchases',
+    heading: 'Cursor Pro API credits, Ultra monthly and Pro annual are different purchases',
     intro:
-      'This collection lists only three rows, and they are not three prices for one plan: two Cursor Ultra listings for 1 month (PKR 35,739 with a 24-hour seller warranty label and PKR 38,678 with a 7-day label) and one Cursor Pro Redeem listing for 12 months at PKR 41,635 with no warranty promised. No Cursor Pro monthly listing is in this collection, so the monthly figures must not be read as the entry price for Cursor Pro. API-credit Cursor offers sit in the separate API collection.',
+      'This collection lists seven rows, and they are not seven prices for one plan: the most buyable is Cursor Pro as API access with 400 credits/day for 1 month at PKR 4,250 (full warranty), two Cursor Ultra listings for 1 month (PKR 35,739 with a 24-hour seller warranty label and PKR 38,678 with a 7-day label), one Cursor Pro Redeem listing for 12 months at PKR 41,635 with no warranty promised, and three pending Ultra/Super/Premium rows still awaiting verification. Other API-credit Cursor offers sit in the separate API collection.',
     choose: [
-      'Decide the term first: a 1-month Ultra row and a 12-month Pro Redeem row cannot be compared by headline price alone; the annual row works out far lower per month but commits you for a year with no warranty promised.',
-      'Confirm what access is actually delivered for the exact product ID — account, redeem code or shared seat — plus the usage allowance and start and end dates, in writing before paying.',
-      'Treat the warranty label as the seller’s remedy window, not a Cursor guarantee: 24 hours and 7 days are very different promises on otherwise similar monthly rows.',
+      'Decide the tier and term first: Pro by API credits, Ultra by the month and Pro Redeem by the year cannot be compared by headline price alone; the annual row works out far lower per month but commits you for a year with no warranty promised.',
+      'Confirm what access is actually delivered for the exact product ID — API credits, account, redeem code or shared seat — plus the usage allowance and start and end dates, in writing before paying.',
+      'Treat the warranty label as the seller’s remedy window, not a Cursor guarantee: full warranty, 24 hours and 7 days are very different promises on otherwise similar monthly rows.',
     ],
     questions: [
       {
         question: 'Is there a Cursor Pro monthly plan listed here?',
         answer:
-          'No. The listed rows are Cursor Ultra for 1 month and Cursor Pro Redeem for 12 months. If you need Pro by the month, ask on WhatsApp whether it can be quoted; do not assume the Ultra monthly price is the Pro price.',
+          'Yes. Cursor Pro is listed at PKR 4,250 for 1 month as API access with 400 credits/day (full warranty). That is API-credit access, not a standard Cursor subscription seat — confirm the credit allowance and how access is delivered on WhatsApp before paying. The Ultra monthly prices are a different tier, not the Pro price.',
       },
       {
         question: 'Why is one month of Ultra close to a year of Pro?',
@@ -714,7 +714,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
       },
     ],
     sources: [{ label: 'Cursor', href: 'https://cursor.com/' }],
-    checked: '2026-12-14',
+    checked: '2026-12-23',
   },
 };
 

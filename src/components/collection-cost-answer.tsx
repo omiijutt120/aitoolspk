@@ -1,5 +1,6 @@
 import type { BandSummary, PlanCollection } from '@/lib/collections';
 import { bandSpread } from '@/lib/duration-band';
+import Link from 'next/link';
 import { money } from '@/lib/commerce.mjs';
 
 /**
@@ -27,6 +28,18 @@ export function CollectionCostAnswer({
   // The middle figure remains a median even when a band mixes shared slots
   // with credit packs or team seats; explain that spread below the table.
   const mixed = rows.some((row) => bandSpread(row.band) === 'wide');
+  /*
+   * Name the floor product per row when the two floors are unlike products
+   * or the yearly floor undercuts the monthly one (ElevenLabs, Adobe,
+   * Google, Gamma, Duolingo): bare figures there read as one plan whose
+   * year costs less than its month (master mission 2026-12-23).
+   */
+  const inverted = Boolean(
+    c.bands.month &&
+      c.bands.year &&
+      c.bands.year.minPrice < c.bands.month.minPrice
+  );
+  const nameFloors = rows.length > 1 && (!c.bandsComparable || inverted);
   return (
     <div className="collection-cost-answer">
       <h2>Recorded {c.brand} seller quotes in Pakistan</h2>
@@ -35,6 +48,7 @@ export function CollectionCostAnswer({
           <tr>
             <th scope="col">Listed duration</th>
             <th scope="col">Lowest quote</th>
+            {nameFloors && <th scope="col">Cheapest listing</th>}
             <th scope="col">Median quote</th>
           </tr>
         </thead>
@@ -49,6 +63,25 @@ export function CollectionCostAnswer({
                 </span>
               </th>
               <td>{money(row.band.minPrice)}</td>
+              {nameFloors && (
+                <td>
+                  {row.band.floor ? (
+                    <Link
+                      href={`/tool/${row.band.floor.slug}/`}
+                      prefetch={false}
+                      rel={
+                        row.band.floor.approval === 'approved'
+                          ? undefined
+                          : 'nofollow'
+                      }
+                    >
+                      {row.band.floor.name}
+                    </Link>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+              )}
               <td>{money(row.band.medianPrice)}</td>
             </tr>
           ))}
@@ -63,8 +96,8 @@ export function CollectionCostAnswer({
         {mixed
           ? ' Where the middle figure sits far above the cheapest, the listings in that duration are different products (credit packs or team seats) rather than one plan at different prices.'
           : ''}
-        {rows.length > 1 && !c.bandsComparable
-          ? ' The monthly and yearly floors come from different products, so they are not one plan at two terms — compare the named plans below.'
+        {nameFloors
+          ? ' The monthly and yearly floors come from different products, so they are not one plan at two terms — each row names its cheapest listing.'
           : ''}
       </p>
     </div>

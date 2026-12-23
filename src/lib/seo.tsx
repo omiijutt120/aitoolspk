@@ -9,7 +9,7 @@ export function metadata(
   path: string,
   image: string = '/brand/social.png'
 ): Metadata {
-  const normalizedTitle = title.replace(/(?:\s*\|\s*AiToolsPk)+$/gi, '');
+  const normalizedTitle = title.replace(/(?:\s*\|\s*(?:Ai Tools PK|AiToolsPk))+$/gi, '');
   return {
     title: normalizedTitle,
     description,
@@ -22,7 +22,7 @@ export function metadata(
       description,
       url: `${origin}${path}`,
       type: 'website',
-      siteName: 'AiToolsPk',
+      siteName: 'Ai Tools PK',
       locale: 'en_PK',
       images: [{ url: image, width: 1200, height: 630, alt: normalizedTitle }],
     },

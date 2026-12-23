@@ -112,8 +112,8 @@ export default async function Blog({ params }: Props) {
               </Link>
             </div>
             <div className="blog-grid">
-              {blogPosts.map((post) => (
-                <BlogCard key={post.slug} post={post} />
+              {blogPosts.map((post, index) => (
+                <BlogCard key={post.slug} post={post} eager={index < 3} />
               ))}
             </div>
           </section>

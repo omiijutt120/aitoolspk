@@ -10,13 +10,18 @@ import { BlogCard } from '@/components/blog-card';
 import { CollectionCard } from '@/components/collection-card';
 import { groupCollections, homeCollections } from '@/lib/collections';
 import { heroSkus, heroPrice } from '@/lib/hero-skus';
+import { logoThumbnail } from '@/lib/logo-thumbnail';
 import { blogPosts } from '@/lib/blog';
 import type { Metadata } from 'next';
 import { metadata as makeMetadata, origin } from '@/lib/seo';
 
+const approvedCount = products.filter(
+  (product) => product.approval === 'approved'
+).length;
+
 export const metadata: Metadata = {
-  ...makeMetadata('AiToolsPk: AI tools and subscriptions in Pakistan', `AI tools and subscriptions in Pakistan with clear PKR prices. Pay via Easypaisa or JazzCash, no card needed — ChatGPT Plus, Canva Pro, Netflix and ${products.length} plans.`, '/'),
-  title: { absolute: 'AiToolsPk: AI tools and subscriptions in Pakistan' },
+  ...makeMetadata('Ai Tools PK: AI tools and subscriptions in Pakistan', `AI tools and subscriptions in Pakistan with clear PKR prices. Pay via Easypaisa or JazzCash, no card needed — ChatGPT Plus, Canva Pro, Netflix and ${approvedCount} approved plans.`, '/'),
+  title: { absolute: 'Ai Tools PK: AI tools and subscriptions in Pakistan' },
   alternates: { canonical: `${origin}/`, types: { 'text/plain': `${origin}/llms.txt` } },
 };
 
@@ -28,15 +33,15 @@ export default function Home() {
   const selected = homeCollections(products);
   const collectionCount = groupCollections(products).length;
   return (
-    <main className="reference-home">
+    <div className="reference-home">
       <section className="reference-hero">
         <div className="reference-hero-copy">
-          <span className="reference-kicker"><Sparkles size={14}/> {products.length}+ DIGITAL PLANS TO EXPLORE</span>
+          <span className="reference-kicker"><Sparkles size={14}/> {approvedCount} APPROVED PLANS TO EXPLORE</span>
           <h1>Unlock the power of AI with <strong>Ai Tools PK.</strong></h1>
           <p>Discover AI tools, premium subscriptions and creative software at clear, competitive prices in Pakistan.</p>
           <div className="reference-actions">
-            <Link className="reference-primary" href="/tools/">Browse products <ArrowRight size={17}/></Link>
-            <Link className="reference-secondary" href="/how-to-order/">How it works <ArrowUpRight size={16}/></Link>
+            <Link className="reference-primary" href="/tools/" prefetch={false}>Browse products <ArrowRight size={17}/></Link>
+            <Link className="reference-secondary" href="/how-to-order/" prefetch={false}>How it works <ArrowUpRight size={16}/></Link>
           </div>
           <p className="reference-payment">Pay in PKR via Easypaisa or JazzCash — no international card needed. International clients can pay via Binance. Confirm the exact plan and price on WhatsApp before paying.</p>
           <div className="reference-trust">
@@ -58,9 +63,9 @@ export default function Home() {
       </section>
 
       <section className="reference-category-rail" aria-label="Explore categories">
-        <Link className="reference-category-lead" href="/categories/">Explore<br/>categories <ArrowRight size={16}/></Link>
-        {categories.slice(0,7).map(category => <Link key={category.slug} href={`/category/${category.slug}/`}><CategoryIcon name={category.icon} size={22}/><span>{category.name}</span></Link>)}
-        <Link href="/categories/"><span className="reference-more-icon">•••</span><span>And more</span></Link>
+        <Link className="reference-category-lead" href="/categories/" prefetch={false}>Explore<br/>categories <ArrowRight size={16}/></Link>
+        {categories.slice(0,7).map(category => <Link key={category.slug} href={`/category/${category.slug}/`} prefetch={false}><CategoryIcon name={category.icon} size={22}/><span>{category.name}</span></Link>)}
+        <Link href="/categories/" prefetch={false}><span className="reference-more-icon">•••</span><span>And more</span></Link>
       </section>
 
       <section className="reference-products" id="featured-tools">
@@ -69,10 +74,10 @@ export default function Home() {
           <Link className="reference-view-all" href="/tools/">View all products <ArrowRight size={16}/></Link>
         </div>
         <div className="reference-product-grid">
-          {picks.map(product => <Link className="reference-product-card" key={product.id} href={`/plans/${product.brandSlug}/`}>
+          {picks.map(product => <Link className="reference-product-card" key={product.id} href={`/plans/${product.brandSlug}/`} prefetch={false}>
             <div className="reference-product-top">
-              {product.logo ? <Image src={product.logo} alt={product.brand} width={52} height={52} unoptimized/> : <span className="reference-product-fallback">{product.brand.slice(0,1)}</span>}
-              <div><b>{product.brand}</b><small>{product.name}</small></div>
+              {product.logo ? <Image src={logoThumbnail(product.logo, 'card')} alt={product.brand} width={52} height={52} unoptimized/> : <span className="reference-product-fallback">{product.brand.slice(0,1)}</span>}
+              <div><b>{product.brand}</b><small>{heroSkus[product.brandSlug]?.label ?? product.name}</small></div>
             </div>
             <div className="reference-product-meta"><span>{product.duration || 'Plan details'}</span><span>{product.approval === 'approved' ? 'Listed plan' : 'Details to confirm'}</span></div>
             <div className="reference-price"><b>Rs. {money(product.price)}</b><small>PKR · listed quote</small></div>
@@ -84,14 +89,16 @@ export default function Home() {
 
       <section className="reference-products" aria-labelledby="hero-prices-heading">
         <div className="reference-section-heading">
-          <div><span className="reference-overline">✦ CLEAR PRICES IN PAKISTAN</span><h2 id="hero-prices-heading">Popular tools, one clear price each</h2><p>Most buyable plan per tool. Seller quotes dated December 2026 — confirm on WhatsApp, pay via Easypaisa or JazzCash.</p></div>
+          <div><span className="reference-overline">✦ CLEAR PRICES IN PAKISTAN</span><h2 id="hero-prices-heading">Popular tools, one clear price each</h2><p>Most buyable plan per tool. Seller quotes dated October–December 2026 — confirm on WhatsApp, pay via Easypaisa or JazzCash.</p></div>
         </div>
+        <div className="comparison-scroll" role="region" aria-label="Most buyable plan per tool" tabIndex={0}>
         <table>
+          <caption>Most buyable plan per tool, with seller quote price and warranty</caption>
           <thead><tr><th scope="col">Tool</th><th scope="col">Plan</th><th scope="col">Price in Pakistan</th><th scope="col">Warranty</th></tr></thead>
           <tbody>
             {Object.entries(heroSkus).map(([slug, hero]) => (
               <tr key={slug}>
-                <td><Link href={`/plans/${slug}/`}>{hero.label.split(' ')[0]}</Link></td>
+                <td><Link href={`/plans/${slug}/`} prefetch={false}>{hero.label.split(' ')[0]}</Link></td>
                 <td>{hero.label}</td>
                 <td><strong>{heroPrice(hero)}</strong></td>
                 <td>{hero.warranty}</td>
@@ -99,6 +106,7 @@ export default function Home() {
             ))}
           </tbody>
         </table>
+        </div>
       </section>
 
       <section className="reference-benefits">
@@ -109,7 +117,7 @@ export default function Home() {
 
       <section className="reference-catalog" aria-labelledby="featured-heading">
         <div className="reference-section-heading featured-catalog-heading">
-          <div><span className="reference-overline">✦ EXPLORE THE CATALOGUE</span><h2 id="featured-heading">Featured tools</h2><p className="featured-catalog-count">{selected.length} featured collections · <strong>{products.length} plans</strong> across {collectionCount} collections</p></div>
+          <div><span className="reference-overline">✦ EXPLORE THE CATALOGUE</span><h2 id="featured-heading">Featured tools</h2><p className="featured-catalog-count">{selected.length} featured collections · <strong>{approvedCount} approved plans</strong> across {collectionCount} collections</p></div>
           <span className="reference-catalog-actions"><Link className="reference-secondary" href="/tools/?focus=search">Find your next tool</Link><Link className="reference-view-all" href="/tools/">Show all tools <ArrowRight size={16}/></Link></span>
         </div>
         <div className="collection-grid home-collection-grid">
@@ -122,6 +130,6 @@ export default function Home() {
       <section className="reference-how" id="ordering"><div><span className="reference-overline">SIMPLE & STRAIGHTFORWARD</span><h2>Find it. Confirm it. Get started.</h2></div><Steps/></section>
       <section className="reference-faq"><div><span className="reference-overline">NEED A LITTLE CLARITY?</span><h2>Frequently asked questions</h2><Link href="/faq/">See all FAQs <ArrowUpRight size={16}/></Link></div><FaqList limit={4} headingLevel={3}/></section>
       <section className="reference-journal"><div className="reference-section-heading"><div><span className="reference-overline">FROM THE JOURNAL</span><h2>Ideas, guides & inspiration</h2></div><Link href="/blog/">Visit the blog <ArrowRight size={16}/></Link></div><div className="blog-grid blog-grid-related">{blogPosts.filter(post => ['chatgpt','canva','elevenlabs'].includes(post.collection)).slice(0,3).map(post => <BlogCard key={post.slug} post={post}/>)}</div></section>
-    </main>
+    </div>
   );
 }

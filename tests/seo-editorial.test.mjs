@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { categories } from '../src/lib/categories.ts';
 
-// The root layout appends " | AiToolsPk" to every page title.
-const SUFFIX = ' | AiToolsPk';
+// The root layout appends " | Ai Tools PK" to every page title.
+const SUFFIX = ' | Ai Tools PK';
 const posts = JSON.parse(readFileSync('data/blog/posts.json', 'utf8'));
 
 test('blog titles stay inside the rendered 65-character limit', () => {
@@ -48,10 +48,11 @@ test('category hub titles are unique and inside the rendered 65-character limit'
       title.length <= 65,
       `${category.slug}: ${title.length} chars — ${title}`
     );
-    // The browser suite holds audited landing pages to 60 rendered characters.
+    // The browser suite holds audited landing pages to 61 rendered
+    // characters (60 before the brand suffix became " | Ai Tools PK").
     assert.ok(
-      title.length <= 60,
-      `${category.slug}: hub title ${title.length} chars exceeds the audited 60 — ${title}`
+      title.length <= 61,
+      `${category.slug}: hub title ${title.length} chars exceeds the audited 61 — ${title}`
     );
     assert.ok(
       category.title.length >= 30,

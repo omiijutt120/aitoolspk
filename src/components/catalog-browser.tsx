@@ -10,7 +10,7 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import Fuse from 'fuse.js';
+import type Fuse from 'fuse.js';
 import {
   Search,
   SlidersHorizontal,
@@ -263,10 +263,27 @@ export function CatalogBrowser({
     [all, category, collection, initial]
   );
   const searchRequested = Boolean(debounced.trim());
+  /*
+   * Fuse.js loads on the first non-empty query instead of shipping in the
+   * initial bundle of every catalog route (master mission 2026-12-23).
+   * Until it arrives, filtering falls back to the unfiltered source, which
+   * the existing waiting state already covers.
+   */
+  const [FuseClass, setFuseClass] = useState<typeof Fuse | null>(null);
+  useEffect(() => {
+    if (!searchRequested || FuseClass) return;
+    let cancelled = false;
+    import('fuse.js').then((module) => {
+      if (!cancelled) setFuseClass(() => module.default);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [searchRequested, FuseClass]);
   const fuse = useMemo(
     () =>
-      searchRequested
-        ? new Fuse(source, {
+      searchRequested && FuseClass
+        ? new FuseClass(source, {
             keys: [
               { name: 'name', weight: 3 },
               { name: 'brand', weight: 2 },
@@ -278,7 +295,7 @@ export function CatalogBrowser({
             ignoreLocation: true,
           })
         : null,
-    [source, searchRequested]
+    [source, searchRequested, FuseClass]
   );
   const filtered = useMemo(() => {
     const found =

@@ -12,12 +12,12 @@ import { MotionLayer } from '@/components/motion-layer';
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: {
-    default: 'AiToolsPk — Digital tools, clearer choices.',
-    template: '%s | AiToolsPk',
+    default: 'Ai Tools PK — Digital tools, clearer choices.',
+    template: '%s | Ai Tools PK',
   },
   description:
     'Compare AI tools and digital subscriptions in Pakistan. Explore exact plans, PKR prices and warranty details, then confirm your order on WhatsApp.',
-  applicationName: 'AiToolsPk',
+  applicationName: 'Ai Tools PK',
   referrer: 'strict-origin-when-cross-origin',
   icons: {
     icon: [
@@ -83,7 +83,8 @@ export default function RootLayout({
             '@context': 'https://schema.org',
             '@type': 'Organization',
             '@id': `${origin}/#organization`,
-            name: 'AiToolsPk',
+            name: 'Ai Tools PK',
+            alternateName: 'AiToolsPk',
             url: origin,
             logo: `${origin}/brand/logo.png`,
             description:
@@ -111,8 +112,8 @@ export default function RootLayout({
             '@type': 'WebSite',
             '@id': `${origin}/#website`,
             publisher: { '@id': `${origin}/#organization` },
-            name: 'AiToolsPk',
-            alternateName: 'aitoolspk.tech',
+            name: 'Ai Tools PK',
+            alternateName: ['AiToolsPk', 'aitoolspk.tech'],
             url: origin,
             potentialAction: {
               '@type': 'SearchAction',

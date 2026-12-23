@@ -79,7 +79,12 @@ test('built pages show term-separated cursor and approved microsoft figures', (t
   assert.match(microsoft.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /Microsoft price in Pakistan: PKR 1,033\/month/);
   assert.doesNotMatch(microsoft, /priced from PKR 7 to/);
   const cursor = readFileSync('out/plans/cursor/index.html', 'utf8');
-  assert.match(cursor.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /No Cursor Pro monthly listing/);
+  // Master mission 2026-12-23: the Cursor Pro hero row lives in the Cursor
+  // collection, so title, most-buyable box and guide all say PKR 4,250.
+  const cursorText = cursor.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(cursorText, /Cursor price in Pakistan: PKR 4,250\/month/);
+  assert.match(cursorText, /Is there a Cursor Pro monthly plan listed here\? Yes/);
+  assert.doesNotMatch(cursorText, /No Cursor Pro monthly listing/);
   const home = readFileSync('out/index.html', 'utf8');
   assert.doesNotMatch(home, /Range PKR 7–/);
 });

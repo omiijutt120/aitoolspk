@@ -221,17 +221,24 @@ test('homepage, catalog, policy and details pass automated WCAG AA checks', asyn
     .getByRole('link', { name: 'View Details', exact: true })
     .first()
     .getAttribute('href');
-  // Cards show the tidied title; the detail page keeps the supplied name, so
-  // resolve the raw catalogue name from the link the card points at.
-  const productName = (catalog as Product[]).find(
+  // Cards show the tidied title; the detail H1 keeps the supplied name, so
+  // resolve the raw catalogue name from the link the card points at. The
+  // <title> is the short price-led form (master mission 2026-12-23).
+  const product = (catalog as Product[]).find(
     (p) => `/tool/${p.slug}/` === detailHref
-  )!.name;
+  )!;
+  const productName = product.name;
   await page
     .getByRole('link', { name: 'View Details', exact: true })
     .first()
     .click();
   await expect(page).toHaveURL(/\/tool\/[^/]+\/$/);
-  await expect.poll(() => page.title()).toContain(productName);
+  await expect
+    .poll(() => page.title())
+    .toContain(`PKR ${product.price.toLocaleString('en-PK')}`);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    productName
+  );
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
     .analyze();

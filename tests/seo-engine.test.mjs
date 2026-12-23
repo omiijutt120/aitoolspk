@@ -284,14 +284,17 @@ test('twin listings get distinct H1s from real catalog facts, singletons keep th
 test('product search copy targets Pakistan price intent without inventing terms', () => {
   const copy = productSearchCopy({
     ...approved(),
+    brand: 'ChatGPT',
+    brandSlug: 'chatgpt',
     name: '🔥 ChatGPT Plus VIP Pro 30D (20D warranty)',
     approval: 'pending',
     summary: '',
   });
-  assert.match(
-    copy.title,
-    /^ChatGPT Plus VIP Pro 30D \(20D warranty\) Price in Pakistan — 1 month, PKR /
-  );
+  // Master mission 2026-12-23: brand + plan + price + duration front-loaded,
+  // whole rendered title (with " | Ai Tools PK") inside 65 characters.
+  assert.match(copy.title, /^ChatGPT Plus VIP 30D PKR [\d,]+\/1 month in Pakistan$/);
+  assert.ok(copy.title.length + ' | Ai Tools PK'.length <= 65, copy.title);
+  assert.ok(copy.description.length <= 160, copy.description);
   assert.match(copy.description, /price in Pakistan/);
   assert.match(copy.description, /Listed seller quote/);
   assert.doesNotMatch(copy.description, /Seller warranty/);

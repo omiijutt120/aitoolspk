@@ -120,7 +120,10 @@ test('legacy records retain the reviewed baseline after term-parser corrections'
   const unchanged = original.filter(
     (p) => !changedIds.has(p.id) && p.date < '2026-12-22'
   );
-  assert.equal(unchanged.length, 808);
+  // 23 December (master mission): 80 exact-match supplier-verified quotes
+  // refreshed to 2026-12-22 (price kept) leave this set, and 82 exact-match
+  // supplier-out-of-stock rows flipped stock to unconfirmed inside it.
+  assert.equal(unchanged.length, 728);
   // Reviewed 29 October: 65 term corrections; 30 October: 16 range/age corrections.
   // 2 November: 2 display-name corrections on /plans/x (leaked internal
   // "(can be monetized)" note stripped). Prices, identities, slugs, quote
@@ -135,7 +138,7 @@ test('legacy records retain the reviewed baseline after term-parser corrections'
   // prices, identities and slugs unchanged).
   assert.equal(
     createHash('sha256').update(JSON.stringify(unchanged)).digest('hex'),
-    'eac61fdc79c424351a71cf6e45db0c09ad4c5dde808398e198ef8040ec916186'
+    '2659ecb333efd1940c63957fc824dcb4d814d5066e6e36f1e15f97d6514d3830'
   );
 });
 

@@ -20,7 +20,7 @@ test('template images carry meaningful alt text', () => {
   ]) {
     assert.doesNotMatch(read(path), /alt=""/, path);
   }
-  assert.match(read('src/components/header.tsx'), /alt="AiToolsPk logo"/);
+  assert.match(read('src/components/header.tsx'), /alt="Ai Tools PK logo"/);
 });
 
 test('product and category pages use their own OG images', () => {

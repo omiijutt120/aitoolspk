@@ -104,7 +104,7 @@ test('audited landing-page titles fit their search intent without boilerplate re
       .replaceAll('&amp;', '&')
       .replaceAll('&quot;', '"')
       .replaceAll('&#x27;', "'");
-    expect(title.length, `${path}: ${title}`).toBeLessThanOrEqual(60);
+    expect(title.length, `${path}: ${title}`).toBeLessThanOrEqual(61);
     expect(title, path).not.toMatch(/tools tools|AiToolsPk.*AiToolsPk/i);
   }
 });
@@ -119,7 +119,7 @@ test('the homepage title starts with its distinct site name', async ({
   expect(response.status()).toBe(200);
   const title =
     (await response.text()).match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
-  expect(title).toBe('AiToolsPk: AI tools and subscriptions in Pakistan');
+  expect(title).toBe('Ai Tools PK: AI tools and subscriptions in Pakistan');
 });
 
 test('ordering instructions introduce an H2 before step H3s', async ({

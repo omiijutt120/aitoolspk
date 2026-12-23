@@ -53,8 +53,8 @@ test('the price-index metadata date range and counts match the catalog', () => {
   const source = readFileSync('src/app/price-index/page.tsx', 'utf8');
   const metadata = source.slice(source.indexOf('export const metadata'));
   assert.doesNotMatch(metadata, /19–24 Oct 2026|19-24 Oct 2026/);
-  assert.match(
-    metadata,
-    /quoteDateRangeLabel\(stats\.oldestQuote, stats\.newestQuote\)/
-  );
+  // Master mission 2026-12-23: the meta leads with most-buyable hero
+  // prices, not outlier floors (ChatGPT PKR 112, Canva/CapCut PKR 14).
+  assert.match(metadata, /heroSkus\.chatgpt\.price/);
+  assert.doesNotMatch(metadata, /from PKR \$\{(?:chatgpt|canva|capcut|netflix)\?\.from\}/);
 });

@@ -108,7 +108,7 @@ test('both discovery links work; plan search opens its matching parent with the 
 }) => {
   await page.goto('/');
   await expect(page.locator('.featured-catalog-heading')).toContainText(
-    `${products.length} plans`
+    `${products.filter((p) => p.approval === 'approved').length} approved plans`
   );
   await page
     .getByRole('link', { name: 'Find your next tool', exact: true })

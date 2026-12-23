@@ -153,19 +153,21 @@ test(
     assert.ok(section, 'section states the under-PKR-1,000 count');
     assert.equal(Number(section[1]), under, 'section count matches the table');
 
-    for (const [name, slug] of [
-      ['ChatGPT', 'chatgpt'],
-      ['Canva', 'canva'],
-      ['CapCut', 'capcut'],
-      ['Gemini', 'gemini'],
-      ['Netflix', 'netflix'],
+    // Master mission 2026-12-23: intro/meta lead with most-buyable hero
+    // prices, not outlier floors; the table keeps the true floor.
+    for (const [label, price] of [
+      ['ChatGPT Plus PKR', '2,917'],
+      ['Canva Pro PKR', '1,224'],
+      ['CapCut Pro PKR', '776'],
+      ['Gemini Pro PKR', '1,200'],
     ]) {
-      assert.match(
-        text,
-        new RegExp(`${name} from PKR ${floors.get(slug)}\\b`),
-        `${name} intro floor matches the table`
+      assert.ok(
+        text.includes(`${label} ${price}`),
+        `${label} ${price} hero figure in intro`
       );
     }
+    assert.doesNotMatch(text, /ChatGPT from PKR 112\b/);
+    assert.doesNotMatch(text, /Canva from PKR 14\b/);
 
     const cheapest = Math.min(...floors.values());
     const cheapestIntro = new RegExp(
@@ -185,8 +187,9 @@ test(
     assert.ok(description, 'meta description present');
     assert.match(
       description[1],
-      new RegExp(`ChatGPT from PKR ${floors.get('chatgpt')}\\b`),
-      'metadata ChatGPT floor matches the table'
+      /ChatGPT Plus PKR 2,917\/month/,
+      'metadata leads with the ChatGPT hero price'
     );
+    assert.doesNotMatch(description[1], /from PKR (?:112|14)\b/);
   }
 );

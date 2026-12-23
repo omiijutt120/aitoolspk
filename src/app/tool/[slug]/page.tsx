@@ -39,7 +39,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = productBySlug(slug);
   if (!p) return {};
-  const copy = productSearchCopy(p);
+  const copy = productSearchCopy(p, products);
   const publication = productPublication(p);
   return {
     ...metadata(
@@ -68,12 +68,45 @@ export default async function ProductDetail({
   const stockCheck = (
     inventory as Record<string, { stock: string; checkedAt: string }>
   )[p.id];
-  const variants = products
-    .filter((v) => v.brandSlug === p.brandSlug && v.id !== p.id)
-    .slice(0, 6);
-  const related = products
-    .filter((v) => v.category === p.category && v.brandSlug !== p.brandSlug)
-    .slice(0, 4);
+  /*
+   * Rotate sibling/related selection deterministically by slug hash
+   * (master mission 2026-12-23). Taking the first rows in catalog order
+   * concentrated hundreds of inbound links on the first-listed products
+   * while the median indexable product had only two linking pages.
+   * Indexable (approved) siblings are preferred so link equity goes to
+   * pages that can rank; pending rows fill only when approved ones run out.
+   */
+  const rotate = <T,>(items: T[], seed: string, limit: number): T[] => {
+    if (items.length <= limit) return items;
+    let hash = 0;
+    for (let i = 0; i < seed.length; i++)
+      hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+    const start = hash % items.length;
+    return Array.from(
+      { length: limit },
+      (_, i) => items[(start + i) % items.length]
+    );
+  };
+  const preferApproved = (items: typeof products) => [
+    ...items.filter((v) => v.approval === 'approved'),
+    ...items.filter((v) => v.approval !== 'approved'),
+  ];
+  const variants = rotate(
+    preferApproved(
+      products.filter((v) => v.brandSlug === p.brandSlug && v.id !== p.id)
+    ),
+    p.slug,
+    6
+  );
+  const related = rotate(
+    preferApproved(
+      products.filter(
+        (v) => v.category === p.category && v.brandSlug !== p.brandSlug
+      )
+    ),
+    `${p.slug}:related`,
+    4
+  );
   const durationVariants = p.variantGroup
     ? products
         .filter((v) => v.variantGroup === p.variantGroup)

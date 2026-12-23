@@ -39,7 +39,7 @@ export function generateStaticParams() {
   return collections.map((c) => ({ slug: c.slug }));
 }
 // Per-collection snippet overrides (2026-11-30 SEO pack). Titles are base
-// titles; the layout appends " | AiToolsPk". Figures use the approved-row
+// titles; the layout appends " | Ai Tools PK". Figures use the approved-row
 // basis the collection headline uses (pending rows excluded); the intro
 // regression test keeps them in step with data/catalog.json.
 const collectionSeoOverrides: Record<
@@ -70,7 +70,7 @@ const collectionSeoOverrides: Record<
     description:
       'Canva Pro price in Pakistan: slot PKR 1,224/year, 1-month invite from PKR 72. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
     intro:
-      'Canva Pro in Pakistan is listed at PKR 1,224 for a 1-year slot (full warranty), seller quote dated 4 December 2026; 1-month invite-link options start at PKR 72. A slot means a seat on a Pro team, not your own subscription. Confirm access and warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
+      'Canva Pro in Pakistan is listed at PKR 1,224 for a 1-year slot (full warranty), seller quote dated 22 December 2026; 1-month invite-link options start at PKR 72. A slot means a seat on a Pro team, not your own subscription. Confirm access and warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
   },
   gemini: {
     title: 'Gemini Price in Pakistan: PKR 1,200/18 months',
@@ -105,7 +105,7 @@ const collectionSeoOverrides: Record<
     description:
       'Cursor Pro price in Pakistan: PKR 4,250/month, 400 credits/day. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
     intro:
-      'Cursor Pro in Pakistan is listed at PKR 4,250 for 1 month as API access with 400 credits/day (full warranty), seller quote dated 4 December 2026. Ultra tiers at PKR 35,739 and above are a different tier, not the typical Cursor price. Confirm credits, access and warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
+      'Cursor Pro in Pakistan is listed at PKR 4,250 for 1 month as API access with 400 credits/day (full warranty), seller quote dated 22 December 2026. Ultra tiers at PKR 35,739 and above are a different tier, not the typical Cursor price. Confirm credits, access and warranty on WhatsApp, then pay via Easypaisa or JazzCash.',
   },
   elevenlabs: {
     title: 'ElevenLabs Price in Pakistan: PKR 3,192/month',
@@ -126,7 +126,7 @@ const collectionSeoOverrides: Record<
     description:
       'CapCut Pro price in Pakistan: personal plan PKR 776/month. Pay via Easypaisa/JazzCash, no card needed — confirm before paying.',
     intro:
-      'CapCut Pro Personal in Pakistan is listed at PKR 776 for 30 days (full warranty), seller quote dated 4 December 2026. Confirm the exact plan and warranty on WhatsApp, then pay via Easypaisa or JazzCash — no international card needed.',
+      'CapCut Pro Personal in Pakistan is listed at PKR 776 for 30 days (full warranty), seller quote dated 22 December 2026. Confirm the exact plan and warranty on WhatsApp, then pay via Easypaisa or JazzCash — no international card needed.',
   },
   perplexity: {
     title: 'Perplexity Price in Pakistan: PKR 4,127/month',
@@ -162,28 +162,53 @@ export async function generateMetadata({
   const page = pageNumber(value);
   const collection = collections.find((c) => c.slug === slug);
   if (!collection) return {};
+  /*
+   * A collection with no approved product (Roblox, MB) has no verified offer
+   * to rank: its only rows are pending/noindex, so the collection page is
+   * noindex, follow until a product clears review (master mission
+   * 2026-12-23). It also leaves the sitemap (src/app/sitemap.ts).
+   */
+  const collectionRobots =
+    collection.approvedCount === 0
+      ? { index: false, follow: true }
+      : pageRobots(page);
   const override = page === 1 ? collectionSeoOverrides[slug] : undefined;
   if (override) {
-    return metadata(
-      override.title,
-      override.description,
-      pagePath(`/plans/${slug}/`, page),
-      `/og/collections/${slug}.png`
-    );
+    return {
+      ...metadata(
+        override.title,
+        override.description,
+        pagePath(`/plans/${slug}/`, page),
+        `/og/collections/${slug}.png`
+      ),
+      robots: collectionRobots,
+    };
   }
   const name = collection.isApi ? 'API' : collection.brand;
   // SEO reset (2026-12-22): every collection leads with its hero price.
   if (page === 1 && collection.hero && !collection.isApi) {
     const hero = collection.hero;
     const title = `${name} Price in Pakistan: PKR ${hero.price.toLocaleString('en-PK')}/${hero.period}`;
-    const description = `${name} price in Pakistan: PKR ${hero.price.toLocaleString('en-PK')}/${hero.period} (${hero.warranty}). Pay via Easypaisa/JazzCash, no card needed — confirm before paying.`;
-    if (title.length <= 52 && description.length <= 160) {
-      return metadata(
-        title,
-        description,
-        pagePath(`/plans/${slug}/`, page),
-        `/og/collections/${slug}.png`
-      );
+    // Long warranty labels ("No warranty promised on this page...") used to
+    // push the meta past 160 and abandon the hero title entirely; the short
+    // form keeps the fact without losing the price-led snippet.
+    const warranty =
+      hero.warranty.length <= 28
+        ? hero.warranty
+        : /no warranty/i.test(hero.warranty)
+          ? 'no warranty stated'
+          : 'warranty as listed';
+    const description = `${name} price in Pakistan: PKR ${hero.price.toLocaleString('en-PK')}/${hero.period} (${warranty}). Pay via Easypaisa/JazzCash, no card needed — confirm before paying.`;
+    if (title.length <= 51 && description.length <= 160) {
+      return {
+        ...metadata(
+          title,
+          description,
+          pagePath(`/plans/${slug}/`, page),
+          `/og/collections/${slug}.png`
+        ),
+        robots: collectionRobots,
+      };
     }
   }
   // The entertainment collections carry the only query cluster with real
@@ -193,8 +218,8 @@ export async function generateMetadata({
   // well as prices for that category only; every other collection keeps the
   // price-led form that matches its queries.
   const entertainment = collection.categories.includes('entertainment');
-  // Buy-intent phrasing that still fits beside the 13-character " | AiToolsPk"
-  // suffix, so the rendered title stays inside the 65-character limit.
+  // Buy-intent phrasing that still fits beside the 14-character
+  // " | Ai Tools PK" suffix, so the rendered title stays inside 65.
   const withCount = entertainment
     ? `${name} plans and prices in Pakistan 2026`
     : `${name} price in Pakistan 2026: ${collection.count} ${
@@ -203,9 +228,9 @@ export async function generateMetadata({
   const base =
     page > 1
       ? `${name} prices in Pakistan — page ${page}`
-      : withCount.length <= 52
+      : withCount.length <= 51
         ? withCount
-        : `${name} price in Pakistan 2026`.length <= 52
+        : `${name} price in Pakistan 2026`.length <= 51
           ? `${name} price in Pakistan 2026`
           : `${name} prices in Pakistan`;
   // Lead with the per-duration answer instead of the whole-collection range.
@@ -270,7 +295,7 @@ export async function generateMetadata({
       pagePath(`/plans/${slug}/`, page),
       `/og/collections/${slug}.png`
     ),
-    robots: pageRobots(page),
+    robots: collectionRobots,
   };
 }
 export default async function PlansPage({
@@ -484,7 +509,7 @@ export default async function PlansPage({
             {slug === 'chatgpt'
               ? 'Official ChatGPT billing needs a card or app-store payment. '
               : ''}
-            Through AiToolsPk you confirm the exact plan on WhatsApp and pay
+            Through Ai Tools PK you confirm the exact plan on WhatsApp and pay
             in PKR via Easypaisa or JazzCash — no international card needed.
             International clients can pay via Binance. Prices above are dated
             seller quotes, not live stock — confirm duration, access and

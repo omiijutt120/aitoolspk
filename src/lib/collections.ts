@@ -1,6 +1,6 @@
 import type { Product } from './types';
 import { homeSelection, orderCatalog } from './catalog-order';
-import { collectionSlug } from './catalog-identity.mjs';
+import { brandDisplayName, collectionSlug } from './catalog-identity.mjs';
 import { durationBand } from './duration-band';
 import { heroSkus, type HeroSku } from './hero-skus';
 export { collectionSlug } from './catalog-identity.mjs';
@@ -10,6 +10,13 @@ export type BandSummary = {
   count: number;
   minPrice: number;
   medianPrice: number;
+  /**
+   * The listing behind minPrice. When the monthly and yearly floors come
+   * from unlike products (or the yearly floor is cheaper than the monthly
+   * one), the duration table names this product per row so the pair does
+   * not read as one plan whose year costs less than its month.
+   */
+  floor: { name: string; slug: string; approval: string } | null;
 };
 
 export type PlanCollection = {
@@ -55,7 +62,10 @@ export function collectionProducts(input: Product[], slug: string): Product[] {
   );
 }
 
-function summarizeBand(prices?: number[]): BandSummary | null {
+function summarizeBand(
+  prices?: number[],
+  floor?: Product
+): BandSummary | null {
   if (!prices?.length) return null;
   const sorted = [...prices].sort((a, b) => a - b);
   const middle = Math.floor((sorted.length - 1) / 2);
@@ -66,6 +76,9 @@ function summarizeBand(prices?: number[]): BandSummary | null {
       sorted.length % 2 === 0
         ? Math.round((sorted[middle] + sorted[middle + 1]) / 2)
         : sorted[middle],
+    floor: floor
+      ? { name: floor.name, slug: floor.slug, approval: floor.approval }
+      : null,
   };
 }
 
@@ -122,8 +135,10 @@ export function groupCollections(input: Product[]): PlanCollection[] {
     } else {
       groups.set(slug, {
         slug,
-        title: slug === 'api' ? 'API plans' : `${p.brand} plans`,
-        brand: slug === 'api' ? 'APIs & developer tools' : p.brand,
+        title:
+          slug === 'api' ? 'API plans' : `${brandDisplayName(p)} plans`,
+        brand:
+          slug === 'api' ? 'APIs & developer tools' : brandDisplayName(p),
         logo: slug === 'api' ? null : p.logo,
         count: 1,
         approvedCount: p.approval === 'approved' ? 1 : 0,
@@ -146,11 +161,11 @@ export function groupCollections(input: Product[]): PlanCollection[] {
         ? Math.round((sorted[middle] + sorted[middle + 1]) / 2)
         : sorted[middle];
     const totals = bandTotals.get(group.slug);
-    group.bands = {
-      month: summarizeBand(totals?.month),
-      year: summarizeBand(totals?.year),
-    };
     const floors = bandFloors.get(group.slug);
+    group.bands = {
+      month: summarizeBand(totals?.month, floors?.month),
+      year: summarizeBand(totals?.year, floors?.year),
+    };
     group.bandsComparable = Boolean(
       floors?.month &&
         floors?.year &&
@@ -220,13 +235,59 @@ function heroScore(p: Product): number {
   return score;
 }
 
+/*
+ * Longest term a hero price may headline, in months. Beyond two years the
+ * figure stops being comparable to the monthly/yearly intent the title
+ * targets, and absurd terms ("PKR 827/100 years") are a trust defect.
+ * Unspecified, one-time and permanent terms are not headline periods either.
+ */
+export function heroPeriodMonths(duration: string): number | null {
+  const d = duration.toLowerCase();
+  if (/not specified|one-time|permanent/.test(d)) return null;
+  let months: number | null = null;
+  for (const match of d.matchAll(/(\d+(?:\.\d+)?)\s*(years?|months?|days?|hours?)/g)) {
+    const value = Number(match[1]);
+    const unit = match[2];
+    const asMonths = unit.startsWith('year')
+      ? value * 12
+      : unit.startsWith('month')
+        ? value
+        : unit.startsWith('day')
+          ? value / 30
+          : value / 720;
+    months = Math.max(months ?? 0, asMonths);
+  }
+  return months;
+}
+
+function heroEligible(p: Product): boolean {
+  const months = heroPeriodMonths(p.duration);
+  return (
+    p.approval === 'approved' &&
+    p.stock === 'in-stock' &&
+    p.purchasable &&
+    months !== null &&
+    months <= 24
+  );
+}
+
 function pickHero(slug: string, basis: Product[]): HeroSku | null {
   const hand = heroSkus[slug];
   // Hand hero only when that row survives the current filter set;
   // otherwise the card would advertise a price outside the filter.
   if (hand && basis.some((p) => p.id === hand.productId)) return hand;
   if (!basis.length) return null;
-  const best = [...basis].sort(
+  /*
+   * Hero guardrails (master mission 2026-12-23): a pending, unconfirmed-stock
+   * or odd-period row must not headline a collection when a buyable
+   * alternative exists. A collection with no approved row at all (Roblox, MB)
+   * gets no hero price — its page is noindex until a product clears review —
+   * and a collection whose only rows are ineligible likewise falls back to
+   * the count/typical presentation instead of crowning a misleading figure.
+   */
+  const eligible = basis.filter(heroEligible);
+  if (!eligible.length) return null;
+  const best = [...eligible].sort(
     (a, b) => heroScore(b) - heroScore(a) || a.price - b.price
   )[0];
   return {

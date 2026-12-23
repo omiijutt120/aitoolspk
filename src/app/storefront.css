@@ -2517,7 +2517,10 @@ body {
  */
 .price-source {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  /* WCAG 2.2 target size: at least 24px tall (was ~15px). */
+  min-height: 24px;
+  padding-block: 4px;
   gap: 2px;
   font-size: 11px;
   font-weight: 500;
@@ -2580,4 +2583,12 @@ body {
 }
 .price-index-notes strong {
   color: var(--ink, #15171a);
+}
+
+/* WCAG 2.2 target size for standalone homepage text links (was ~19px). */
+.reference-faq > div > a,
+.reference-view-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }

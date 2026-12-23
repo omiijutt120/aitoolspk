@@ -110,7 +110,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${origin}/guides/${g.slug}/`,
       lastModified: latest(g.checked, modified('src/lib/guides.ts')),
     })),
-    ...groupCollections(products).map((c) => {
+    // Collections with no approved product are noindex (see plans page),
+    // so they stay out of the sitemap until a product clears review.
+    ...groupCollections(products)
+      .filter((c) => c.approvedCount > 0)
+      .map((c) => {
       // A band renders the per-duration answer table and rewrites the
       // description, so only those collections can claim the template's commit
       // date. Collections without a band render the same HTML as before and

@@ -9,9 +9,9 @@ import {
   priceIndexStats,
   summarise,
 } from '@/lib/price-index';
-import { quoteDateRangeLabel } from '@/lib/quote-dates';
 import { author, authorPath } from '@/lib/author';
 import { metadata as makeMetadata } from '@/lib/seo';
+import { heroSkus } from '@/lib/hero-skus';
 
 const rows = priceIndex();
 const stats = priceIndexStats();
@@ -43,17 +43,16 @@ const cheapestBrands = rows
   .map((row) => row.brand)
   .join(' and ');
 const chatgpt = rowBySlug('chatgpt');
-const canva = rowBySlug('canva');
-const capcut = rowBySlug('capcut');
-const gemini = rowBySlug('gemini');
-const netflix = rowBySlug('netflix');
 
 export const metadata = makeMetadata(
   // This is the largest impression row in the Search Console export and the
   // title never named the query. "Price index" is our internal name; people
   // type "AI tool prices in Pakistan" and the currency, so the title says that.
   `AI Tool Prices in Pakistan: ${stats.tools} Tools in PKR`,
-  `Compare ${stats.tools} AI tools in PKR: ChatGPT from PKR ${chatgpt?.from}, Canva & CapCut from PKR ${canva?.from}, Netflix from PKR ${netflix?.from}. ${stats.offers} quotes, ${quoteDateRangeLabel(stats.oldestQuote, stats.newestQuote)} — confirm before paying.`,
+  // Lead with most-buyable hero prices, not outlier floors (ChatGPT PKR 112,
+  // Canva/CapCut PKR 14 gift rows) — the bait-floor pattern the SEO reset
+  // removed from collections (master mission 2026-12-23).
+  `Compare ${stats.tools} AI tools in PKR: ChatGPT Plus PKR ${heroSkus.chatgpt.price.toLocaleString('en-PK')}/month, Canva Pro PKR ${heroSkus.canva.price.toLocaleString('en-PK')}/year, Netflix slot PKR ${heroSkus.netflix.price.toLocaleString('en-PK')}/month. ${stats.offers} quotes — confirm before paying.`,
   '/price-index/'
 );
 
@@ -150,10 +149,14 @@ export default function PriceIndex() {
           AI tools in Pakistan start from PKR {cheapestFrom} in this index —{' '}
           {cheapestBrands} quotes — and {underThousand.length} of the{' '}
           {stats.tools} tools have a starting quote at or below PKR 1,000.
-          Popular starting quotes: ChatGPT from PKR {chatgpt?.from} (
-          {chatgpt?.count} plans), Canva from PKR {canva?.from} and CapCut from
-          PKR {capcut?.from}, Gemini from PKR {gemini?.from}, Netflix from PKR{' '}
-          {netflix?.from}. Every figure is a seller quote; approved offers carry
+          Most buyable plans: ChatGPT Plus PKR{' '}
+          {heroSkus.chatgpt.price.toLocaleString('en-PK')}/month (
+          {chatgpt?.count} ChatGPT plans listed), Canva Pro PKR{' '}
+          {heroSkus.canva.price.toLocaleString('en-PK')}/year, CapCut Pro PKR{' '}
+          {heroSkus.capcut.price.toLocaleString('en-PK')}/month, Gemini Pro PKR{' '}
+          {heroSkus.gemini.price.toLocaleString('en-PK')}/18 months and a Netflix
+          Premium 4K slot at PKR {heroSkus.netflix.price.toLocaleString('en-PK')}
+          /month. Every figure is a seller quote; approved offers carry
           an owner-confirmed quote date, while pending offers still await
           commercial verification — use it as a starting point, then confirm the
           exact package, duration and warranty on WhatsApp before paying.

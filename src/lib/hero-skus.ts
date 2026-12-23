@@ -54,7 +54,7 @@ export const heroSkus: Record<string, HeroSku> = {
     duration: '1 month',
     warranty: 'full warranty',
     access: 'API access with 400 credits per day; Ultra tiers are listed separately below',
-    quoteDate: '2026-12-04',
+    quoteDate: '2026-12-22',
   },
   elevenlabs: {
     productId: 'PK-82DA716505A2',
@@ -84,7 +84,7 @@ export const heroSkus: Record<string, HeroSku> = {
     duration: '1 year',
     warranty: 'full warranty',
     access: 'slot on a Canva Pro team; 1-month invite-link options are listed below',
-    quoteDate: '2026-12-04',
+    quoteDate: '2026-12-22',
   },
   claude: {
     productId: 'PK-3A0929C1A780',
@@ -114,7 +114,7 @@ export const heroSkus: Record<string, HeroSku> = {
     duration: '30 days',
     warranty: 'full warranty',
     access: 'personal Pro plan',
-    quoteDate: '2026-12-04',
+    quoteDate: '2026-12-22',
   },
   netflix: {
     productId: 'PK-7DC1DE731A50',

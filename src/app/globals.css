@@ -103,7 +103,7 @@ input {
   color: var(--muted);
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.17em;
   display: flex;
@@ -160,7 +160,7 @@ input {
 .button.small {
   min-height: 40px;
   padding: 10px 15px;
-  font-size: 11px;
+  font-size: 12.5px;
 }
 .button:disabled {
   background: #edf0f2;
@@ -323,7 +323,7 @@ input {
   display: flex;
   flex-wrap: wrap;
   gap: 17px;
-  font-size: 10px;
+  font-size: 12px;
   color: #626871;
   margin-top: 15px;
 }
@@ -422,7 +422,7 @@ input {
   min-width: 145px;
 }
 .floating-tool > span:last-child {
-  font-size: 9px;
+  font-size: 12px;
   color: #626871;
 }
 .tool-word {
@@ -504,7 +504,7 @@ input {
   display: flex;
   align-items: center;
   gap: 11px;
-  font-size: 11px;
+  font-size: 12.5px;
   color: #626871;
 }
 .section {
@@ -547,7 +547,7 @@ input {
   padding: 11px 15px;
   border: 1px solid #e5e7eb;
   border-radius: 9px;
-  font-size: 11px;
+  font-size: 12.5px;
   transition: background 0.15s;
 }
 .category-chips > a:hover {
@@ -572,7 +572,7 @@ input {
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  font-size: 11px;
+  font-size: 12.5px;
   color: #626871;
   border: 1px solid #e3e6ea;
   border-radius: 8px;
@@ -635,7 +635,7 @@ input {
   white-space: nowrap;
 }
 .product-brand {
-  font-size: 9px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: #626871;
@@ -656,7 +656,7 @@ input {
   flex-direction: column;
   gap: 6px;
   color: #626871;
-  font-size: 10px;
+  font-size: 12px;
   margin-bottom: 20px;
 }
 .product-terms > span {
@@ -710,7 +710,7 @@ input {
   margin-top: 15px;
 }
 .product-buttons .button {
-  font-size: 10px;
+  font-size: 12px;
   padding: 9px 8px;
   min-height: 44px;
   gap: 4px;
@@ -728,7 +728,7 @@ input {
   margin-top: 34px;
 }
 .center-action > span {
-  font-size: 10px;
+  font-size: 12px;
   color: #626871;
 }
 .steps {
@@ -754,7 +754,7 @@ input {
   width: 52px;
 }
 .step-number {
-  font-size: 10px;
+  font-size: 12px;
   color: #626871;
 }
 .step-arrow {
@@ -806,7 +806,7 @@ input {
   border: 0;
 }
 .checklist-preview > div > span {
-  font-size: 10px;
+  font-size: 12px;
   color: #626871;
 }
 .checklist-preview svg {
@@ -880,20 +880,20 @@ input {
   padding-bottom: 35px;
 }
 .footer-about > p {
-  font-size: 11px;
+  font-size: 12.5px;
   color: #626871;
   margin: 14px 0 9px;
   line-height: 1.9;
 }
 .footer-label {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.13em;
   color: #626871;
   margin: 8px 0 12px;
 }
 .footer-top > div > a:not(.brand):not(.text-link) {
   display: block;
-  font-size: 11px;
+  font-size: 12.5px;
   color: #535a63;
   min-height: 32px;
 }
@@ -906,7 +906,7 @@ input {
   justify-content: space-between;
   gap: 30px;
   padding: 20px 0;
-  font-size: 9px;
+  font-size: 12px;
   color: #626871;
 }
 .page-intro {
@@ -927,7 +927,7 @@ input {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 10px;
+  font-size: 12px;
   color: #626871;
   margin-bottom: 28px;
 }
@@ -961,7 +961,7 @@ input {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 12.5px;
 }
 .catalog-sort select {
   border: 1px solid #dfe2e6;
@@ -996,7 +996,7 @@ input {
   background: none;
   text-decoration: underline;
   color: #626871;
-  font-size: 10px;
+  font-size: 12px;
   min-height: 44px;
   padding: 5px;
 }
@@ -1006,7 +1006,7 @@ input {
 }
 .filter-field > span {
   display: block;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   margin-bottom: 7px;
 }
@@ -1018,7 +1018,7 @@ input {
   padding: 10px;
   background: white;
   color: #535a63;
-  font-size: 11px;
+  font-size: 12.5px;
   min-height: 44px;
 }
 .price-inputs {
@@ -1102,7 +1102,7 @@ input {
   gap: 14px;
   padding: 12px 16px;
   min-height: 44px;
-  font-size: 11px;
+  font-size: 12.5px;
   border-bottom: 1px solid #f0f1f3;
 }
 .suggestions a:hover {
@@ -1181,7 +1181,7 @@ input {
   height: 68px;
 }
 .detail-art > span {
-  font-size: 10px;
+  font-size: 12px;
   color: #626871;
   z-index: 1;
 }
@@ -1197,7 +1197,7 @@ input {
   margin: 17px 0 4px;
 }
 .detail-price-note {
-  font-size: 11px;
+  font-size: 12.5px;
   color: #626871;
 }
 .detail-specs {
@@ -1209,7 +1209,7 @@ input {
   padding: 20px 0;
 }
 .detail-specs dt {
-  font-size: 10px;
+  font-size: 12px;
   color: #626871;
   margin-bottom: 5px;
 }
@@ -1221,7 +1221,7 @@ input {
   width: 100%;
 }
 .detail-action > .text-link {
-  font-size: 11px;
+  font-size: 12.5px;
   margin-top: 6px;
 }
 .detail-info {
@@ -1254,7 +1254,7 @@ input {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 11px;
+  font-size: 12.5px;
 }
 .variant-links a:hover {
   background: #f7f8fa;
@@ -1308,7 +1308,7 @@ input {
   gap: 16px;
 }
 .policy-date {
-  font-size: 11px !important;
+  font-size: 12.5px !important;
   color: #626871 !important;
 }
 .not-found {
@@ -1373,7 +1373,7 @@ input {
     gap: 30px;
   }
   .value-strip span {
-    font-size: 10px;
+    font-size: 12px;
   }
   .faq-section {
     gap: 35px;
@@ -1467,12 +1467,12 @@ input {
     margin-bottom: 20px;
   }
   .hero-buttons .button {
-    font-size: 11px;
+    font-size: 12.5px;
     padding: 12px;
   }
   .hero-notes {
     gap: 10px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .value-strip .container {
     flex-wrap: wrap;
@@ -1489,7 +1489,7 @@ input {
     gap: 18px;
   }
   .category-chips > a {
-    font-size: 10px;
+    font-size: 12px;
     padding: 10px 12px;
   }
   .product-grid {
@@ -1512,7 +1512,7 @@ input {
     gap: 28px;
   }
   .checklist-preview > div {
-    font-size: 10px;
+    font-size: 12px;
     gap: 9px;
   }
   .faq-section {
@@ -1600,7 +1600,7 @@ input {
     margin: 0 auto;
   }
   .hero-copy .eyebrow {
-    font-size: 9px;
+    font-size: 12px;
   }
   .hero-buttons {
     gap: 7px;
@@ -1610,7 +1610,7 @@ input {
     padding: 12px 16px;
   }
   .hero-notes {
-    font-size: 9px;
+    font-size: 12px;
     gap: 13px;
   }
   .search-form {
@@ -1656,7 +1656,7 @@ input {
     padding-bottom: 20px;
   }
   .value-strip span {
-    font-size: 11px;
+    font-size: 12.5px;
     justify-content: center;
   }
   .section-heading {
@@ -1674,7 +1674,7 @@ input {
     font-size: 12px;
   }
   .eyebrow {
-    font-size: 9px;
+    font-size: 12px;
   }
   .category-chips {
     flex-wrap: nowrap;
@@ -1711,10 +1711,10 @@ input {
     grid-template-columns: 1fr;
   }
   .product-buttons .button {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .product-terms {
-    font-size: 10px;
+    font-size: 12px;
   }
   .product-brand {
     font-size: 8px;
@@ -1767,7 +1767,7 @@ input {
     font-size: 8px;
   }
   .checklist-preview > div {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .prefooter {
     flex-direction: column;
@@ -1792,7 +1792,7 @@ input {
   .footer-bottom {
     flex-direction: column;
     gap: 9px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .catalog-layout {
     display: block;
@@ -1817,7 +1817,7 @@ input {
     display: none;
   }
   .catalog-toolbar .button {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .catalog-results .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1896,7 +1896,7 @@ input {
     padding-bottom: 55px;
   }
   .breadcrumbs {
-    font-size: 9px;
+    font-size: 12px;
     margin-bottom: 20px;
   }
   .variant-links a {
@@ -1936,10 +1936,10 @@ input {
     flex-wrap: nowrap;
   }
   .product-terms {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .stock-badge {
-    font-size: 9px;
+    font-size: 12px;
   }
   .product-logo .brand-wordmark {
     font-size: 21px;
@@ -1948,7 +1948,7 @@ input {
     max-width: 155px;
   }
   .hero-buttons .button {
-    font-size: 11px;
+    font-size: 12.5px;
     padding: 12px;
   }
   .hero-notes {
@@ -1976,7 +1976,7 @@ input {
   display: block;
   margin-top: 5px;
   color: #7a4b12;
-  font-size: 11px;
+  font-size: 12.5px;
   line-height: 1.4;
 }
 
@@ -2047,4 +2047,27 @@ input {
   flex-wrap: wrap;
   gap: 12px;
   justify-content: center;
+}
+
+/* Phase D mobile (2026-12-23): readable text, 44px main tap targets,
+   hero CTAs stack instead of wrapping to two lines at 320-390px. */
+@media (max-width: 768px) {
+  body { font-size: 15px; }
+  .reference-actions { flex-direction: column; align-items: stretch; }
+  .reference-actions a {
+    min-height: 48px; display: flex; align-items: center;
+    justify-content: center; white-space: nowrap; font-size: 15px;
+  }
+  .detail-action a, .detail-action button, .mobile-purchase a,
+  .mobile-purchase button { min-height: 48px; }
+  .variant-links a { min-height: 44px; align-items: center; }
+  .price-index-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  table td a { display: inline-block; padding-block: 10px; }
+  summary { min-height: 44px; display: flex; align-items: center; }
+}
+@media (max-width: 768px) {
+  /* Shorten the 24k-px mobile homepage: full grids stay on desktop and
+     in the HTML; mobile shows the first rows plus View-all links. */
+  .home-collection-grid > *:nth-child(n+9) { display: none; }
+  .reference-product-grid > *:nth-child(n+7) { display: none; }
 }

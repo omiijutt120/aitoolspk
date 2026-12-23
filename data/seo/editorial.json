@@ -74,7 +74,7 @@
     "contentFingerprint": "f13fb8e522c5f345c8d0f489729daa860c04861c12c5b933d8d93632ccb1c932",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-58676E0DFE23": {
     "reviewedAt": "2026-12-04",
@@ -354,7 +354,7 @@
     "contentFingerprint": "eeebef58156dd81125f3428a14d26cae2031743ea2c19c30ea3ceb1318404cad",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-082494F4786F": {
     "reviewedAt": "2026-12-04",
@@ -368,7 +368,7 @@
     "contentFingerprint": "41f0e72439cd597686b9a0d09984733809027910b8957e672eb9505d9a2180a1",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-EE54F082E14E": {
     "reviewedAt": "2026-12-04",
@@ -382,7 +382,7 @@
     "contentFingerprint": "595666d1ecd276a6ebe7a81e7a42cf772a121d800935d64a5b190b75b528dc82",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-44A6BC8BDE5C": {
     "reviewedAt": "2026-12-04",
@@ -571,7 +571,7 @@
     "contentFingerprint": "841e0648dbd1be4ad54f9947f48b09e4c0c1958504fb0566583473d9fce34bec",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-65B9D4D71838": {
     "reviewedAt": "2026-12-04",
@@ -1061,7 +1061,7 @@
     "contentFingerprint": "5a756dac6811fbd7cb91be86950bebeece600b2a905f7f059d0212d085d112f7",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-5D7B35B2C014": {
     "reviewedAt": "2026-12-04",
@@ -1082,7 +1082,7 @@
     "contentFingerprint": "bba3daa1761e5497d0cd35ad68252eca917530cf9580dd14506c20710c255e33",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-83F323B488CC": {
     "reviewedAt": "2026-12-04",
@@ -1096,7 +1096,7 @@
     "contentFingerprint": "e1bf84c0f1f69de978bc35cfdad401f28f3142b93cbb53ff91dd80160f536e83",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-C1B8A25E9801": {
     "reviewedAt": "2026-12-04",
@@ -1110,7 +1110,7 @@
     "contentFingerprint": "dff678633ba12a6111a180526b620f54b415b7e6fba6b197b6e1ca8c7ac647c8",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-5A49353B9AE5": {
     "reviewedAt": "2026-12-04",
@@ -1152,7 +1152,7 @@
     "contentFingerprint": "a008de1b0fc7b357ce996b43d02549bcf3d9ada23138424856305524ad6c7fc8",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-073AC2BF5BFA": {
     "reviewedAt": "2026-12-04",
@@ -1481,14 +1481,14 @@
     "contentFingerprint": "2e79c8dda170108348eb3bd1150cacd6f83f1fd390bef82b76d491a1a7484b35",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-B66BEE69A028": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "007830c3ab06c2a676ab711a6cf71d0cac130c3cc1d519f474b41f8ca5784b1e",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-29255D7DE575": {
     "reviewedAt": "2026-12-04",
@@ -1530,7 +1530,7 @@
     "contentFingerprint": "fd0ad584ddddd1097b0d143e91969c95538631acbd2a4a72301fd5899e722691",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-B2BB9D939C8B": {
     "reviewedAt": "2026-12-04",
@@ -1964,7 +1964,7 @@
     "contentFingerprint": "f8a7df5af38e02742f168881b889d788274e7ce33cb6e2def7dbbc231ab9cf22",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-8E43D12C0248": {
     "reviewedAt": "2026-12-04",
@@ -2062,7 +2062,7 @@
     "contentFingerprint": "368c762ba5dc00641d76cedf6757d4d0b600c9f77a50e095b234c86940db79e6",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-268E2AB04FEB": {
     "reviewedAt": "2026-12-04",
@@ -2412,7 +2412,7 @@
     "contentFingerprint": "eab06d2642735e37318b49e686952e28a9e9d3c7d42d92e3c9b4456b3a961c95",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-F812FF882715": {
     "reviewedAt": "2026-12-04",
@@ -2699,7 +2699,7 @@
     "contentFingerprint": "cbea018378d70c935c8bb2cc2bc2edc2d36d80154d850a1ed8cf70d2200524f0",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-B2FAD26E8D5F": {
     "reviewedAt": "2026-12-04",
@@ -2804,14 +2804,14 @@
     "contentFingerprint": "7a49f4d44008b00b3cd625ef61d6c156cfa0ed7fd212d0d979b76b4eb4691d6c",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-D68D605A8EAA": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "ad95de118831b8abaadc256f00c778594fbab81fc691852c00425dbb529779aa",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-4540C5026528": {
     "reviewedAt": "2026-12-04",
@@ -2916,7 +2916,7 @@
     "contentFingerprint": "c04e1be3e572f665667e777963fa486a36dc34a3a26659bdcf71957a3e1afea0",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-E399126D5A45": {
     "reviewedAt": "2026-12-04",
@@ -3203,7 +3203,7 @@
     "contentFingerprint": "673d27a37953dfd64a1c16207ca60082b687ac9054f52e77de1215d986047ee5",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-490EBAEC67A8": {
     "reviewedAt": "2026-12-04",
@@ -3217,7 +3217,7 @@
     "contentFingerprint": "0141db7c9270f4c7b72aaaf9c85819bc84f3e72e009eb2884ef64982467b54f8",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-D2A498B1404D": {
     "reviewedAt": "2026-12-04",
@@ -3266,7 +3266,7 @@
     "contentFingerprint": "d93b672e91fe664cd8895890e9af57d020338f2d924d69f3db4f82e47c230d1c",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-2915EE1ED258": {
     "reviewedAt": "2026-12-04",
@@ -3322,7 +3322,7 @@
     "contentFingerprint": "b9fd8c83f4b1fa24fb712bfe29ecb03f2670fb1c0bda03f050206f369c5a6d3f",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-29540274567F": {
     "reviewedAt": "2026-12-04",
@@ -3357,7 +3357,7 @@
     "contentFingerprint": "9ea496727925f5cded5c05d1775fc58edfbbe7a61e58194ebda005f70b11127a",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-3A54F4274539": {
     "reviewedAt": "2026-12-04",
@@ -3371,7 +3371,7 @@
     "contentFingerprint": "71a42517ed8b3b43e0eeb56f3f1d97dd197af2c145ebc809b9901aefba1ed2a0",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-9F9EA430E4ED": {
     "reviewedAt": "2026-12-04",
@@ -3406,14 +3406,14 @@
     "contentFingerprint": "654cd7a6db33d5a24e4e3110ba6bc992b313172e0bfead238bcea34ecc2c00fc",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-BF865A1A6304": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "6ef96a375b1e2d3946b0139b3af00ce754a40bce7e6b3b949e18973ddc0149ed",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-DC7F2590551D": {
     "reviewedAt": "2026-12-04",
@@ -3462,21 +3462,21 @@
     "contentFingerprint": "2fced539e67b807e76575d232cf0c3ba9473d9faf6223b8aa10ce0e92aac131c",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-D0C11011D6E1": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "a319addf2dbb4301655dd9abfd72791feb6bb48507ed8593db9783f311a0242f",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-46AAAFB8C30B": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "f4b2532ac6dcbbf694e3e8b55ccbdb21249cf00e742af5b3bfaf3451b2c370a8",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-8059B4628257": {
     "reviewedAt": "2026-12-04",
@@ -3532,7 +3532,7 @@
     "contentFingerprint": "97367245e525ba8ede9521e957b37b2a04275440c0cb5a3a41df9b2da3999a0c",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-C5247FBC65FA": {
     "reviewedAt": "2026-12-04",
@@ -3609,7 +3609,7 @@
     "contentFingerprint": "393d511ae79d368722b1a08338cdfd142d45d3eebc1024fa2c48e22763cd1fd2",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-F0420270AFD5": {
     "reviewedAt": "2026-12-04",
@@ -3896,7 +3896,7 @@
     "contentFingerprint": "5ba21a05879e10e18128f624b07cd1e4e0a03b5f6bcc1f5a71dda32da90e0caf",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-60F3CCBE2336": {
     "reviewedAt": "2026-12-04",
@@ -4085,7 +4085,7 @@
     "contentFingerprint": "5c50e24fce1744973bfc8d8f76f47e3b4b3ab3807abcfcc799fffbb28eaf7429",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-CC0A30D505B9": {
     "reviewedAt": "2026-12-04",
@@ -4428,7 +4428,7 @@
     "contentFingerprint": "5702dbd267704f60eab207f5cbc79614c744ba54cec2a0826571b181a8230540",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-159A56C0E0CA": {
     "reviewedAt": "2026-12-04",
@@ -4442,7 +4442,7 @@
     "contentFingerprint": "a8400c437167c9b49ed2aa65c3b1d73fef0531227897b164aa3175b3495dd3f0",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-9FC83C68D041": {
     "reviewedAt": "2026-12-04",
@@ -4470,7 +4470,7 @@
     "contentFingerprint": "1ab4c5a53e9bd3122a36be9f1dda3f24ddfcb0446e01ceed1163b77e10482fe5",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-C90AFDA35A1D": {
     "reviewedAt": "2026-12-04",
@@ -4596,7 +4596,7 @@
     "contentFingerprint": "362fa3885bf6353b563d3f60e98d399ce683b409b78c1cc5eeed1a5bfcd193de",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-BCD332D4CA42": {
     "reviewedAt": "2026-12-04",
@@ -4799,7 +4799,7 @@
     "contentFingerprint": "8a25ae5ed07b8d84bb6760699691ee6abb60cd4b5b6bed1a8235c2851209c66b",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-FB429A926FBC": {
     "reviewedAt": "2026-12-04",
@@ -4827,196 +4827,196 @@
     "contentFingerprint": "515e4618e96e1abf2753af799a87c8163d59abacd64dd6294fae3f4734e89678",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-2D67E0EDEED5": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "acd18ba8883ff4b063aa5d2bd05f1167b730e54705519d9aceb346c4cb57f1bc",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-30372D8194FE": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "ff1eac610426d997114378b9abb00f4d0c80e5560b9dc3dceb49560edb181271",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-B8E6AE3270E0": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "5e51289e15ca09192612c5da318e1e85f542d4026a94514c63f014f9b3d35190",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-47DF0B5CF638": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "b3ac5013a61e6044a9de3acb5fbf0f187999053ca4fdf748b0b08db09d4662ab",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-0AAECDC4CAF7": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "014f6a8d24e3879a55781ab5b24f1fff6c04e06bc441d332ecffe2227f977786",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-9E14EBA47898": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "5b32789c5249e2a8101a372b3b79eb0a0e79b97ea33ee7fc23616781997b49a6",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-A55A3AA3E438": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "4d7a3a9204ea40f71ad86cc4edfaa8ed1af9a492f86da4f59d5c670cb84f1389",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-C98E886486DD": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "44e17fa619e2fc3794730f16e3af64dd6573f64f75fce6aa30440293ced57389",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-7BD2EF49B5EA": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "493aaf33faff880e99e2dba10bc72f299f9b4cad54ede8fec2451198d71150e3",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-6B40A8A856F7": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "9f2faf91ca962546e93193cdf6807d8a022041c55464b04fc08a2916c0cfbb9c",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-C923C024A282": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "02d722caa028df06a1ed79091fb55945b0eceae38d8bb1fa797e05a1872519f7",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-19BACBFD29A9": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "06b353bc30b5162c5d754f6e93904fcb689ae336561348d8be98d7dd0a7e3337",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-9070A1418C66": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "8c092942f8978ef645c9d8b23a80fccc5e13584ab142108a9547351093829467",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-78872003421E": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "0c9e127388efea184ae4be1e4e328dbf097d853ade9e5a011028502be05b5eee",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-80ADEDEFBC52": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "22a8bea9045177e069d28cf2b75b0f1dc878211d8a31853e512b93702f3f4e26",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-5FF4EF19515A": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "5da3b78961fcf58ddd94dd5014a5e8a0d43e7009b0e6a9728bd31eb9221848e7",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-71A25CA575B6": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "498642a635d1894d455bbabfae20e44bbe423942a2be2e77fa7708cf20112286",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-566880BF00BC": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "a80620fd602c117b0a48a54131d1d55507431d8a3a13ea15aa766e479d0f088e",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-EFC74405587A": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "f09b1256ca4b42e3573e5213edacd45ec4eb84d03715ea78699ebf16a2748a6c",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-B490D43BD0C8": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "beaf70afa555cc9056299da0fee8f1aef1f1b6f414f00435ecbd8d4434824322",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-DDDBBA773142": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "267a28d43d1b9d69b45cf793cb47f9cf9fbdb43810c241fdf0943504fc9dd474",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-039165CA4D64": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "11978c85f731b37ce70e2fa5de8935e12d74063f3742ac25e0684443db0991f1",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-0998788C8BB0": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "bdd8559fa3e1b4108fd6b9319297d0cdc09d68cab1cd10c75fd46bf78a381bf8",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-3535A67F2243": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "395935bc15e8e13df365e2d4e4941084b59beb1694886427484df7e160896f3a",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-4AC1EC0BDE23": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "dbbe98d6b7618222a5227341cfbe5f946eac833c3ca6350217b9433c19b1d8b8",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-5417ECF8AEBB": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "533cc86e7b4b9b31781ff524129d90d4d901f61bb9000458df169a342f8acd9a",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-1DDDAC9DBDF9": {
     "reviewedAt": "2026-12-04",
     "contentFingerprint": "6707b00b94df82a49decb8a55da05fae94fca28c794bdab179948a7e76e9b9f4",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-5448E566105C": {
     "reviewedAt": "2026-12-22",
@@ -5030,7 +5030,7 @@
     "contentFingerprint": "ad28d3152bd3f17aa27d3db4f0cafdc7325cd0c727e683abc9c0543e755f1f24",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-06C5513B015C": {
     "reviewedAt": "2026-12-22",
@@ -5135,7 +5135,7 @@
     "contentFingerprint": "58a1063fc7108927a6a91381f0deea9030947bc772950b9450d25f94eee8dea1",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-1A7E23EDDFC9": {
     "reviewedAt": "2026-12-22",
@@ -5184,7 +5184,7 @@
     "contentFingerprint": "1e83801c4a6c8555cf4e753622f149f8d260d3026cf52d3905caac91f7092961",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-ADD26A9A9218": {
     "reviewedAt": "2026-12-22",
@@ -5198,7 +5198,7 @@
     "contentFingerprint": "142db94c3c7f4ef99778dab9dd5e31e19227ce922eab8c60fd36f3b146c01a68",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-75E2F6E9D76C": {
     "reviewedAt": "2026-12-22",
@@ -5268,7 +5268,7 @@
     "contentFingerprint": "5e3cd92dc5b45687effe3793c16c0d3387286bd14182120cd54b1b94ac86c51f",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-2176279E414B": {
     "reviewedAt": "2026-12-22",
@@ -5331,7 +5331,7 @@
     "contentFingerprint": "ad3ba160f3fa3b61ae0afa26eb63ef1b52b13079887b43f9310a797325845ed3",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-4B1BB791FAC9": {
     "reviewedAt": "2026-12-22",
@@ -5499,14 +5499,14 @@
     "contentFingerprint": "3328b327096d15a1dd2d57e2f465cf76d0c66b2a74618c3e8b022200a63000bb",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-C394DCE0BFFD": {
     "reviewedAt": "2026-12-22",
     "contentFingerprint": "21d77a02596ea66dc3bb80dcddc8482023696f830fca2f8acacf69bedd91e928",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-F342AD585FB2": {
     "reviewedAt": "2026-12-22",
@@ -5555,7 +5555,7 @@
     "contentFingerprint": "7a9b6ade885dfeefbb6e2c0264d599fd0821212823c708b5ad1a45409e02caa3",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-301018B4B2D4": {
     "reviewedAt": "2026-12-22",
@@ -5632,7 +5632,7 @@
     "contentFingerprint": "f55b43acdee0073925d5f3f38ddc8dcc29d9e93911af03222196798b67cf3057",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-EF4540E97880": {
     "reviewedAt": "2026-12-22",
@@ -5688,7 +5688,7 @@
     "contentFingerprint": "d0948d22023cd7bec61d4ebb5d9fb91fc61d94bdf0866056b3431bae9e7b3ed9",
     "distinctIntent": true,
     "usefulContent": true,
-    "publication": "ready"
+    "publication": "hold"
   },
   "PK-C586085C74BD": {
     "reviewedAt": "2026-12-22",

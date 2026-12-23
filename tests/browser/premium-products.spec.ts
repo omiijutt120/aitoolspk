@@ -80,7 +80,9 @@ test('all six new offers retain exact prices, honest eligibility, canonical, war
     const product = schemas
       .map((text) => JSON.parse(text))
       .find((s) => s['@type'] === 'Product');
-    if (p.approval !== 'approved') expect(product).toBeUndefined();
+    // Phase B: Product schema only with a fresh buyable Offer.
+    if (p.approval !== 'approved' || isStale(p) || p.stock !== 'in-stock')
+      expect(product).toBeUndefined();
     else {
       expect(product.sku).toBe(p.id);
       if (product.offers) {

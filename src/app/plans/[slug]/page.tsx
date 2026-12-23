@@ -521,6 +521,47 @@ export default async function PlansPage({
           </p>
         </section>
       )}
+      {page === 1 && (
+        <section className="page-intro" aria-labelledby={`${slug}-buyer-faq`}>
+          <h2 id={`${slug}-buyer-faq`}>{c.brand} buyer questions</h2>
+          <details>
+            <summary>{c.brand} Pakistan mein kitne ka hai?</summary>
+            <p>
+              {c.hero
+                ? `${c.hero.label} ${heroPrice(c.hero)} (${c.hero.duration}, ${c.hero.warranty}) mein listed hai, seller quote ${c.hero.quoteDate} ka hai.`
+                : `${c.brand} plans ${money(c.minPrice)} se ${money(c.maxPrice)} tak listed hain; har plan ki duration, access aur warranty alag hai.`}{' '}
+              Final price payment se pehle WhatsApp par confirm karein.
+            </p>
+          </details>
+          <details>
+            <summary>How do I pay without an international card?</summary>
+            <p>
+              Confirm the exact plan and product ID on WhatsApp, then pay in
+              PKR via Easypaisa or JazzCash. International clients can pay
+              via Binance. Read the{' '}
+              <Link href="/refund-policy/">refund policy</Link> before paying.
+            </p>
+          </details>
+          <details>
+            <summary>Which {c.brand} plan should I pick?</summary>
+            <p>
+              Compare duration, access type and warranty together — a lower
+              price usually means a shorter duration, shared/slot access or
+              a shorter warranty. Subscription duration is not the warranty
+              period. Ask for the exact terms in writing on WhatsApp before
+              paying.
+            </p>
+          </details>
+          <p>
+            <a
+              className="text-link"
+              href={`https://wa.me/923714549245?text=${encodeURIComponent(`Hi Ai Tools PK, I want to confirm a ${c.brand} plan price and availability.`)}`}
+            >
+              Confirm {c.brand} price on WhatsApp →
+            </a>
+          </p>
+        </section>
+      )}
       {slug === 'elevenlabs' && page === 1 && (
         <section
           className="page-intro"

@@ -1523,7 +1523,9 @@
       {
         "id": "checks",
         "heading": "Char sawalat jo farq tay karte hain",
-        "paragraphs": ["In ke jawab likh kar lein:"],
+        "paragraphs": [
+          "In ke jawab likh kar lein:"
+        ],
         "bullets": [
           "Account kis email par banega?",
           "Password badalne ka haq kis ke paas hoga?",
@@ -1660,7 +1662,9 @@
       {
         "id": "check",
         "heading": "Eligibility khud kaise check karein",
-        "paragraphs": ["Vendor ki official page par ye cheezein dekhein:"],
+        "paragraphs": [
+          "Vendor ki official page par ye cheezein dekhein:"
+        ],
         "bullets": [
           "Offer kis mulk ke liye available hai.",
           "Kaun se idaraat ya email domains qabool hote hain.",
@@ -1798,7 +1802,9 @@
       {
         "id": "waste",
         "heading": "Paisa kahan zaya hota hai",
-        "paragraphs": ["Teen aam ghaltiyan:"],
+        "paragraphs": [
+          "Teen aam ghaltiyan:"
+        ],
         "bullets": [
           "Aik hi kaam ke liye do tools, kyunki dono ke features achhe lagte hain.",
           "Saal ka plan lena bina aik mahina test kiye.",
@@ -1941,7 +1947,9 @@
       {
         "id": "compare",
         "heading": "Sahi comparison kaise karein",
-        "paragraphs": ["Aik page par teen columns banayein:"],
+        "paragraphs": [
+          "Aik page par teen columns banayein:"
+        ],
         "bullets": [
           "Total price PKR mein.",
           "Duration dinon mein.",
@@ -1979,6 +1987,317 @@
       {
         "label": "AiToolsPk price index",
         "href": "https://aitoolspk.tech/price-index/"
+      }
+    ]
+  },
+  {
+    "slug": "netflix-prices-pakistan-2026",
+    "collection": "netflix",
+    "topic": "Streaming & prices",
+    "title": "Netflix Price in Pakistan 2026: Official vs Store",
+    "description": "Netflix Pakistan official prices (Mobile PKR 250, Basic 450, Standard 800, Premium 1,100), store slot quotes from PKR 758/month, and how to pay with Easypaisa or JazzCash.",
+    "published": "2026-12-27",
+    "checked": "2026-12-27",
+    "answer": "Netflix's own Pakistan plans cost PKR 250/month (Mobile, 480p, phone/tablet), PKR 450 (Basic, 720p, 1 device), PKR 800 (Standard, 1080p, 2 devices) and PKR 1,100 (Premium, 4K, 4 devices), checked 27 December 2026 against Netflix's Pakistan plans page and December 2026 local-billing reporting. On Ai Tools PK, the most buyable store quote is a Netflix Premium 4K slot at PKR 758 for 1 month with full seller warranty (seller quote dated 4 December 2026) — cheaper than official Premium because it is a slot on a shared membership, not your own Netflix account. If you can pay Netflix directly by card, official Mobile at PKR 250 is the cheapest legal way to watch; if you want 4K and pay by Easypaisa or JazzCash without a card, a warrantied slot is the local route. Confirm the current quote on WhatsApp before paying, because seller quotes change.",
+    "sections": [
+      {
+        "id": "official-prices",
+        "heading": "Official Netflix prices in Pakistan (checked 27 Dec 2026)",
+        "paragraphs": [
+          "Netflix sells four monthly plans in Pakistan, billed in rupees: Mobile PKR 250 (480p, one phone or tablet), Basic PKR 450 (720p, one device including TV), Standard PKR 800 (1080p Full HD, two devices at once) and Premium PKR 1,100 (4K Ultra HD with HDR, four devices at once, downloads on six). Standard and Premium members can add an extra member for PKR 300/month each. These figures are from [Netflix's Pakistan plans page](https://www.netflix.com/pk/) and were re-reported unchanged when Netflix moved Pakistani billing to local processing through Safepay in December 2026 — if you see 'SFPY*Netflix Pakistan' on a statement, that is the local processor, not a scam charge.",
+          "Two honest caveats. First, displayed prices can exclude applicable taxes, so the amount deducted may be slightly higher. Second, Netflix itself accepts cards (Visa, Mastercard, American Express and prepaid cards with those logos) — there is no official Easypaisa or JazzCash checkout on netflix.com. That payment gap is exactly why local stores exist."
+        ],
+        "bullets": [
+          "Mobile — PKR 250/month, 480p, 1 phone or tablet, no TV.",
+          "Basic — PKR 450/month, 720p, 1 device (TV included).",
+          "Standard — PKR 800/month, 1080p, 2 devices at once.",
+          "Premium — PKR 1,100/month, 4K + HDR, 4 devices at once.",
+          "Extra member — PKR 300/month on Standard or Premium."
+        ]
+      },
+      {
+        "id": "store-quotes",
+        "heading": "Store quotes on Ai Tools PK — what PKR 758 actually buys",
+        "paragraphs": [
+          "The Netflix collection on Ai Tools PK lists seller quotes, not Netflix's own prices. The headline quote is a Premium 4K slot at PKR 758 for 1 month with full seller warranty (quote dated 4 December 2026). A 'slot' means one profile/screen on a Premium membership the seller manages — you get 4K viewing on your profile, but it is not your own Netflix account, you cannot change the account email or password, and the membership belongs to the seller. Other listed rows at the time of writing: a private Premium 4K slot at PKR 895/month (full warranty, quote 4 December 2026), 3 months at PKR 2,820 and 6 months at PKR 4,676 (both full warranty, 4 December 2026), and a PKR 400 one-month row with no warranty promised on its page — the cheapest row is cheap precisely because nothing is guaranteed if it stops working.",
+          "That spread is the whole lesson: compare duration, warranty and access type, not just the number. A PKR 400 row with no warranty and a PKR 758 row with full warranty are different products. Every quote here is dated, and quotes go stale — treat the date as part of the price and reconfirm on WhatsApp before paying."
+        ]
+      },
+      {
+        "id": "shared-vs-private",
+        "heading": "Shared slot vs your own membership",
+        "paragraphs": [
+          "Your own membership (bought from Netflix) means your email, your password, your profiles, your payment method, and nobody can remove you. A slot means the seller keeps the membership and gives you a profile; the seller warranty is your protection if access breaks mid-month — which is why the warranty label matters more than a small price difference.",
+          "Choose official if you have a card that Netflix accepts and want zero dependency on a seller — Mobile at PKR 250 is genuinely cheap. Choose a warrantied slot if you want Premium 4K, cannot or do not want to pay by card, and are comfortable with a profile on someone else's membership. Avoid no-warranty rows unless the saving is worth losing the month with no remedy."
+        ]
+      },
+      {
+        "id": "pay-easypaisa-jazzcash",
+        "heading": "How to pay with Easypaisa or JazzCash",
+        "paragraphs": [
+          "Ai Tools PK accepts Easypaisa and JazzCash (Binance for international clients), and ordering is on WhatsApp: open the Netflix collection, pick the exact listing, and message us with its product ID. Confirm the current price, start and end dates, how access is delivered, and what the warranty covers if it stops working — in writing, before you pay. Then pay by Easypaisa or JazzCash and keep the payment screenshot until access is confirmed working.",
+          "Never pay a seller who asks for your Netflix password or a one-time code — a slot seller never needs either. And if a price looks far below every dated quote on this page with no warranty attached, assume it is priced that way for a reason."
+        ],
+        "bullets": [
+          "Pick the exact listing on the Netflix plans page and note its product ID.",
+          "Message on WhatsApp and confirm price, dates, access method and warranty in writing.",
+          "Pay via Easypaisa or JazzCash; keep the receipt screenshot.",
+          "Test the profile the same day and report any problem immediately, while the warranty clock is fresh."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the cheapest Netflix plan in Pakistan?",
+        "answer": "Officially, Mobile at PKR 250/month (480p, phone/tablet only). Store slot quotes for Premium 4K start higher than that but give 4K on a shared membership; the warrantied headline quote here is PKR 758/month (4 December 2026). Compare quality and access type, not only price."
+      },
+      {
+        "question": "Can I pay Netflix directly with Easypaisa or JazzCash?",
+        "answer": "No — Netflix's own checkout accepts cards. Easypaisa/JazzCash payment is available when you buy a slot through a local store like Ai Tools PK, which is a different product from your own membership."
+      },
+      {
+        "question": "Is a Netflix slot the same as my own account?",
+        "answer": "No. A slot is a profile on a Premium membership managed by the seller. You watch in 4K on that profile, but the account, email and billing belong to the seller, and the seller warranty is your protection if access breaks."
+      },
+      {
+        "question": "Why do store prices differ so much (PKR 400 vs PKR 1,400)?",
+        "answer": "Duration, warranty and access type differ. The PKR 400 row promises no warranty; warrantied one-month slots are listed at PKR 758–1,400 depending on the seller and quote date. Always compare the same duration with the same warranty."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Netflix: plans available in Pakistan",
+        "href": "https://www.netflix.com/pk/"
+      },
+      {
+        "label": "ProPakistani: Netflix local billing in Pakistan (18 Dec 2026)",
+        "href": "https://propakistani.pk/2026/12/18/netflix-payments-become-cheaper-for-pakistani-subscribers/"
+      },
+      {
+        "label": "PakObserver: Netflix packages and monthly prices in Pakistan (19 Dec 2026)",
+        "href": "https://pakobserver.net/netflix-new-packages-monthly-prices-in-pakistan-after-relief-on-international-payment-charges/"
+      },
+      {
+        "label": "Ai Tools PK: Netflix plans collection (dated seller quotes)",
+        "href": "https://aitoolspk.tech/plans/netflix/"
+      }
+    ]
+  },
+  {
+    "slug": "best-free-ai-tools-for-students-in-pakistan",
+    "collection": "chatgpt",
+    "topic": "Students",
+    "title": "Best Free AI Tools for Students in Pakistan (2026)",
+    "description": "The free AI tools Pakistani students actually need: ChatGPT and Gemini free tiers, Canva free, free browser utilities, and when a paid plan is honestly worth it.",
+    "published": "2026-12-27",
+    "checked": "2026-12-27",
+    "answer": "Most students do not need to pay for AI at all. ChatGPT's and Gemini's free tiers cover explanations, summaries and draft feedback; Canva's free plan covers presentations and posters; and free browser tools handle the small jobs (word counts, image compression, PDF making). Pay only when a limit is genuinely blocking coursework — and check student eligibility first, because several vendors discount or bundle plans for verified students.",
+    "sections": [
+      {
+        "id": "free-tiers",
+        "heading": "Start with the free tiers",
+        "paragraphs": [
+          "ChatGPT free is enough for explaining concepts, practising viva questions, and getting feedback on a draft you wrote. Gemini free is strong for summarising long readings and checking facts against sources. Use both critically: AI answers can be confidently wrong, so verify anything you will submit against your course material.",
+          "For design work — presentations, posters, society posts — Canva free covers templates, basic editing and exports. The limits you will feel first are premium elements and brand-kit features, which most student work does not need."
+        ]
+      },
+      {
+        "id": "free-utilities",
+        "heading": "Free utilities for everyday student jobs",
+        "paragraphs": [
+          "Half of student 'AI tool' searches are really small file jobs. Our free browser tools cover them without sign-up and without uploading your files: a word counter for assignment limits, an image compressor and resizer for portal uploads, image-to-PDF for combining handwritten pages, and a background remover for profile and society-poster photos.",
+          "These run on your device, which matters on hostel Wi-Fi and for documents you should not paste into random websites."
+        ]
+      },
+      {
+        "id": "when-to-pay",
+        "heading": "When a paid plan is honestly worth it",
+        "paragraphs": [
+          "Pay when you repeatedly hit a limit that costs you marks or time: long documents that free tiers truncate, heavy weekly design work, or a final-year project needing sustained analysis. Before buying, check student offers and eligibility on the vendor's own site, then compare dated local quotes if you cannot pay by card — Easypaisa and JazzCash ordering is available on Ai Tools PK, with the exact duration and warranty confirmed on WhatsApp before payment.",
+          "Never pay for a tool to write an assignment you will submit as your own. Universities increasingly check, and the learning is the point of the degree. Use AI to understand, outline and review — the words you submit should be yours."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Is ChatGPT free in Pakistan?",
+        "answer": "Yes, the free tier works in Pakistan without a card. Paid Plus adds higher limits and newer models; many students never need it."
+      },
+      {
+        "question": "Which free tool checks my assignment word count?",
+        "answer": "Our free word counter counts words, characters, sentences and reading time instantly in your browser — nothing is uploaded."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ai Tools PK: free browser tools",
+        "href": "https://aitoolspk.tech/tools/"
+      },
+      {
+        "label": "Ai Tools PK: student AI plan eligibility guide",
+        "href": "https://aitoolspk.tech/blog/student-ai-plan-eligibility-pakistan/"
+      }
+    ]
+  },
+  {
+    "slug": "ai-tools-for-small-businesses-in-pakistan",
+    "collection": "canva",
+    "topic": "Small business",
+    "title": "AI Tools for Small Businesses in Pakistan",
+    "description": "A practical AI starter set for Pakistani small businesses: design, customer replies, product photos and documents — free first, paid only where it pays back.",
+    "published": "2026-12-27",
+    "checked": "2026-12-27",
+    "answer": "A small business in Pakistan gets most of the value from four jobs: looking professional (Canva), replying to customers faster (ChatGPT drafts you edit), making product photos presentable (free image tools), and keeping documents tidy (PDF and word tools). Start free, measure which job actually eats your week, and pay for that one tool — with Easypaisa or JazzCash if you have no card.",
+    "sections": [
+      {
+        "id": "design",
+        "heading": "Look professional without a designer",
+        "paragraphs": [
+          "Canva's free plan covers price lists, Eid and sale posts, menus and simple logos. Save your brand colours and fonts once and reuse them; consistency is what makes a small shop look established. Our free colour palette generator can pull colours from your existing logo, and the background remover cleans up product photos shot against a plain wall."
+        ]
+      },
+      {
+        "id": "customers",
+        "heading": "Reply to customers faster — in your own voice",
+        "paragraphs": [
+          "Draft replies to repeat questions (price, delivery, timing) once, then personalise. A WhatsApp click-to-chat link with a pre-filled message — made free with our WhatsApp link generator — removes the 'save my number first' friction from your Instagram bio and Facebook page.",
+          "Use ChatGPT to draft, never to auto-send. Customers can tell, and a wrong price promised by a bot is still your promise."
+        ]
+      },
+      {
+        "id": "paying",
+        "heading": "Paying for tools without an international card",
+        "paragraphs": [
+          "Many Pakistani businesses have Easypaisa/JazzCash but no card that foreign vendors accept. That is the gap local stores fill: compare dated quotes, confirm duration and warranty on WhatsApp, then pay locally. Only upgrade when the free tier is visibly costing sales or hours — a tool subscription should pay for itself in the first month."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the first AI tool a small shop should pay for?",
+        "answer": "Whichever removes your biggest weekly bottleneck — usually design (Canva Pro) for shops posting daily, or a chat assistant for businesses drowning in repeat questions. Measure first, then pay."
+      },
+      {
+        "question": "Can I pay for Canva Pro with Easypaisa?",
+        "answer": "Not on Canva's own checkout, which takes cards. Through Ai Tools PK you can order listed Canva plans and pay via Easypaisa or JazzCash after confirming the exact plan and warranty on WhatsApp."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ai Tools PK: Canva plans in Pakistan",
+        "href": "https://aitoolspk.tech/plans/canva/"
+      },
+      {
+        "label": "Ai Tools PK: free WhatsApp link generator",
+        "href": "https://aitoolspk.tech/tools/whatsapp-link-generator/"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-make-money-online-in-pakistan-with-ai",
+    "collection": "chatgpt",
+    "topic": "Earning online",
+    "title": "Make Money Online in Pakistan With AI",
+    "description": "Realistic ways Pakistanis earn with AI in 2026: freelancing services, content and design work, and the scams to avoid. No guaranteed-income promises.",
+    "published": "2026-12-27",
+    "checked": "2026-12-27",
+    "answer": "AI does not print money; it makes skilled work faster. Pakistanis who earn with AI sell a service — writing, design, video editing, store management, tutoring — and use AI to deliver it quicker. Anyone promising guaranteed income from a course, a bot or a 'secret' tool is selling the course, not the income. Start with a skill you can already demonstrate, use free tiers, and let client work fund any paid tools.",
+    "sections": [
+      {
+        "id": "services",
+        "heading": "Sell a service, use AI as the assistant",
+        "paragraphs": [
+          "The reliable pattern on Fiverr, Upwork and local Facebook groups is unchanged: a clear service (product descriptions, social media posts, thumbnails, resume writing, data cleanup) delivered reliably. AI drafts and speeds up; you check facts, match the client's voice and own the result. Clients pay for judgement and reliability, not for raw AI output they could generate themselves.",
+          "Build proof first: three sample pieces in the exact style you want to sell, priced honestly for your level. Free tiers of ChatGPT and Canva are enough to start; upgrade only when client volume hits their limits."
+        ]
+      },
+      {
+        "id": "content",
+        "heading": "Content and channels: slow, real, competitive",
+        "paragraphs": [
+          "YouTube, TikTok and Instagram can pay, but AI-generated volume content is now the most competitive corner of the internet and platforms increasingly limit monetisation of repetitive AI uploads. Channels that grow have a person, a niche and original material — AI helps with scripts, captions and editing, not with replacing the creator.",
+          "Treat content as a months-long project with no guaranteed return, not as rent money. If someone shows you a screenshot of earnings, ask what they sold, to whom, over how long."
+        ]
+      },
+      {
+        "id": "scams",
+        "heading": "Scams to walk away from",
+        "paragraphs": [
+          "Red flags: guaranteed daily income, 'AI trading bots' needing a deposit, courses that cost more than the skill earns beginners, and sellers asking for your account password or OTP. Legitimate tools never need your banking codes. When you do buy a tool subscription, compare dated quotes, confirm warranty in writing, and pay through a traceable local method like Easypaisa or JazzCash."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "How much can a beginner earn with AI freelancing?",
+        "answer": "It varies too much for an honest single number — skill, niche, English and consistency dominate. Expect slow first orders; anyone quoting a guaranteed monthly figure is marketing, not informing."
+      },
+      {
+        "question": "Do I need paid AI tools to start?",
+        "answer": "No. Free tiers cover learning and first clients. Let earnings fund upgrades, and compare local dated quotes if you cannot pay by card."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ai Tools PK: ChatGPT for freelancers workflow",
+        "href": "https://aitoolspk.tech/blog/chatgpt-freelancer-project-workflow/"
+      },
+      {
+        "label": "Ai Tools PK: freelancer monthly AI cost guide",
+        "href": "https://aitoolspk.tech/blog/freelancer-monthly-ai-kharcha-pakistan/"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-use-chatgpt-for-assignments",
+    "collection": "chatgpt",
+    "topic": "Students",
+    "title": "How to Use ChatGPT for Assignments Without Cheating",
+    "description": "Use ChatGPT to understand topics, outline essays, practise questions and review your own draft — while keeping the submitted work genuinely yours.",
+    "published": "2026-12-27",
+    "checked": "2026-12-27",
+    "answer": "Use ChatGPT as a tutor, not a ghostwriter: ask it to explain the topic at your level, quiz you, help outline your argument, and critique a draft you wrote. The submitted words, structure and conclusions must be yours — universities check for AI-generated work, and copying also skips the learning the assignment exists for. Always verify facts and citations yourself; ChatGPT invents references.",
+    "sections": [
+      {
+        "id": "understand",
+        "heading": "Understand before you write",
+        "paragraphs": [
+          "Paste the assignment question and ask for the key concepts, common mistakes, and what a marker looks for — then close the chat and read your course material. Ask follow-ups like 'explain this with a Pakistani example' or 'quiz me with five questions'. If you cannot explain the topic without the chat open, you do not know it yet."
+        ]
+      },
+      {
+        "id": "outline-and-draft",
+        "heading": "Outline together, draft alone",
+        "paragraphs": [
+          "Brainstorm angles and counter-arguments with ChatGPT, choose your own position, and write the outline yourself. Then draft in your own words. Afterwards, paste your draft and ask for feedback on clarity, structure and weak evidence — and decide yourself which suggestions to accept. That loop improves writing; pasting a generated essay does not, and it risks a misconduct case."
+        ]
+      },
+      {
+        "id": "verify",
+        "heading": "Verify every fact and citation",
+        "paragraphs": [
+          "ChatGPT can produce plausible but invented statistics, quotes and references. Check each one in a real source before it goes near your assignment, and cite the source you actually read. Use our free word counter to check length limits, and keep notes of how you used AI in case your institution asks — many now require a declaration."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Will my university detect ChatGPT-written work?",
+        "answer": "Possibly — detectors plus a marker who knows your writing style catch a lot, and penalties can be severe. The safe and honest route is tutor-style use: explanations, outlines, feedback on your own draft."
+      },
+      {
+        "question": "Is the free version enough for assignments?",
+        "answer": "For explanations, quizzing and draft feedback, yes. Paid plans mainly raise limits and document sizes; they do not make copied work acceptable."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ai Tools PK: free word counter",
+        "href": "https://aitoolspk.tech/tools/word-counter/"
+      },
+      {
+        "label": "Ai Tools PK: best free AI tools for students in Pakistan",
+        "href": "https://aitoolspk.tech/blog/best-free-ai-tools-for-students-in-pakistan/"
       }
     ]
   }

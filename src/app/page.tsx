@@ -12,6 +12,7 @@ import { groupCollections, homeCollections } from '@/lib/collections';
 import { heroSkus, heroPrice } from '@/lib/hero-skus';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
 import { blogPosts } from '@/lib/blog';
+import { freeTools } from '@/lib/free-tools';
 import type { Metadata } from 'next';
 import { metadata as makeMetadata, origin } from '@/lib/seo';
 
@@ -129,6 +130,7 @@ export default function Home() {
 
       <section className="reference-how" id="ordering"><div><span className="reference-overline">SIMPLE & STRAIGHTFORWARD</span><h2>Find it. Confirm it. Get started.</h2></div><Steps/></section>
       <section className="reference-faq"><div><span className="reference-overline">NEED A LITTLE CLARITY?</span><h2>Frequently asked questions</h2><Link href="/faq/">See all FAQs <ArrowUpRight size={16}/></Link></div><FaqList limit={4} headingLevel={3}/></section>
+      <section className="reference-journal"><div className="reference-section-heading"><div><span className="reference-overline">FREE, NO SIGN-UP</span><h2>Free browser tools</h2><p>Compress images, remove a solid background, count words, or make a WhatsApp link — everything runs on your device.</p></div><Link href="/tools/">All free tools <ArrowRight size={16}/></Link></div><div className="free-tool-grid">{freeTools.filter(tool => ['background-remover','image-compressor','whatsapp-link-generator','word-counter'].includes(tool.slug)).map(tool => <Link key={tool.slug} className="free-tool-card" href={`/tools/${tool.slug}/`}><small>{tool.category}</small><b>{tool.name}</b><span>{tool.description}</span></Link>)}</div><p><Link className="text-link" href="/blog/netflix-prices-pakistan-2026/">Netflix prices in Pakistan 2026 — official plans vs store quotes <ArrowUpRight size={15}/></Link></p></section>
       <section className="reference-journal"><div className="reference-section-heading"><div><span className="reference-overline">FROM THE JOURNAL</span><h2>Ideas, guides & inspiration</h2></div><Link href="/blog/">Visit the blog <ArrowRight size={16}/></Link></div><div className="blog-grid blog-grid-related">{blogPosts.filter(post => ['chatgpt','canva','elevenlabs'].includes(post.collection)).slice(0,3).map(post => <BlogCard key={post.slug} post={post}/>)}</div></section>
     </div>
   );

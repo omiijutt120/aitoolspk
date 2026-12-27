@@ -37,6 +37,10 @@ export function Footer() {
           <div>
             <p className="footer-label">EXPLORE</p>
             <Link href="/tools/">All tools</Link>
+            <Link href="/tools/background-remover/">Free background remover</Link>
+            <Link href="/tools/image-compressor/">Free image compressor</Link>
+            <Link href="/tools/whatsapp-link-generator/">WhatsApp link generator</Link>
+            <Link href="/blog/netflix-prices-pakistan-2026/">Netflix prices in Pakistan</Link>
             <Link href="/categories/">Categories</Link>
             <Link href="/blog/">Blog &amp; product guides</Link>
             <Link href="/price-index/">Price index</Link>

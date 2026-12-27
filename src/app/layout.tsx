@@ -6,6 +6,7 @@ import './globals.css';
 import './storefront.css';
 import './blog.css';
 import './luxury.css';
+import './free-tools.css';
 import { EventBridge } from '@/components/event-bridge';
 import { CanonicalGuard } from '@/components/canonical-guard';
 import { MotionLayer } from '@/components/motion-layer';

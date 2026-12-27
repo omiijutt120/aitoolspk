@@ -1,0 +1,505 @@
+/**
+ * Free browser tools restored at their original /tools/<slug>/ URLs.
+ *
+ * These pages earned the site's only clicks before they were deleted in a
+ * rebuild (GSC pull 2026-12-27). They are restored as genuinely working
+ * client-side utilities: every tool runs entirely in the visitor's browser,
+ * nothing is uploaded to a server. The three "downloader" URLs are restored
+ * as honest explainers instead of fake downloaders — see `explainer: true`.
+ */
+export type FreeTool = {
+  slug: string;
+  name: string;
+  title: string;
+  description: string;
+  intro: string;
+  category: 'Image' | 'Text' | 'Developer' | 'Everyday';
+  howTo: string[];
+  faqs: { question: string; answer: string }[];
+  /** Related paid collection to link to, when one honestly fits. */
+  collection?: { slug: string; label: string };
+  explainer?: boolean;
+  restored: string;
+};
+
+export const FREE_TOOLS_RESTORED = '2026-12-27';
+
+export const freeTools: FreeTool[] = [
+  {
+    slug: 'background-remover',
+    name: 'Background Remover',
+    title: 'Free Background Remover — Remove a Solid Background Online',
+    description:
+      'Remove a solid-colour background from a photo in your browser and download a transparent PNG. Free, no sign-up, and your image never leaves your device.',
+    intro:
+      'Upload a photo taken against a plain, solid background — a white wall, a sheet, a studio backdrop — and this tool keys that colour out to transparency, then lets you download a PNG with a transparent background. It is a colour-key remover, not AI segmentation: it works best on product photos, logos and portraits against one even colour, and it will struggle with busy scenes. Everything runs locally in your browser.',
+    category: 'Image',
+    howTo: [
+      'Choose an image with a plain, even background colour.',
+      'The tool samples the corner colour automatically; adjust tolerance until the background is gone but the subject edges stay clean.',
+      'Use feathering to soften the edge, then download the transparent PNG.',
+    ],
+    faqs: [
+      {
+        question: 'Is this an AI background remover?',
+        answer:
+          'No. It removes one solid colour (sampled from the image corners) with an adjustable tolerance. For a plain backdrop that is fast and accurate; for a busy street scene you need an AI cut-out tool instead.',
+      },
+      {
+        question: 'Is my photo uploaded anywhere?',
+        answer:
+          'No. The image is processed on a canvas in your browser and the PNG is generated on your device. Nothing is sent to our server.',
+      },
+    ],
+    collection: { slug: 'canva', label: 'Canva plans in Pakistan' },
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'image-compressor',
+    name: 'Image Compressor',
+    title: 'Free Image Compressor — Reduce JPG, PNG and WebP Size Online',
+    description:
+      'Compress images in your browser: pick a quality and maximum width, see the new file size, and download. Free, private, no upload and no sign-up.',
+    intro:
+      'Large photos slow down WhatsApp sharing, listings and websites. Drop an image here, choose a quality level and an optional maximum width, and download a smaller JPG or WebP. You see the before and after size before you save, so you can trade quality against kilobytes with your eyes open. Processing happens on your device.',
+    category: 'Image',
+    howTo: [
+      'Choose a JPG, PNG or WebP image.',
+      'Set quality (80 is a good start) and, if needed, a maximum width.',
+      'Compare the original and compressed sizes, then download.',
+    ],
+    faqs: [
+      {
+        question: 'Which format should I download?',
+        answer:
+          'WebP is usually smallest at the same visual quality and works in every modern browser and on WhatsApp. Choose JPG if the place you are uploading to rejects WebP.',
+      },
+      {
+        question: 'Will compression blur my photo?',
+        answer:
+          'Some detail is always traded away. At quality 75–85 most photos look unchanged on a phone screen; go lower only when a strict size limit forces it.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'image-resizer',
+    name: 'Image Resizer',
+    title: 'Free Image Resizer — Resize Photos to Exact Dimensions',
+    description:
+      'Resize an image to exact pixel dimensions or a percentage in your browser, keeping the aspect ratio if you want. Free download, no upload.',
+    intro:
+      'Resize a photo to the exact width and height a form, marketplace or profile picture demands. Lock the aspect ratio to avoid stretching, or set both dimensions freely when a slot is fixed. The resized image is generated locally and downloaded straight to your device.',
+    category: 'Image',
+    howTo: [
+      'Choose an image; its current dimensions are shown.',
+      'Type a new width or height (aspect ratio locks by default), or pick a percentage.',
+      'Download the resized PNG or JPG.',
+    ],
+    faqs: [
+      {
+        question: 'Can I make an image bigger?',
+        answer:
+          'Yes, but enlarging cannot invent detail that was not captured, so big enlargements look soft. For print or large displays, start from the highest-resolution original you have.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'image-converter',
+    name: 'Image Converter',
+    title: 'Free Image Converter — PNG, JPG and WebP Converter Online',
+    description:
+      'Convert images between PNG, JPG and WebP in your browser. Free, private and instant — your files are never uploaded.',
+    intro:
+      'Convert a PNG to JPG for a form that only accepts JPG, or turn a heavy JPG into WebP for a faster web page. Pick the image, pick the output format, download. Transparency is preserved for PNG and WebP; JPG fills transparent areas with white.',
+    category: 'Image',
+    howTo: [
+      'Choose an image in any common format your browser can open.',
+      'Select PNG, JPG or WebP as the output.',
+      'Download the converted file.',
+    ],
+    faqs: [
+      {
+        question: 'Why did my transparent logo get a white background?',
+        answer:
+          'JPG has no transparency, so transparent pixels are filled with white. Convert to PNG or WebP to keep the transparent background.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'image-to-pdf',
+    name: 'Image to PDF',
+    title: 'Free Image to PDF Converter — JPG and PNG to PDF Online',
+    description:
+      'Turn one or more images into a single PDF in your browser — handy for documents, receipts and assignments. Free, no upload, no watermark.',
+    intro:
+      'Combine photos of documents, receipts or handwritten pages into one PDF you can send on WhatsApp or attach to a form. Add images in order, choose A4 or fit-to-image pages, and download. The PDF is built on your device; nothing is uploaded.',
+    category: 'Image',
+    howTo: [
+      'Add one or more images; they become pages in the order shown.',
+      'Choose A4 pages (image fitted with margins) or pages sized to each image.',
+      'Download the PDF.',
+    ],
+    faqs: [
+      {
+        question: 'Is there a watermark or page limit?',
+        answer:
+          'No watermark. Because everything runs in your browser, the practical limit is your device memory — very large batches of full-resolution photos may be slow.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'color-palette-generator',
+    name: 'Color Palette Generator',
+    title: 'Free Color Palette Generator — Extract Colors From an Image',
+    description:
+      'Extract a colour palette from any image, or generate harmonious palettes, and copy HEX codes with one click. Free and fully in-browser.',
+    intro:
+      'Pull the dominant colours out of a photo or logo to reuse in a design, or generate a fresh harmonious palette from a base colour. Click any swatch to copy its HEX code. Image analysis happens locally on a canvas.',
+    category: 'Image',
+    howTo: [
+      'Upload an image to extract its main colours, or press Generate for a new palette.',
+      'Click a swatch to copy the HEX code.',
+      'Regenerate until the combination fits your design.',
+    ],
+    faqs: [
+      {
+        question: 'How are the colours picked from my image?',
+        answer:
+          'The tool samples the image, groups similar pixels, and returns the most common distinct colours — a quick approximation of the palette a designer would pick by eye.',
+      },
+    ],
+    collection: { slug: 'canva', label: 'Canva plans in Pakistan' },
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'word-counter',
+    name: 'Word Counter',
+    title: 'Free Word Counter — Count Words, Characters and Reading Time',
+    description:
+      'Count words, characters, sentences and paragraphs as you type, with reading time and keyword density. Free online word counter for essays and posts.',
+    intro:
+      'Paste an essay, assignment, caption or article and see the word count update live — along with characters (with and without spaces), sentences, paragraphs, estimated reading and speaking time, and your most-used words. Useful when a teacher, client or platform sets a limit.',
+    category: 'Text',
+    howTo: [
+      'Paste or type your text in the box.',
+      'Counts update instantly; nothing is sent anywhere.',
+      'Check keyword density if you are writing for search.',
+    ],
+    faqs: [
+      {
+        question: 'How is reading time estimated?',
+        answer:
+          'At roughly 200 words per minute for silent reading and 130 words per minute for speaking aloud — averages, so treat them as planning guides.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'text-case-converter',
+    name: 'Text Case Converter',
+    title: 'Free Text Case Converter — Uppercase, Lowercase, Title Case',
+    description:
+      'Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more. Free, instant, in your browser.',
+    intro:
+      'Fix text that arrived in the wrong case: shouty ALL-CAPS headings, lowercase titles, or code identifiers that need camelCase or snake_case. Paste, pick a case, copy the result.',
+    category: 'Text',
+    howTo: [
+      'Paste your text.',
+      'Click a case button to convert.',
+      'Copy the converted text.',
+    ],
+    faqs: [
+      {
+        question:
+          'What is the difference between Title Case and Sentence case?',
+        answer:
+          'Title Case capitalises every main word (good for headings). Sentence case capitalises only the first word of each sentence (normal writing).',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'whatsapp-link-generator',
+    name: 'WhatsApp Link Generator',
+    title: 'Free WhatsApp Link Generator — wa.me Link With Pre-filled Message',
+    description:
+      'Create a WhatsApp click-to-chat link with a pre-filled message for your shop or profile. Free wa.me link generator for Pakistani numbers.',
+    intro:
+      'Turn a phone number into a tap-to-chat WhatsApp link you can put in an Instagram bio, a Facebook post or a shop page. Add a pre-filled message so customers start with the right words — for example, asking about a plan and its price. Pakistani numbers starting with 03 are converted to international format automatically.',
+    category: 'Everyday',
+    howTo: [
+      'Enter the WhatsApp number (03xx or +92 format both work).',
+      'Write the message customers will see pre-filled.',
+      'Copy the link, or open it to test.',
+    ],
+    faqs: [
+      {
+        question: 'Does the link work without saving the number?',
+        answer:
+          'Yes. A wa.me link opens a chat with that number directly, which is why shops use it in bios and ads.',
+      },
+      {
+        question: 'Can I use it for a WhatsApp Business number?',
+        answer:
+          'Yes — it works for any number registered on WhatsApp, personal or Business.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'password-generator',
+    name: 'Password Generator',
+    title: 'Free Strong Password Generator — Random and Secure',
+    description:
+      'Generate strong random passwords with your browser’s cryptographic random generator. Choose length and character types; nothing is stored or sent.',
+    intro:
+      'Create a long, random password for every account instead of reusing one. This generator uses your browser’s cryptographic random source (crypto.getRandomValues), and the result never leaves your device. Sixteen characters or more, stored in a password manager, is the practical standard.',
+    category: 'Everyday',
+    howTo: [
+      'Choose a length — 16 or more is recommended.',
+      'Pick which character types to include.',
+      'Generate, copy, and save it in a password manager.',
+    ],
+    faqs: [
+      {
+        question: 'Is the generated password sent to a server?',
+        answer:
+          'No. It is generated locally with the Web Crypto API and shown only on your screen.',
+      },
+      {
+        question: 'How long should a password be?',
+        answer:
+          'At least 12 characters, ideally 16+. Length matters more than symbols, and every account should have a different one.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'qr-code-generator',
+    name: 'QR Code Generator',
+    title: 'Free QR Code Generator — Create QR Codes for Links and Text',
+    description:
+      'Generate a QR code for a link, WhatsApp chat or any text and download it as a PNG. Free, no sign-up, created entirely in your browser.',
+    intro:
+      'Make a printable QR code for your shop counter, menu, Wi-Fi details or a WhatsApp chat link. Type the link or text, choose a size, and download a PNG. The code is generated locally with medium error correction, so it still scans with minor print damage.',
+    category: 'Everyday',
+    howTo: [
+      'Type or paste the link or text.',
+      'Pick a download size.',
+      'Download the PNG and test-scan it before printing.',
+    ],
+    faqs: [
+      {
+        question: 'Does the QR code expire?',
+        answer:
+          'No. It encodes your text directly (a static QR code), so it works forever and needs no account or tracking service.',
+      },
+      {
+        question: 'How much text fits?',
+        answer:
+          'Short links work best. This generator handles up to a few hundred characters; longer text makes a denser code that is harder to scan when printed small.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'bmi-calculator',
+    name: 'BMI Calculator',
+    title: 'Free BMI Calculator — Body Mass Index for Adults',
+    description:
+      'Calculate your Body Mass Index from height and weight in metric or imperial units, with the standard category ranges. Free and private.',
+    intro:
+      'Enter your height and weight to get your Body Mass Index and the standard adult category it falls in, plus the weight range that would put you in the healthy band for your height. BMI is a rough screening number, not a diagnosis — it does not account for muscle, age or body composition.',
+    category: 'Everyday',
+    howTo: [
+      'Choose metric (cm/kg) or imperial (ft/in/lb).',
+      'Enter height and weight.',
+      'Read your BMI, category and healthy weight range.',
+    ],
+    faqs: [
+      {
+        question: 'What is a healthy BMI range?',
+        answer:
+          'For most adults, 18.5–24.9 is classed as healthy, 25–29.9 overweight and 30+ obese. Athletes and older adults can fall outside these bands while being perfectly healthy — ask a doctor for personal advice.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'json-formatter',
+    name: 'JSON Formatter',
+    title: 'Free JSON Formatter and Validator — Beautify or Minify JSON',
+    description:
+      'Format, validate and minify JSON in your browser with clear error messages. Free online JSON formatter for developers.',
+    intro:
+      'Paste messy JSON to pretty-print it with indentation, validate it and see exactly where it breaks, or minify it for production. Everything is parsed locally — safe for API responses you do not want to paste into random websites.',
+    category: 'Developer',
+    howTo: [
+      'Paste JSON into the box.',
+      'Format for readable indentation, or Minify for one line.',
+      'Copy or download the result.',
+    ],
+    faqs: [
+      {
+        question: 'Is my JSON uploaded?',
+        answer:
+          'No. Parsing and formatting happen in your browser tab, so tokens and private payloads stay on your machine.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'base64-encoder',
+    name: 'Base64 Encoder / Decoder',
+    title: 'Free Base64 Encoder and Decoder — Text and Files',
+    description:
+      'Encode text or files to Base64 and decode Base64 back, with full Unicode (Urdu/emoji) support. Free and entirely in-browser.',
+    intro:
+      'Convert text to Base64 for APIs, data URIs and config values — including Urdu and emoji, which naive encoders break — or decode Base64 back to text. You can also encode a whole file and download a decoded file.',
+    category: 'Developer',
+    howTo: [
+      'Type or paste text, then Encode or Decode.',
+      'Or choose a file to get its Base64 string.',
+      'Copy the result or download it.',
+    ],
+    faqs: [
+      {
+        question: 'Is Base64 encryption?',
+        answer:
+          'No. Base64 is an encoding anyone can reverse instantly. Never use it to protect passwords or secrets.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'markdown-to-html',
+    name: 'Markdown to HTML',
+    title: 'Free Markdown to HTML Converter With Live Preview',
+    description:
+      'Convert Markdown to clean HTML with a live preview and one-click copy. Supports headings, lists, links, code and quotes. Free, in-browser.',
+    intro:
+      'Write or paste Markdown and get the equivalent HTML for a blog, README or email template, with a live preview so you can check the result before copying. Raw HTML in your input is escaped, so the output is safe to paste.',
+    category: 'Developer',
+    howTo: [
+      'Type Markdown on the left.',
+      'Check the preview and the generated HTML.',
+      'Copy the HTML.',
+    ],
+    faqs: [
+      {
+        question: 'Which Markdown features are supported?',
+        answer:
+          'Headings, bold, italic, links, images, ordered and unordered lists, blockquotes, inline code, code blocks and horizontal rules — the subset most posts actually use.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'seo-analyzer',
+    name: 'SEO Analyzer',
+    title: 'Free SEO Analyzer — Check Title, Meta Description and Content',
+    description:
+      'Check your page title and meta description length, heading structure, word count and keyword use before publishing. Free on-page SEO checker.',
+    intro:
+      'Paste a draft page — title, meta description and body text or HTML — and get the checks that matter before publishing: title and description length against what search results display, heading order, word count, and how often your target keyword actually appears. It analyses only what you paste; it does not fetch or store your page.',
+    category: 'Developer',
+    howTo: [
+      'Enter the title, meta description and target keyword.',
+      'Paste the body text or HTML.',
+      'Fix anything flagged, then re-check.',
+    ],
+    faqs: [
+      {
+        question: 'Can it analyse a live URL?',
+        answer:
+          'Not directly — browsers block reading other sites’ pages. Open the page, copy its text (or view source for HTML), and paste it here for the same checks.',
+      },
+      {
+        question: 'What title length should I aim for?',
+        answer:
+          'Roughly 50–60 characters usually displays in full in Google results; the checker flags titles that are likely to be cut off.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'instagram-downloader',
+    name: 'Instagram Downloader',
+    title: 'Instagram Downloader — Official Ways to Save Videos',
+    description:
+      'Why we do not offer an Instagram downloader, and the official ways to save your own reels, photos and stories. No fake download buttons.',
+    intro:
+      'This page used to promise an Instagram downloader. We restored the URL but not the promise: downloading other people’s Instagram content through scrapers breaks Instagram’s terms, and most “downloader” sites are ad traps that harvest the links you paste. Below are the official ways to save content that is yours to save.',
+    category: 'Everyday',
+    explainer: true,
+    howTo: [
+      'Your own reel: open it in the Instagram app, tap the share/menu icon, and choose Download (available when the reel’s settings allow it).',
+      'Your own photos and stories: download the originals from Settings → Accounts Centre → Your information and permissions → Download your information.',
+      'Someone else’s post: use Save (the bookmark icon) to keep it in your collection, or ask the creator for the file — that is the route that respects their rights.',
+    ],
+    faqs: [
+      {
+        question: 'Why is there no paste-a-link box here?',
+        answer:
+          'Because a working one would need a server scraping Instagram against its terms, and the result would be taken down or blocked. A fake box that never delivers is worse than an honest explanation.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'youtube-downloader',
+    name: 'YouTube Downloader',
+    title: 'YouTube Downloader — Official Ways to Save Videos Offline',
+    description:
+      'Why we do not offer a YouTube downloader, and how to save videos offline officially with YouTube Premium or your own uploads.',
+    intro:
+      'This URL used to promise a YouTube downloader. Downloading videos outside YouTube’s own features breaks YouTube’s terms of service, so we restored the page as an honest guide instead of a fake tool. Here are the legitimate ways to watch offline.',
+    category: 'Everyday',
+    explainer: true,
+    howTo: [
+      'YouTube Premium: tap Download under a video in the app to save it offline inside YouTube (where the feature is available on your plan).',
+      'Your own uploads: in YouTube Studio → Content, use the menu on your video to download your original file.',
+      'Free alternative: add videos to Watch Later and use a stable connection — many Pakistani mobile packages include generous YouTube data bundles; check your operator’s current offer.',
+    ],
+    faqs: [
+      {
+        question: 'Are third-party YouTube downloader sites safe?',
+        answer:
+          'Many are not: they commonly bundle malware, crypto miners or deceptive ads, and they violate YouTube’s terms. We do not link to them.',
+      },
+    ],
+    collection: { slug: 'youtube', label: 'YouTube plans in Pakistan' },
+    restored: FREE_TOOLS_RESTORED,
+  },
+  {
+    slug: 'facebook-downloader',
+    name: 'Facebook Downloader',
+    title: 'Facebook Downloader — Official Ways to Save Your Videos',
+    description:
+      'Why we do not offer a Facebook video downloader, and how to download your own Facebook videos and photos officially.',
+    intro:
+      'This URL used to promise a Facebook downloader. Scraping other people’s Facebook videos breaks Meta’s terms, so the page is restored as an honest guide: how to download content that belongs to you, using Facebook’s own tools.',
+    category: 'Everyday',
+    explainer: true,
+    howTo: [
+      'Your own video: open it, tap the menu (…), and choose Download video where offered; on desktop it is under the video’s options.',
+      'Everything you uploaded: Settings → Your Facebook information → Download your information, then select Videos/Photos.',
+      'Someone else’s public video: use Save to keep it in your Saved items, or message the page owner and ask for the file.',
+    ],
+    faqs: [
+      {
+        question: 'Why no paste-a-link downloader?',
+        answer:
+          'It would require scraping Facebook against its terms and would stop working whenever Meta changes its pages. The official routes above always work for your own content.',
+      },
+    ],
+    restored: FREE_TOOLS_RESTORED,
+  },
+];
+
+export const freeToolBySlug = (slug: string) =>
+  freeTools.find((tool) => tool.slug === slug);

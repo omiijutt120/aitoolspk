@@ -10,6 +10,7 @@ import { productPublication } from '@/lib/seo-editorial';
 import { collectionGuides } from '@/lib/collection-guides';
 import collectionModified from '../../data/seo/collection-modified.json';
 import { blogDirectoryPaths, blogPosts, blogReviewed } from '@/lib/blog';
+import { freeTools } from '@/lib/free-tools';
 import { latest, modified } from '@/lib/content-freshness';
 
 export const dynamic = 'force-static';
@@ -94,6 +95,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPosts.map((post) => ({
       url: `${origin}/blog/${post.slug}/`,
       lastModified: latest(post.checked, modified('data/blog/posts.json')),
+    })),
+    // Restored free tools at their original /tools/<slug>/ URLs. lastmod is
+    // the restoration date or the tool source's commit date, whichever is
+    // later — honest, not backdated to when the old pages first ranked.
+    ...freeTools.map((tool) => ({
+      url: `${origin}/tools/${tool.slug}/`,
+      lastModified: latest(
+        tool.restored,
+        modified(
+          'src/lib/free-tools.ts',
+          'src/app/tools/[slug]/page.tsx',
+          'src/components/free-tool.tsx',
+          'src/components/free-tool-image.tsx'
+        )
+      ),
     })),
     ...staticRoutes.map(({ path, sources }) => ({
       url: `${origin}${path}/`,

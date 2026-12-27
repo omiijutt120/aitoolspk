@@ -102,11 +102,19 @@ export function collectionFacts(plans: Product[]): CollectionFacts | null {
   /* Capped at three years: a 20- or 100-year licence key divided by its term
    * renders as ~PKR 1 per 30 days, which describes no purchase anyone makes.
    * Licence-like rows keep their listed price and term; they just do not
-   * become the "cheapest twelve-month row" or a per-30-day figure. */
+   * become the "cheapest twelve-month row" or a per-30-day figure. The same
+   * applies inside the cap: a PKR 14 three-year gift slot (Canva, live
+   * 2026-12-23) rendered "about PKR 0 per 30 days", so a per-30-day figure
+   * under PKR 10 never becomes the longer-term pick either. The listing
+   * itself stays listed at its recorded price; only this derived figure
+   * moves to the next real row. */
   const yearly =
     withTerm
       .filter(
-        (b) => (b.months as number) >= 11.5 && (b.months as number) <= 36
+        (b) =>
+          (b.months as number) >= 11.5 &&
+          (b.months as number) <= 36 &&
+          (b.perMonth as number) >= 10
       )
       .sort((a, b) => (a.perMonth as number) - (b.perMonth as number))[0] ??
     null;

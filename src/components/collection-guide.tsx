@@ -8,8 +8,6 @@ import { productLinkRel } from '@/lib/product-link';
 import { collectionFacts, priceBasis } from '@/lib/collection-facts';
 import { PriceSource } from './price-source';
 
-const DEFAULT_CHECKED = '2026-10-23';
-
 /** "listed as 1 month" / "with no stated term" — never "a not specified term". */
 const durationPhrase = (duration: string) => {
   const text = (duration ?? '').trim();
@@ -70,7 +68,10 @@ export function CollectionGuide({
     (v) => v !== 'Not specified'
   );
   const brand = slug === 'api' ? 'API' : plans[0]?.brand || slug;
-  const checked = guide?.checked || DEFAULT_CHECKED;
+  // Only a hand-recorded guide check may be shown as a review date. A
+  // template default date claimed collections created months later (e.g.
+  // PixVerse, added 2026-12-22) were reviewed months before they existed.
+  const checked = guide?.checked;
   // plans.length is checked above, so the facts object always exists here.
   const facts = collectionFacts(plans)!;
 
@@ -110,8 +111,13 @@ export function CollectionGuide({
       <Link href={authorPath} prefetch={false}>
         {author.name}
       </Link>
-      , {author.role.toLowerCase()}. Reviewed{' '}
-      <time dateTime={checked}>{checked}</time>.
+      , {author.role.toLowerCase()}.
+      {checked && (
+        <>
+          {' '}
+          Reviewed <time dateTime={checked}>{checked}</time>.
+        </>
+      )}
     </p>
   );
 
@@ -249,7 +255,7 @@ export function CollectionGuide({
             <ListingRef plan={facts.monthly.plan} brand={brand} /> at{' '}
             {money(facts.monthly.plan.price)}, {quoted(facts.monthly.plan)},
             about {money(facts.monthly.perMonth as number)} per 30 days. The
-            cheapest twelve-month row is{' '}
+            cheapest row with a term of a year or more is{' '}
             <ListingRef plan={facts.yearly.plan} brand={brand} /> at{' '}
             {money(facts.yearly.plan.price)}, {quoted(facts.yearly.plan)}, about{' '}
             {money(facts.yearly.perMonth as number)} per 30 days.
@@ -338,9 +344,8 @@ export function CollectionGuide({
         <p lang="ur-Latn">{romanUrduPrice}</p>
         {disclaimers}
         <p className="policy-date">
-          Vendor context checked <time dateTime={checked}>{checked}</time>.
-          These sources explain the tools; supplied-package entitlements still
-          require verification.
+          Supplied-package entitlements still require verification for the
+          exact product ID before payment.
         </p>
       </section>
     );
@@ -396,9 +401,13 @@ export function CollectionGuide({
         ))}
       </div>
       <p className="policy-date">
-        Vendor context checked <time dateTime={checked}>{checked}</time>. These
-        sources explain the tools; supplied-package entitlements still require
-        verification.
+        {checked && (
+          <>
+            Vendor context checked <time dateTime={checked}>{checked}</time>.{' '}
+          </>
+        )}
+        These sources explain the tools; supplied-package entitlements still
+        require verification.
       </p>
       <div className="guide-links">
         {guide.sources.map((link) => (

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Document } from '@/components/document';
 import { FaqList, faqs } from '@/components/faq';
 import { JsonLd, metadata as makeMetadata } from '@/lib/seo';
@@ -15,6 +16,14 @@ export default function Faq() {
       lead="Read these answers before placing an order. Exact product terms always matter."
     >
       <FaqList />
+      <p>
+        Before paying, work through the{' '}
+        <Link href="/guides/buy-ai-subscription-pakistan-payment-checklist/">
+          AI subscription payment checklist for Pakistan
+        </Link>{' '}
+        — what to confirm about the PKR quote, Easypaisa/JazzCash payment,
+        order record and delivery.
+      </p>
       <JsonLd
         data={{
           '@context': 'https://schema.org',

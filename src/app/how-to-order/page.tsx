@@ -87,7 +87,11 @@ export default function HowToOrder() {
       <h2>Need a hand?</h2>
       <p>
         <Link href="/contact/">Contact AiToolsPk</Link> with the product ID. You
-        can also read the <Link href="/faq/">FAQs</Link> and{' '}
+        can also read the{' '}
+        <Link href="/guides/buy-ai-subscription-pakistan-payment-checklist/">
+          payment checklist
+        </Link>
+        , the <Link href="/faq/">FAQs</Link> and{' '}
         <Link href="/refund-policy/">refund policy</Link>.
       </p>
     </Document>

@@ -68,6 +68,25 @@ test('licence-like terms do not become a per-30-day figure', () => {
   assert.equal(facts.stated + facts.unstated, microsoft.length);
 });
 
+test('no collection renders a sub-PKR-10 per-30-day figure', () => {
+  // Canva live 2026-12-23: the PKR 14 three-year gift slot divided by its
+  // term rendered "about PKR 0 per 30 days" and was labelled the cheapest
+  // twelve-month row. The listing keeps its recorded price; the derived
+  // per-30-day pick must be a real row, and the label must not claim a
+  // twelve-month term for 18/24/36-month rows.
+  for (const slug of new Set(catalog.map(collectionSlug))) {
+    const facts = collectionFacts(rowsFor(slug));
+    if (facts?.yearly) {
+      assert.ok(facts.yearly.perMonth >= 10, slug);
+    }
+  }
+  const canva = collectionFacts(rowsFor('canva'));
+  assert.notEqual(canva.yearly.plan.price, 14);
+  assert.ok(canva.yearly.perMonth >= 10);
+  const guide = readFileSync('src/components/collection-guide.tsx', 'utf8');
+  assert.doesNotMatch(guide, /cheapest twelve-month row/);
+});
+
 test('built pages show term-separated cursor and approved microsoft figures', (t) => {
   if (!existsSync('out/plans/microsoft/index.html')) {
     t.skip('export not built');

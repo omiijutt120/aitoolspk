@@ -41,10 +41,10 @@ test('the price-index metadata date range and counts match the catalog', () => {
   const oldestQuote = dates[0];
   const newestQuote = dates.at(-1);
   assert.equal(oldestQuote, '2026-10-19');
-  assert.equal(newestQuote, '2026-12-22');
+  assert.equal(newestQuote, '2026-12-25');
   assert.equal(
     quoteDateRangeLabel(oldestQuote, newestQuote),
-    '19 Oct – 22 Dec 2026'
+    '19 Oct – 25 Dec 2026'
   );
   // The description still states these counts literally; pin them so a
   // catalog change that moves them fails here instead of shipping stale copy.

@@ -109,23 +109,30 @@ test('collection brand display names are not raw lowercase labels', () => {
   );
 });
 
-test('quote refresh: 80 verified dates, 82 supplier-OOS unconfirmed', () => {
-  // 99 supplier-batch approvals (2026-12-22) + 80 exact-match refreshes.
+test('quote refresh: 151 verified 2026-12-25, supplier-OOS unconfirmed', () => {
+  // 2026-12-25 Canboso snapshot: 151 approved exact-match rows re-dated
+  // (price kept); 32 approved rows still carry the 2026-12-22 quote.
+  assert.equal(
+    catalog.filter((p) => p.approval === 'approved' && p.date === '2026-12-25')
+      .length,
+    151
+  );
   assert.equal(
     catalog.filter((p) => p.approval === 'approved' && p.date === '2026-12-22')
       .length,
-    179
+    32
   );
-  // 6 pre-existing approved unconfirmed + 82 flipped supplier-OOS rows.
+  // 88 approved unconfirmed after 2026-12-23 + 28 approved flips from the
+  // 2026-12-25 snapshot (supplier OOS/removed; rest of the 45 were pending).
   assert.equal(
     catalog.filter(
       (p) => p.approval === 'approved' && p.stock === 'unconfirmed'
     ).length,
-    88
+    116
   );
   // Prices were not touched by the refresh: hero figures still match.
   const cursor = catalog.find((p) => p.id === 'PK-731C38972576');
-  assert.equal(cursor.date, '2026-12-22');
+  assert.equal(cursor.date, '2026-12-25');
   assert.equal(cursor.price, 4250);
 });
 

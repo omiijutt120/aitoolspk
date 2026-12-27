@@ -39,3 +39,18 @@ test('editorial articles have real catalog destinations, unique sections and att
     }
   }
 });
+
+test('blog payment answers state the owner-confirmed methods, never seller-dependent', () => {
+  for (const post of posts) {
+    const text = JSON.stringify(post);
+    assert.doesNotMatch(text, /seller par depend karta hai/i, post.slug);
+    assert.doesNotMatch(text, /koi payment method nahi likha jata/i, post.slug);
+  }
+  const guide = posts.find(
+    (p) => p.slug === 'bina-credit-card-ai-subscription-pakistan'
+  );
+  const faq = guide.questions.find((q) => /JazzCash ya Easypaisa/.test(q.question));
+  assert.match(faq.answer, /Easypaisa aur JazzCash/);
+  assert.match(faq.answer, /Binance/);
+  assert.match(faq.answer, /WhatsApp/);
+});

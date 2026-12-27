@@ -1398,7 +1398,7 @@
     "questions": [
       {
         "question": "Kya JazzCash ya Easypaisa se payment ho sakti hai?",
-        "answer": "Ye seller par depend karta hai, is liye catalog par koi payment method nahi likha jata jab tak seller confirm na kare. Order se pehle seedha poochein ke kaunsa tareeqa qabool hai aur receipt milegi ya nahi."
+        "answer": "Haan — Ai Tools PK par Easypaisa aur JazzCash se payment ho sakti hai; international clients ke liye Binance bhi hai. Order WhatsApp par hota hai aur payment se pehle price aur availability confirm ki jati hai."
       },
       {
         "question": "Kya bina card lena qanooni hai?",

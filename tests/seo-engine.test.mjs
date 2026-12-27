@@ -85,7 +85,7 @@ test('approved offer requires current, specific, useful content and a distinct-i
   const p = approved();
   assert.equal(publicationDecision(p, {}, now).state, 'NEEDS_REVIEW');
   assert.equal(
-    publicationDecision(p, review(p), now).state,
+    publicationDecision(p, review(p), now, { heroAllowlist: () => true }).state,
     'APPROVED_INDEXABLE'
   );
   assert.equal(
@@ -130,17 +130,24 @@ test('approved offer requires current, specific, useful content and a distinct-i
 test('stock and dated purchase eligibility stay separate from stable editorial indexability', () => {
   const p = approved();
   assert.equal(
-    publicationDecision(p, review(p), now).offerSchemaEligible,
+    publicationDecision(p, review(p), now, { heroAllowlist: () => true })
+      .offerSchemaEligible,
     true
   );
   const out = { ...p, stock: 'out-of-stock', purchasable: false };
-  assert.equal(publicationDecision(out, review(out), now).indexable, true);
+  assert.equal(publicationDecision(out, review(out), now, { heroAllowlist: () => true })
+      .indexable,
+    true
+  );
   assert.equal(
-    publicationDecision(out, review(out), now).offerSchemaEligible,
+    publicationDecision(out, review(out), now, { heroAllowlist: () => true })
+      .offerSchemaEligible,
     false
   );
   assert.equal(
-    publicationDecision(p, review(p), new Date('2026-11-10'))
+    publicationDecision(p, review(p), new Date('2026-11-10'), {
+      heroAllowlist: () => true,
+    })
       .offerSchemaEligible,
     false
   );

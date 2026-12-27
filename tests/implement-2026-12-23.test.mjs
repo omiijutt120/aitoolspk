@@ -7,12 +7,12 @@ const read = (path) => readFileSync(path, 'utf8');
 // single internal inlink despite matching the Easypaisa/JazzCash intent.
 test('homepage meta fits 160 chars with payment line intact', () => {
   const src = read('src/app/page.tsx');
-  const m = src.match(/makeMetadata\('Ai Tools PK[^']*', `([^`]*)`, '\/'\)/);
+  const m = src.match(/makeMetadata\('AI Subscriptions in Pakistan[^']*', '([^']*)', '\/'\)/);
   assert.ok(m, 'homepage metadata template found');
   const rendered = m[1].replace('${approvedCount}', '816');
   assert.ok(rendered.length <= 160, `${rendered.length}: ${rendered}`);
-  assert.match(rendered, /Easypaisa\/JazzCash, no card needed/);
-  assert.match(rendered, /ChatGPT Plus, Canva Pro, Netflix/);
+  assert.match(rendered, /Easypaisa or JazzCash/);
+  assert.match(rendered, /ChatGPT Plus, Canva Pro, Netflix, Cursor/);
 });
 test('payment checklist guide is linked from FAQ and how-to-order', () => {
   for (const path of ['src/app/faq/page.tsx', 'src/app/how-to-order/page.tsx']) {

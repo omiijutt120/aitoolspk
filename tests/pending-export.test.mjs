@@ -46,11 +46,13 @@ test('pending export remains noindex and absent from sitemap', () => {
 });
 
 test('synthetic approval transition couples indexability with sitemap membership', () => {
-  const approved = checkFixture({ approval: 'approved', noindex: false, inSitemap: true });
+  // Shrink gate (2026-12-27): an approved fixture that is not a hero
+  // variant must export noindex and stay out of the sitemap.
+  const approved = checkFixture({ approval: 'approved', noindex: true, inSitemap: false });
   assert.equal(approved.status, 0, approved.stderr);
-  const missing = checkFixture({ approval: 'approved', noindex: false, inSitemap: false });
+  const missing = checkFixture({ approval: 'approved', noindex: false, inSitemap: true });
   assert.notEqual(missing.status, 0);
-  assert.match(missing.stderr, /Indexable canonical absent from sitemap/);
+  assert.match(missing.stderr, /Offer has not passed publication review|Sitemap target missing/);
   const inconsistent = checkFixture({ approval: 'pending', noindex: true, inSitemap: true });
   assert.notEqual(inconsistent.status, 0);
   assert.match(inconsistent.stderr, /Sitemap target missing, noncanonical or noindex/);

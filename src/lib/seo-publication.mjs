@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { canBuy, money } from './commerce.mjs';
 import { brandDisplayName } from './catalog-identity.mjs';
+import { isHeroProduct } from './indexable-allowlist.mjs';
 
 export const PUBLICATION_STATES = Object.freeze([
   'APPROVED_INDEXABLE',
@@ -44,7 +45,16 @@ export function contentFingerprint(product) {
 }
 
 /** Commercial approval cannot be earned by an editorial score or SEO override. */
-export function publicationDecision(product, review = {}, now = new Date()) {
+export function publicationDecision(product, review = {}, now = new Date(), options = {}) {
+  // Indexable-set shrink (user decision 2026-12-27): only hero variants
+  // stay indexable; other approved variants become INFORMATIONAL_NOINDEX
+  // (live, purchasable, out of sitemap). options.heroAllowlist overrides
+  // the allowlist for tests; null disables the gate (pre-shrink
+  // eligibility, used by the hero selector itself).
+  const heroAllowlist =
+    options.heroAllowlist === undefined
+      ? isHeroProduct
+      : options.heroAllowlist;
   const fingerprint = contentFingerprint(product);
   const reasons = [];
   let state;
@@ -84,6 +94,14 @@ export function publicationDecision(product, review = {}, now = new Date()) {
         ? 'INFORMATIONAL_NOINDEX'
         : 'APPROVED_INDEXABLE';
     if (state === 'INFORMATIONAL_NOINDEX') reasons.push('editorial-hold');
+    if (
+      state === 'APPROVED_INDEXABLE' &&
+      heroAllowlist &&
+      !heroAllowlist(product)
+    ) {
+      state = 'INFORMATIONAL_NOINDEX';
+      reasons.push('indexable-set-shrink-non-hero-variant');
+    }
   }
   const indexable = state === 'APPROVED_INDEXABLE';
   return {

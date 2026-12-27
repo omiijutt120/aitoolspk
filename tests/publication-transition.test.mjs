@@ -34,7 +34,11 @@ const review = (product) => ({
 });
 
 function assertPublication(product, editorial, expected) {
-  const decision = publicationDecision(product, editorial, now);
+  // Synthetic fixture counts as a hero variant for the shrink gate; the
+  // non-hero path is covered in tests/indexable-shrink.test.mjs.
+  const decision = publicationDecision(product, editorial, now, {
+    heroAllowlist: () => true,
+  });
   assert.deepEqual(
     {
       indexable: decision.indexable,

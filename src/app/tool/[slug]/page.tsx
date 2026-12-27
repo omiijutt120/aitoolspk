@@ -24,6 +24,7 @@ import {
   productSpecificFaqs,
 } from '@/lib/product-keywords-faq';
 import { productLinkRel } from '@/lib/product-link';
+import { isHeroProduct } from '@/lib/indexable-allowlist.mjs';
 import { differentiationFor } from '@/lib/product-differentiation';
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -85,22 +86,29 @@ export default async function ProductDetail({
       (_, i) => items[(start + i) % items.length]
     );
   };
-  const preferApproved = (items: typeof products) => [
-    ...items.filter((v) => v.approval === 'approved'),
-    ...items.filter((v) => v.approval !== 'approved'),
-  ];
+  /*
+   * Indexable-set shrink (2026-12-27): recommendation blocks link only
+   * hero variants — the pages Google is asked to index. Non-hero and
+   * held variants stay reachable from collection plan tables (buyer
+   * path), but related blocks no longer spend crawl equity on them.
+   * Related also stays in a sane price band so a PKR 2,643 ChatGPT page
+   * never recommends a PKR 96k Veo card.
+   */
   const variants = rotate(
-    preferApproved(
-      products.filter((v) => v.brandSlug === p.brandSlug && v.id !== p.id)
+    products.filter(
+      (v) => v.brandSlug === p.brandSlug && v.id !== p.id && isHeroProduct(v)
     ),
     p.slug,
     6
   );
   const related = rotate(
-    preferApproved(
-      products.filter(
-        (v) => v.category === p.category && v.brandSlug !== p.brandSlug
-      )
+    products.filter(
+      (v) =>
+        v.category === p.category &&
+        v.brandSlug !== p.brandSlug &&
+        isHeroProduct(v) &&
+        v.price >= p.price / 4 &&
+        v.price <= p.price * 4
     ),
     `${p.slug}:related`,
     4
@@ -444,10 +452,14 @@ Confirm the current price and availability on WhatsApp before
                 </p>
               )}
             </div>
-            {variants.length > 0 && (
+            {(
               <div className="detail-info">
-                <h2>Other {p.brand} offers</h2>
-                <p>Each offer has its own ID, duration, price and terms.</p>
+                {variants.length > 0 && (
+                  <>
+                    <h2>Other {p.brand} offers</h2>
+                    <p>Each offer has its own ID, duration, price and terms.</p>
+                  </>
+                )}
                 <div className="variant-links">
                   {variants.map((v) => (
                     <Link

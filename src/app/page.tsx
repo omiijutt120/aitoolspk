@@ -20,7 +20,7 @@ const approvedCount = products.filter(
 ).length;
 
 export const metadata: Metadata = {
-  ...makeMetadata('Ai Tools PK: AI tools and subscriptions in Pakistan', `AI tools and subscriptions in Pakistan with clear PKR prices. Pay via Easypaisa or JazzCash, no card needed — ChatGPT Plus, Canva Pro, Netflix and ${approvedCount} approved plans.`, '/'),
+  ...makeMetadata('Ai Tools PK: AI tools and subscriptions in Pakistan', `AI subscriptions in Pakistan with clear PKR prices — ChatGPT Plus, Canva Pro, Netflix and ${approvedCount} approved plans. Pay via Easypaisa/JazzCash, no card needed.`, '/'),
   title: { absolute: 'Ai Tools PK: AI tools and subscriptions in Pakistan' },
   alternates: { canonical: `${origin}/`, types: { 'text/plain': `${origin}/llms.txt` } },
 };

@@ -123,7 +123,10 @@ test('legacy records retain the reviewed baseline after term-parser corrections'
   // 23 December (master mission): 80 exact-match supplier-verified quotes
   // refreshed to 2026-12-22 (price kept) leave this set, and 82 exact-match
   // supplier-out-of-stock rows flipped stock to unconfirmed inside it.
-  assert.equal(unchanged.length, 728);
+  // 25 December (supplier snapshot): 4 more legacy rows re-dated to
+  // 2026-12-25 leave this set; supplier-OOS/removed flips inside it change
+  // stock only. Prices and identities unchanged (zero price lines in diff).
+  assert.equal(unchanged.length, 724);
   // Reviewed 29 October: 65 term corrections; 30 October: 16 range/age corrections.
   // 2 November: 2 display-name corrections on /plans/x (leaked internal
   // "(can be monetized)" note stripped). Prices, identities, slugs, quote
@@ -138,7 +141,7 @@ test('legacy records retain the reviewed baseline after term-parser corrections'
   // prices, identities and slugs unchanged).
   assert.equal(
     createHash('sha256').update(JSON.stringify(unchanged)).digest('hex'),
-    '2659ecb333efd1940c63957fc824dcb4d814d5066e6e36f1e15f97d6514d3830'
+    '9d469eb3563d36803b1927d71680a04b88daa8766a192867a3a6da23343ac702'
   );
 });
 

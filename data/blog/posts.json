@@ -1277,38 +1277,39 @@
     "collection": "chatgpt",
     "topic": "AI & research",
     "title": "ChatGPT Plus kitne ka hai Pakistan mein?",
-    "description": "ChatGPT Plus ki qeemat Pakistan mein: typical quote, range, duration aur warranty ka farq, aur pay karne se pehle kya confirm karein.",
+    "description": "ChatGPT Plus price in Pakistan: official US$20/month vs dated PKR quotes (hero PKR 2,917/30 days), Go tier, shared vs personal, Easypaisa/JazzCash.",
     "published": "2026-11-08",
-    "checked": "2026-11-09",
-    "answer": "Do alag numbers hain aur inhe milana nahi chahiye. OpenAI khud ChatGPT Plus ko $20/month par list karta hai ([help.openai.com](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), checked 2026-11-09). Is catalog mein ChatGPT ke 52 plans listed hain: typical (median) quote PKR 4,001, sab se kam PKR 29 aur sab se zyada PKR 96,936. Dollar wali vendor ki monthly list price hai; PKR wale local sellers ke quotes hain jo alag muddat aur access type bechte hain, is liye ek number ko doosre ka jawab na samjhein.",
+    "checked": "2026-12-27",
+    "answer": "Do alag numbers hain aur inhe milana nahi chahiye. OpenAI ChatGPT Plus ko US$20/month par list karta hai, sirf monthly billing ke saath; Free aur sasta Go (US$8) tier bhi hai ([chatgpt.com/pricing](https://chatgpt.com/pricing/), checked 2026-12-27). Ai Tools PK par standard row [ChatGPT Plus 30 days](https://aitoolspk.tech/tool/chatgpt-plus-30d-warranty-24h-pk-048eced3cefb/) PKR 2,917 hai lekin warranty sirf 24 ghante ki hai (quote dated 2026-12-04, pay karne se pehle reconfirm karein). Dollar wali OpenAI ki apni monthly price hai jo aap ke apne account par lagti hai; PKR wale local seller quotes hain jo alag muddat, access type aur warranty bechte hain. [ChatGPT plans in Pakistan](https://aitoolspk.tech/plans/chatgpt/) collection mein 68 rows hain, 57 approved — is guide mein bataya hai ke konsi row kis kaam ki hai.",
     "sections": [
       {
         "id": "numbers",
         "heading": "Numbers ka matlab kya hai?",
         "paragraphs": [
-          "PKR 29 ka row 24 ghante ka trial hota hai, monthly subscription nahi. PKR 96,936 ka row aam tor par bohat lambi muddat ya bulk arrangement batata hai. Beech mein jo rows hain wo 1 month, 30 days, 4 months aur 2 years jaise labels ke saath aati hain.",
-          "Is liye comparison ka tareeqa ye hai: pehle apni zaroorat ki muddat tay karein, phir usi muddat ke do ya teen rows ka total dekhein. Ek mahine ka row aur ek saal ka row aapas mein muqabla nahi kar sakte, chahe dono ke saamne \"ChatGPT\" hi likha ho."
+          "Sab se sasti rows Plus nahi hain: PKR 112 wali row free/phone version hai, PKR 282 wali promotional offer hai, dono bina warranty ke (quotes 2026-12-04). ChatGPT Go ki rows PKR 830 (3 din warranty) se shuru hoti hain — Go OpenAI ka sasta tier hai, Plus se kam limits ke saath. Asal Plus comparison PKR 2,917 wali 30-day row hai, aur us ki warranty sirf 24 ghante hai, yani poora mahina backed nahi hai.",
+          "Upar ki taraf ChatGPT Pro $500 wali rows PKR 86,104 se PKR 96,936 tak jati hain — ye OpenAI ke sab se mehngay Pro tier ki taraf ishara karti hain, aam Plus buyer ke liye nahi hain. Comparison ka tareeqa ye hai: pehle tier tay karein (Free, Go, Plus, Pro), phir usi tier ki rows ka duration aur warranty mila kar dekhein."
         ]
       },
       {
         "id": "why-cheap",
         "heading": "Kuch rows bohat sasti kyun hain?",
         "paragraphs": [
-          "Sasti row ka matlab aam tor par chhoti allowance, chhoti muddat ya mukhtalif access arrangement hota hai. Kabhi ye shared slot hota hai jahan aap ke ilawa doosre log bhi usi subscription par hote hain, aur kabhi ye limited credits wala package hota hai.",
-          "Is liye price dekh kar ye nahi maan lein ke features bhi wohi hain. Product ID, muddat, access ka tareeqa aur warranty — ye char cheezein likhwa kar confirm karein, phir faisla karein."
+          "Sasti row ka matlab aam tor par chhoti muddat, kam allowance ya mukhtalif access arrangement hota hai. Kabhi ye shared slot hota hai jahan aap ke ilawa doosre log bhi usi subscription par hote hain — aisi surat mein apni chats aur files ki privacy par sawal lazmi hai — aur kabhi ye limited credits wala package hota hai.",
+          "Price dekh kar ye na maan lein ke features bhi wohi hain. Product ID, muddat, access personal hai ya shared, aur warranty kitne din ki hai — ye char cheezein likhwa kar confirm karein, phir faisla karein. Apna password ya two-factor code kabhi seller ko na dein."
         ]
       },
       {
-        "id": "confirm",
-        "heading": "Pay karne se pehle kya confirm karein?",
+        "id": "payment",
+        "heading": "Pakistan se payment: card ke baghair",
         "paragraphs": [
-          "Sawal poochne mein sharm na karein. Aik acha seller in cheezon ka jawab likh kar deta hai:"
+          "Ai Tools PK par store quotes Easypaisa ya JazzCash se rupees mein hotay hain, WhatsApp par pay karne se pehle confirm kar ke; international clients ke liye Binance bhi hai. International card ki zaroorat nahi, lekin chargeback ki hifazat bhi nahi milti, is liye plan, muddat, access aur warranty likhit tor par lein.",
+          "Agar aap ke paas international card hai to OpenAI ki apni US$20 monthly billing sab se saaf raasta hai — account aap ka, history aap ki, support OpenAI ki. Card nahi hai to pehle Free ya Go par apna asal kaam test karein, phir Plus ki row lein. Related guides: [Claude Pro price in Pakistan](https://aitoolspk.tech/blog/claude-pro-price-in-pakistan/) aur [Gemini Pro price in Pakistan](https://aitoolspk.tech/blog/gemini-pro-price-in-pakistan/)."
         ],
         "bullets": [
           "Exact product ID aur plan ka naam, screenshot ke saath.",
           "Shuru aur khatam hone ki tareekh, sirf \"1 month\" ka label nahi.",
           "Access personal hai ya shared, aur kitne devices par chalega.",
-          "Warranty kitne din ki hai aur kharabi par remedy kya hai.",
+          "Warranty kitne din ki hai — 24 ghante wali row mein baqi 29 din unbacked hain.",
           "Payment ka tareeqa aur refund ka rule, likhit tor par."
         ]
       },
@@ -1316,33 +1317,45 @@
         "id": "rupee",
         "heading": "Dollar ke hisab se mehnga ya sasta?",
         "paragraphs": [
-          "OpenAI ki apni help page Plus ko $20/month (billed monthly) par list karti hai, aur usi page par likha hai ke account credentials share karna ya access resell karna is permission mein shamil nahi. Us dollar price par card ka exchange rate aur international transaction charges bhi lagte hain, is liye apne bank ke actual charge se compare karein, na ke kisi website ke andaze se. Local quote PKR mein hoti hai aur alag muddat aur access batati hai, is liye dono ko ek hi maqam par compare karna mushkil hai.",
-          "Agar aap ke paas international card nahi hai, to local quote hi amal ka raasta hai — lekin tab warranty aur access ki ahmiyat aur barh jati hai, kyunki chargeback ka option aam tor par nahi hota."
+          "OpenAI ki US$20 price par card ka exchange rate aur international transaction charges bhi lagte hain, is liye apne bank ke actual charge se compare karein, kisi website ke andaze se nahi. Local quote PKR mein hoti hai aur alag access aur warranty batati hai, is liye dono ko ek hi number samajhna ghalat hai.",
+          "Asal sawal ye hai: aap ko apne account par Plus chahiye, ya ek mahine ka arranged access kaafi hai? Pehli surat mein official billing, doosri mein dated store quote — lekin warranty ka farq price mein gin kar."
         ]
       }
     ],
     "questions": [
       {
-        "question": "Kya ek hi price sab users ke liye hoti hai?",
-        "answer": "Nahi. Quote seller, duration aur access type ke hisab se badalti hai. Isi liye catalog median aur range dono dikhata hai, taake aap ko pata ho ke market kis had tak phaila hua hai."
+        "question": "ChatGPT Plus ki asal price Pakistan mein kya hai?",
+        "answer": "OpenAI khud US$20/month leta hai, sirf monthly. Ai Tools PK par standard Plus row PKR 2,917/30 days hai lekin warranty sirf 24 ghante (quote 2026-12-04) — pay karne se pehle current quote reconfirm karein."
       },
       {
-        "question": "Kya sasti row lena nuqsan deh hai?",
-        "answer": "Sasti row khud bura nahi hoti, lekin uski muddat aur allowance choti hoti hai. Agar aap roz kaam karte hain to chhoti muddat bar bar renew karne par mehngi par sakti hai."
+        "question": "ChatGPT Go aur Plus mein kya farq hai?",
+        "answer": "Go OpenAI ka sasta tier hai (US$8 official), Plus se kam limits ke saath. Catalog mein Go rows PKR 830 se shuru hain. Halka istemal hai to Go kaafi ho sakta hai; roz ka heavy kaam hai to Plus."
       },
       {
-        "question": "Warranty ka matlab kya hai?",
-        "answer": "Warranty seller ka wada hai, software company ka nahi. Ye batati hai ke plan kharab hone par seller kitne din tak aur kis tareeqe se madad karega. Likh kar lein, warna baad mein sirf yaad reh jati hai."
+        "question": "Shared slot lena theek hai?",
+        "answer": "Sasta parta hai lekin chats aur files ki privacy shared arrangement mein kamzor hoti hai, aur account control seller ke paas rehta hai. Sensitive kaam ke liye personal access ya official billing behtar hai."
+      },
+      {
+        "question": "Warranty sirf 24 ghante kyun hai?",
+        "answer": "Ye seller ki quote hai (2026-12-04): 30 din access, 24 ghante remedy backing. Poori muddat ki warranty likhwa kar lein ya is risk ko price mein gin kar faisla karein."
+      },
+      {
+        "question": "Easypaisa ya JazzCash se pay kar sakta hoon?",
+        "answer": "Ji, store quotes par Easypaisa/JazzCash rupees mein, WhatsApp par pehle confirm kar ke. OpenAI ki apni billing ke liye card chahiye."
+      },
+      {
+        "question": "Pro $500 wali rows kis ke liye hain?",
+        "answer": "Ye OpenAI ke sab se oonchay Pro tier ki taraf ishara karti hain (PKR 86,104-96,936). Aam buyer ke liye Plus hi sahi comparison hai; Pro sirf tab jab aap Plus ki limits roz khatam karte hon."
       }
     ],
     "sources": [
       {
-        "label": "OpenAI help: ChatGPT Plus is $20/month",
-        "href": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+        "label": "OpenAI: ChatGPT pricing",
+        "href": "https://chatgpt.com/pricing/"
       },
       {
-        "label": "AiToolsPk price index: ChatGPT row",
-        "href": "https://aitoolspk.tech/price-index/#tool-chatgpt"
+        "label": "OpenAI: What is ChatGPT Plus",
+        "href": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
       }
     ]
   },
@@ -2298,6 +2311,432 @@
       {
         "label": "Ai Tools PK: best free AI tools for students in Pakistan",
         "href": "https://aitoolspk.tech/blog/best-free-ai-tools-for-students-in-pakistan/"
+      }
+    ]
+  },
+  {
+    "slug": "canva-pro-price-in-pakistan",
+    "collection": "canva",
+    "topic": "Design & content",
+    "title": "Canva Pro price in Pakistan: official vs store",
+    "description": "Canva Pro price in Pakistan explained: official US$18/month vs dated PKR store quotes, edu-slot eligibility, and Easypaisa/JazzCash payment checks.",
+    "published": "2026-12-27",
+    "checked": "2026-12-27",
+    "answer": "Canva itself lists Pro for one person at US$18/month or US$144/year (about US$12/month billed yearly), with a 30-day free trial, before tax and with regional variation ([canva.com](https://www.canva.com/pricing/), checked 2026-12-27). On Ai Tools PK the standard buyable row is a Canva Pro team slot at PKR 1,224 for 1 year with full seller warranty (quote dated 2026-12-22). Those are not the same product: the official price buys Pro on your own Canva account, billed by Canva; the store quote buys a slot on someone else's Pro team for a fixed term. Cheaper rows exist — a 1-month invite link at PKR 72 and an edu slot at PKR 141/year (quotes dated 2026-12-04) — and the sections below explain what each one really is before you compare numbers.",
+    "sections": [
+      {
+        "id": "official",
+        "heading": "What Canva charges officially",
+        "paragraphs": [
+          "Canva's own pricing page lists Pro at US$18/month or US$144/year for one person, with a 30-day trial for new Pro users. Prices exclude tax and Canva says they vary by region, so the amount at your checkout is the only final figure. Paying Canva directly needs a card that allows recurring international billing; if that card fails at renewal, Pro features switch off until billing is fixed.",
+          "The official route is the only one where the subscription is unambiguously yours: your account, your brand kits, your designs, and Canva support if something breaks. Everything cheaper in Pakistan is a different access arrangement, not a discount on the same thing."
+        ]
+      },
+      {
+        "id": "store-quotes",
+        "heading": "Our dated store quotes, and what each row is",
+        "paragraphs": [
+          "The [Canva plans in Pakistan](https://aitoolspk.tech/plans/canva/) collection currently lists 18 rows, 15 approved. The row most buyers should compare first is the [Canva Pro slot, 1 year, full warranty](https://aitoolspk.tech/tool/canva-pro-slot-1-year-full-warranty-pk-65b9d4d71838/) at PKR 1,224 (quote 2026-12-22): a seat on a Pro team, so Pro templates, background remover and brand features work, but the team owner controls the workspace.",
+          "A 1-month invite-link row at PKR 72 and a 1-month slot at PKR 264 (quotes 2026-12-04) suit a single project. At the other end, edu rows such as a Canva Edu slot at PKR 141/year and a 3-year edu gift slot at PKR 14 are education-licence access: Canva offers free Pro features to verified teachers and students, and using an edu seat you are not eligible for can lose access without notice. A PKR 20,928 admin row with 50 slots is a reseller bundle, not a personal plan."
+        ],
+        "bullets": [
+          "Slot on a Pro team: full Pro features, workspace owned by someone else; confirm whether your designs stay private and exportable if the slot ends.",
+          "Invite link: joins a team through a link; confirm the team is Pro, not a free team with a Pro-sounding name.",
+          "Edu slot: only legitimate if you are a verified teacher or student; otherwise treat it as fragile access, however cheap.",
+          "Admin bundle: many seats for reselling or a studio; irrelevant for a single designer."
+        ]
+      },
+      {
+        "id": "why-differ",
+        "heading": "Why the quotes differ so much",
+        "paragraphs": [
+          "Three things move the price: who owns the workspace, how long access lasts, and what warranty backs it. A year-long slot with full seller warranty costs more than a month-long invite with none, and both cost less than Canva's own billing because you are sharing a team subscription that was bought for many seats.",
+          "Warranty here is the seller's promise to restore or replace access if it stops during the term — it is not Canva's warranty. Ask what the remedy is, how fast, and whether your designs survive a replacement slot. Export important work as you go; a slot ending should never take a client file with it."
+        ]
+      },
+      {
+        "id": "payment",
+        "heading": "Paying from Pakistan without a card",
+        "paragraphs": [
+          "Payment on Ai Tools PK is by Easypaisa or JazzCash in rupees, confirmed on WhatsApp before you pay; Binance is available for international clients. You do not need an international card for a store quote, but you also do not get card chargeback protection, so get the exact plan, duration, access type and warranty in writing before sending money.",
+          "Before paying, confirm in writing: slot or invite or edu, exact start and end dates, whether the team is Pro, and the warranty remedy. If you qualify for Canva for Education as a teacher or student, apply through Canva first — legitimate free access beats any store quote. Otherwise start with the 30-day official trial if you have a card, or a 1-month store row if you do not, and only commit to a year after the access proves stable. Related reading: [CapCut Pro price in Pakistan](https://aitoolspk.tech/blog/capcut-pro-price-in-pakistan/) if you edit video, and the [ChatGPT Plus price guide](https://aitoolspk.tech/blog/chatgpt-plus-kitne-ka-hai-pakistan/) for the same official-vs-store pattern."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Is the PKR 1,224 yearly slot the same as official Canva Pro?",
+        "answer": "No. It is a seat on a Pro team for 1 year with full seller warranty (quote 2026-12-22). You get Pro features, but the workspace belongs to the team owner and renewal depends on the seller, not Canva billing."
+      },
+      {
+        "question": "Can I use a Canva Edu slot if I am not a student or teacher?",
+        "answer": "You should not rely on it. Edu access is for verified education users; ineligible seats can be removed by Canva. The PKR 141/year edu row is cheap precisely because eligibility is the catch."
+      },
+      {
+        "question": "Does Canva Pro have a free trial in Pakistan?",
+        "answer": "Canva lists a 30-day Pro trial for new users on its pricing page (checked 2026-12-27). It needs a payment method for the eventual charge, so cancel before day 30 if you do not want billing to start."
+      },
+      {
+        "question": "Will my designs disappear when a slot ends?",
+        "answer": "Designs inside a team workspace can become inaccessible when you leave that team. Export finished work and keep source files outside the shared workspace, especially client work."
+      },
+      {
+        "question": "Can I pay with Easypaisa or JazzCash?",
+        "answer": "Yes, for store quotes on Ai Tools PK: Easypaisa or JazzCash in rupees, confirmed on WhatsApp before payment. Canva's own billing needs a card."
+      },
+      {
+        "question": "Why is one row PKR 14 and another PKR 20,928?",
+        "answer": "The PKR 14 row is a 3-year edu gift slot with no warranty promised; the PKR 20,928 row is a 50-slot admin bundle. Duration, seat count, eligibility and warranty explain almost the whole range."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Canva: pricing",
+        "href": "https://www.canva.com/pricing/"
+      },
+      {
+        "label": "Canva: Pro features",
+        "href": "https://www.canva.com/pro/"
+      }
+    ]
+  },
+  {
+    "slug": "gemini-pro-price-in-pakistan",
+    "collection": "gemini",
+    "topic": "AI & research",
+    "title": "Gemini Pro price in Pakistan: official vs store",
+    "description": "Gemini Pro (Google AI Pro) price in Pakistan: official US$19.99/month vs dated PKR slot quotes, 5TB storage, and Easypaisa/JazzCash checks.",
+    "published": "2026-12-27",
+    "checked": "2026-12-27",
+    "answer": "Google sells Gemini's paid tier as Google AI Pro at US$19.99/month — the plan formerly called Gemini Advanced — with roughly 4x the usage of the free tier and 5 TB of Google storage; a cheaper AI Plus tier is US$4.99/month ([Google subscriptions](https://one.google.com/about/google-ai-plans/), checked 2026-12-27). On Ai Tools PK, Gemini Pro access is mostly sold as slots: PKR 419 for 1 month with full warranty (quote 2026-12-04) and a Google AI Pro slot with 5 TB at PKR 1,560 for 1 month (quote 2026-12-22). The long-running 18-month row at PKR 1,200 carries an old quote date (2026-10-24), so treat it as a starting point to reconfirm, not a current promise. Official billing is on your own Google account; a slot is shared access arranged by a seller. That difference, plus storage, explains the price gap.",
+    "sections": [
+      {
+        "id": "official",
+        "heading": "What Google charges officially",
+        "paragraphs": [
+          "Google AI Pro at US$19.99/month bundles higher Gemini limits with 5 TB of storage across Drive, Gmail and Photos. AI Plus at US$4.99/month is the lighter tier. Google has promoted a free year of AI Pro for students, but eligibility is verified and the widely reported offer is US-based — do not budget around it in Pakistan unless Google shows it on your own account.",
+          "Paying Google directly needs a payment method Google accepts for recurring billing in your account region. The subscription, storage and history are then unambiguously yours, which matters if the 5 TB becomes your main Drive."
+        ]
+      },
+      {
+        "id": "store-quotes",
+        "heading": "Our dated store quotes",
+        "paragraphs": [
+          "The [Gemini plans in Pakistan](https://aitoolspk.tech/plans/gemini/) collection lists 78 rows, 38 approved; API-credit rows live in the separate API collection and are not subscriptions. Representative subscription rows: a [Gemini Pro slot with 5 TB, 1 month, full warranty](https://aitoolspk.tech/tool/slot-gemini-pro-antigravity-5tb-1-month-full-warranty-pk-cbdd0373dbe0/) at PKR 419 (quote 2026-12-04), 6-month and 12-month slots at PKR 964 and PKR 1,650 (quotes 2026-12-04), and the 18-month row at PKR 1,200 whose quote is dated 2026-10-24 and must be reconfirmed before payment.",
+          "Note the neighbouring collection: [/plans/google/](https://aitoolspk.tech/plans/google/) is Gmail and Google accounts, not Gemini subscriptions. If a listing mentions Veo or Ultra bundles at five-figure prices, that is video-generation access, not the AI Pro chat tier most buyers want."
+        ],
+        "bullets": [
+          "Slot: shared arrangement; confirm whether storage is really 5 TB on your account or shared, and what happens to files when the term ends.",
+          "Link/invite rows: access added to your account for a term; confirm the plan name shown in your Google account after delivery.",
+          "18-month rows: cheapest per month on paper, longest exposure if the arrangement breaks; warranty terms matter more, not less."
+        ]
+      },
+      {
+        "id": "limits",
+        "heading": "Limits and storage: what you are actually buying",
+        "paragraphs": [
+          "AI Pro's value is higher Gemini usage limits plus storage, not unlimited everything. Heavy Deep Research, video generation and long chats still hit caps. If you only need occasional help, the free tier or AI Plus may be enough; if Drive storage is the real need, compare against a plain Google One storage plan before paying for AI features you will not use.",
+          "For slot access, ask whether the 5 TB is attached to your own account. Storing family photos or client files in storage you do not control is the main risk of the cheapest rows."
+        ]
+      },
+      {
+        "id": "payment",
+        "heading": "Paying from Pakistan without a card",
+        "paragraphs": [
+          "Payment on Ai Tools PK is by Easypaisa or JazzCash in rupees, confirmed on WhatsApp before you pay; Binance is available for international clients. You do not need an international card for a store quote, but you also do not get card chargeback protection, so get the exact plan, duration, access type and warranty in writing before sending money.",
+          "Confirm in writing: plan name as it will appear in your account, storage amount and whose account holds it, start and end dates, and the warranty remedy if access drops. Related reading: [Claude Pro price in Pakistan](https://aitoolspk.tech/blog/claude-pro-price-in-pakistan/) and [ChatGPT Plus price in Pakistan](https://aitoolspk.tech/blog/chatgpt-plus-kitne-ka-hai-pakistan/) if you are choosing between chat subscriptions."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Is Gemini Pro the same as Google AI Pro?",
+        "answer": "Yes — Google renamed the paid Gemini tier (formerly Gemini Advanced) to Google AI Pro. Sellers still write Gemini Pro; confirm the plan name shown in your Google account after delivery."
+      },
+      {
+        "question": "Why is an 18-month row only PKR 1,200?",
+        "answer": "That row's quote is dated 2026-10-24, the oldest in this guide, and long shared arrangements price low per month. Reconfirm the current price, storage and warranty on WhatsApp before treating it as available."
+      },
+      {
+        "question": "Do I get 5 TB storage with a slot?",
+        "answer": "Some rows advertise 5 TB, but whether it sits on your own account varies by arrangement. Ask explicitly, and do not store irreplaceable files in storage you do not control."
+      },
+      {
+        "question": "Is there a free student year in Pakistan?",
+        "answer": "Google's student AI Pro promotion is eligibility-verified and widely reported as US-based. Only trust it if Google offers it on your own account; sellers cannot grant it."
+      },
+      {
+        "question": "Gemini collection or Google collection — which do I open?",
+        "answer": "Gemini subscriptions are in /plans/gemini/. The /plans/google/ collection is Gmail and Google accounts, a different product entirely."
+      },
+      {
+        "question": "Can I pay with Easypaisa or JazzCash?",
+        "answer": "Yes, for store quotes: Easypaisa or JazzCash in rupees, confirmed on WhatsApp before payment. Google's own billing needs an accepted recurring payment method."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google: AI plans",
+        "href": "https://one.google.com/about/google-ai-plans/"
+      },
+      {
+        "label": "Google Gemini",
+        "href": "https://gemini.google.com/"
+      }
+    ]
+  },
+  {
+    "slug": "claude-pro-price-in-pakistan",
+    "collection": "claude",
+    "topic": "AI & research",
+    "title": "Claude Pro price in Pakistan: official vs store",
+    "description": "Claude Pro price in Pakistan explained: official US$20/month vs dated PKR upgrade quotes, usage limits, Claude Code, and payment checks.",
+    "published": "2026-12-27",
+    "checked": "2026-12-27",
+    "answer": "Anthropic lists Claude Pro at US$20/month or US$200/year (about US$17/month billed yearly), with at least 5x the usage of the free tier per session and Claude Code included ([claude.com/pricing](https://claude.com/pricing), checked 2026-12-27). On Ai Tools PK the standard row is a Claude Pro upgrade at PKR 5,268 for 1 month with 20 days warranty (quote dated 2026-12-04). Only 4 approved subscription rows sit in the [Claude plans in Pakistan](https://aitoolspk.tech/plans/claude/) collection — most Claude listings here are API credits, a different product — and the next tier up, Pro x5 upgrades, is quoted at PKR 23,563 and PKR 27,488 with 7-day warranty. Official billing puts Pro on your own Anthropic account; an upgrade row is a seller-arranged term on an account, so warranty length is part of the price.",
+    "sections": [
+      {
+        "id": "official",
+        "heading": "What Anthropic charges officially",
+        "paragraphs": [
+          "Claude Pro at US$20/month, or US$200 for a year, raises usage limits to at least 5x the free tier per session and includes Claude Code, Anthropic's coding agent. Limits are still session-based: heavy users hit caps and wait for resets, which is why higher Max tiers exist. Paying Anthropic directly needs a card that allows recurring international billing.",
+          "If you code daily, the included Claude Code access is often the deciding feature, and it is tied to your own account and usage pool. A seller-arranged upgrade should be checked for whether Claude Code works on it before you pay, not after."
+        ]
+      },
+      {
+        "id": "store-quotes",
+        "heading": "Our dated store quotes",
+        "paragraphs": [
+          "The representative row is the [Claude Pro upgrade, 1 month, 20 days warranty](https://aitoolspk.tech/tool/upgrade-claude-pro-1-month-20-days-warranty-pk-3a0929c1a780/) at PKR 5,268 (quote 2026-12-04). A second Pro row at PKR 6,311 carries 21 days warranty. Notice neither warranty covers the full month — the last 9-10 days are unbacked unless the seller confirms otherwise in writing, and that gap is exactly what to negotiate or price in.",
+          "Pro x5 rows at PKR 23,563 and PKR 27,488 (7-day warranty, quotes 2026-12-04) target users who exhaust Pro limits; compare them against Anthropic's own higher tiers before assuming a saving. Rows labelled API, credits or tokens — PKR 350 API rows and similar — are developer API access billed by usage, not a Claude Pro subscription, and they live in the API collection."
+        ],
+        "bullets": [
+          "Upgrade: Pro applied for a term; confirm whose account, whether Claude Code is included, and what happens at term end.",
+          "Warranty shorter than duration: the unbacked tail is your risk; ask for full-term cover or a lower price.",
+          "API credits: pay-per-use developer access; no claude.ai Pro interface included."
+        ]
+      },
+      {
+        "id": "limits",
+        "heading": "Usage limits: the real buying decision",
+        "paragraphs": [
+          "Claude's limits reset in sessions rather than a simple monthly message count, so two users on the same plan can have very different experiences. Writers and analysts usually fit inside Pro; developers running long coding sessions are the ones who outgrow it. Start with the free tier for a week of real work, note when you hit caps, and only then decide whether Pro — or x5 — is worth it.",
+          "Do not share account credentials to arrange an upgrade, and never hand over passwords or two-factor codes. A legitimate arrangement explains the delivery method without asking for your login secrets."
+        ]
+      },
+      {
+        "id": "payment",
+        "heading": "Paying from Pakistan without a card",
+        "paragraphs": [
+          "Payment on Ai Tools PK is by Easypaisa or JazzCash in rupees, confirmed on WhatsApp before you pay; Binance is available for international clients. You do not need an international card for a store quote, but you also do not get card chargeback protection, so get the exact plan, duration, access type and warranty in writing before sending money.",
+          "Confirm in writing: upgrade method, Claude Code inclusion, start and end dates, and warranty remedy for the full term. Related reading: [ChatGPT Plus price in Pakistan](https://aitoolspk.tech/blog/chatgpt-plus-kitne-ka-hai-pakistan/) and [Gemini Pro price in Pakistan](https://aitoolspk.tech/blog/gemini-pro-price-in-pakistan/) for the other two chat subscriptions."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does a 1-month row have only 20 days warranty?",
+        "answer": "That is how the seller quotes it (PKR 5,268, quote 2026-12-04): access for a month, remedy backed for 20 days. Ask for full-term warranty in writing or treat the last days as unbacked when comparing."
+      },
+      {
+        "question": "Is Claude Code included in a store upgrade?",
+        "answer": "Officially Claude Pro includes Claude Code, but a seller-arranged upgrade may not behave identically. Confirm Claude Code access explicitly before paying if that is why you are buying."
+      },
+      {
+        "question": "What is the difference between Claude Pro and Claude API rows?",
+        "answer": "Pro is the claude.ai subscription with higher limits. API rows are developer credits billed by usage, with no Pro interface. They are listed separately for that reason."
+      },
+      {
+        "question": "Should I buy Pro x5 instead?",
+        "answer": "Only if you regularly exhaust Pro session limits. At PKR 23,563+ with 7-day warranty (quotes 2026-12-04), compare against Anthropic's own higher tiers and their account ownership before deciding."
+      },
+      {
+        "question": "Can I pay with Easypaisa or JazzCash?",
+        "answer": "Yes, for store quotes: Easypaisa or JazzCash in rupees, confirmed on WhatsApp before payment. Anthropic's own billing needs a card."
+      },
+      {
+        "question": "Is the free tier enough to start?",
+        "answer": "For light writing and questions, often yes. Pro earns its price when you hit free caps during real work or need Claude Code; test that first instead of guessing."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Anthropic: Claude pricing",
+        "href": "https://claude.com/pricing"
+      },
+      {
+        "label": "Claude",
+        "href": "https://claude.ai/"
+      }
+    ]
+  },
+  {
+    "slug": "capcut-pro-price-in-pakistan",
+    "collection": "capcut",
+    "topic": "Video & audio",
+    "title": "CapCut Pro price in Pakistan: official vs store",
+    "description": "CapCut Pro price in Pakistan: official PKR 2,900/month web price vs dated PKR store quotes, 1,200 AI credits explained, and payment checks.",
+    "published": "2026-12-27",
+    "checked": "2026-12-27",
+    "answer": "CapCut is unusual: it prices in rupees. Its Pakistan web pricing lists Pro at PKR 2,900/month or PKR 19,900/year as a reference price (final amount after sign-in), the Pakistan App Store lists Pro at Rs 2,200/month, and the US price is US$19.99/month — figures read from CapCut's pricing pages in December 2026 and checked again on 2026-12-27 ([capcut.com/pricing](https://www.capcut.com/pricing)). On Ai Tools PK the standard row is CapCut Pro Personal at PKR 776 for 30 days with full warranty (quote dated 2026-12-22), with team slots around PKR 827/month. Official billing puts Pro on your own CapCut account; store rows are seller-arranged terms, so the saving buys shared or arranged access and a seller warranty instead of CapCut billing.",
+    "sections": [
+      {
+        "id": "official",
+        "heading": "What CapCut charges officially in Pakistan",
+        "paragraphs": [
+          "Three official numbers circulate and all three can be true at once: PKR 2,900/month or PKR 19,900/year on CapCut's website as shown in Pakistan, Rs 2,200/month in the Pakistan App Store, and US$19.99/month in the US. CapCut labels web prices \"for reference only\" — tax, offers and the final amount appear after sign-in, and prices vary by region, device and promotion. Check the exact route you will pay through, on the day you pay.",
+          "Pro includes 1,200 AI credits a month and 1 TB of cloud storage on the official plan table, plus premium templates and effects without watermark. New users get a 7-day free trial. Official billing still needs a card or app-store payment method that allows recurring charges; a failed renewal switches premium features off mid-project."
+        ]
+      },
+      {
+        "id": "store-quotes",
+        "heading": "Our dated store quotes",
+        "paragraphs": [
+          "The [CapCut plans in Pakistan](https://aitoolspk.tech/plans/capcut/) collection lists 27 rows, 22 approved. Start with [CapCut Pro Personal, 30 days, full warranty](https://aitoolspk.tech/tool/capcut-pro-personal-30-days-full-warranty-pk-2ce488e41b15/) at PKR 776 (quote 2026-12-22). A team slot on official mail is PKR 827/month, 6 months is PKR 5,488 and a 12-month team row is PKR 8,240 (quotes 2026-12-04).",
+          "Very cheap rows — PKR 14 for 7 days with no warranty, PKR 43-166 weekly rows — are short project access. They are honest value for exporting one video, and poor value as a monthly habit: four weekly renewals with gaps cost more in friction than one monthly row."
+        ],
+        "bullets": [
+          "Personal: Pro on an account arranged for you; confirm login method and whether projects sync to your devices.",
+          "Team slot: seat in a CapCut team; confirm your drafts are private and exportable when the term ends.",
+          "Weekly rows: check AI credit allowance — a cheap week with few credits may not finish an AI-heavy edit."
+        ]
+      },
+      {
+        "id": "credits",
+        "heading": "AI credits: the meter that decides value",
+        "paragraphs": [
+          "Official Pro includes 1,200 AI credits a month, spent on AI features such as generated effects, captions and enhancements. Template-and-cut editing barely touches credits; AI-heavy Shorts workflows burn them. Before buying any row, ask how many AI credits it actually carries — a store row without the official credit allowance is not the same Pro, whatever the label says.",
+          "If you mostly cut, caption and export, the free version plus a short Pro row for watermark-free export weeks may beat a year of Pro. If clients pay you for daily edits, the monthly personal row or official yearly billing is the calmer choice."
+        ]
+      },
+      {
+        "id": "payment",
+        "heading": "Paying from Pakistan without a card",
+        "paragraphs": [
+          "Payment on Ai Tools PK is by Easypaisa or JazzCash in rupees, confirmed on WhatsApp before you pay; Binance is available for international clients. You do not need an international card for a store quote, but you also do not get card chargeback protection, so get the exact plan, duration, access type and warranty in writing before sending money.",
+          "Confirm in writing: personal or team slot, AI credit allowance, start and end dates, and warranty remedy. Related reading: [Canva Pro price in Pakistan](https://aitoolspk.tech/blog/canva-pro-price-in-pakistan/) for design work alongside video."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why do I see PKR 2,900, Rs 2,200 and $19.99 for the same Pro?",
+        "answer": "Different storefronts: CapCut website pricing in Pakistan (PKR 2,900/month reference), Pakistan App Store (Rs 2,200/month) and US pricing (US$19.99/month). CapCut says final prices vary by region, device and promotion, so check your own checkout."
+      },
+      {
+        "question": "Is the PKR 776 store row the same as official Pro?",
+        "answer": "It is a 30-day personal Pro term with full seller warranty (quote 2026-12-22), not CapCut billing on your account. Confirm AI credits and login method before paying; official Pro carries 1,200 AI credits/month."
+      },
+      {
+        "question": "How many AI credits do I need?",
+        "answer": "Basic cutting and captions use few; AI effects and generation use many. Official Pro includes 1,200/month. Ask any seller row for its credit allowance in writing."
+      },
+      {
+        "question": "Is there a free trial?",
+        "answer": "CapCut lists a 7-day Pro trial for new users. It converts to paid billing unless cancelled, so set a reminder before day 7."
+      },
+      {
+        "question": "Can I pay with Easypaisa or JazzCash?",
+        "answer": "Yes, for store quotes: Easypaisa or JazzCash in rupees, confirmed on WhatsApp before payment. CapCut's own billing needs a card or app-store payment method."
+      },
+      {
+        "question": "Weekly row or monthly row?",
+        "answer": "Weekly rows (PKR 14-166) suit one project or one export. For regular posting, the PKR 776 monthly personal row avoids renewal gaps mid-series."
+      }
+    ],
+    "sources": [
+      {
+        "label": "CapCut: pricing",
+        "href": "https://www.capcut.com/pricing"
+      },
+      {
+        "label": "CapCut",
+        "href": "https://www.capcut.com/"
+      }
+    ]
+  },
+  {
+    "slug": "cursor-pro-price-in-pakistan",
+    "collection": "cursor",
+    "topic": "Coding",
+    "title": "Cursor price in Pakistan after the Grok rename",
+    "description": "Cursor is now Grok Build: new US$8-$200 tiers explained, legacy Pro US$20, dated PKR catalog quotes, and what our rows actually are.",
+    "published": "2026-12-27",
+    "checked": "2026-12-27",
+    "answer": "Cursor no longer exists under that name. On 30 November 2026 the Cursor editor was renamed Grok Build, and new subscriptions are sold through The X Subscription: Plus US$8/month, Premium US$30, Super US$100 and Ultra US$200, with a free tier; legacy Cursor Pro at US$20/month continues only for existing subscribers (pricing pages read in December 2026, checked 2026-12-27; [grok.com/pricing](https://grok.com/pricing)). Anyone still selling you \"Cursor Pro $20\" as a new signup is describing a plan that closed to new customers. On Ai Tools PK the standard row is different again: API access labelled Cursor Pro with 400 credits/day at PKR 4,250 for 1 month with full warranty (quote dated 2026-12-22) — that is metered API-style access, not a Grok Build subscription. This guide separates the three things so you know what a quote actually buys.",
+    "sections": [
+      {
+        "id": "rename",
+        "heading": "What changed: Cursor became Grok Build",
+        "paragraphs": [
+          "After SpaceX's acquisition of Cursor in August 2026, the product moved into The X Subscription in October and was renamed Grok Build on 30 November 2026; cursor.com/pricing now redirects to Grok pricing. Existing legacy Pro (US$20) and Pro+ subscribers keep their plans unless they switch, and switching is permanent. New customers choose Plus, Premium, Super or Ultra.",
+          "The tiers differ mainly by usage pool and features: Plus (US$8) is the base weekly pool on Grok Build's own models, without third-party models, cloud agents or Bugbot review. Premium (US$30) multiplies usage roughly 4x and adds cloud agents, automations, Bugbot and third-party models billed at API list price from prepaid credit. Super (US$100) and Ultra (US$200) raise the pool further. Usage is a metered pool, not unlimited requests — heavy agent days drain it."
+        ]
+      },
+      {
+        "id": "store-quotes",
+        "heading": "Our dated catalog quotes — read the labels",
+        "paragraphs": [
+          "The [Cursor plans in Pakistan](https://aitoolspk.tech/plans/cursor/) collection is small: 7 rows, 4 approved. The standard row, [API Cursor Pro 400 credits/day, 1 month, full warranty](https://aitoolspk.tech/tool/api-cursor-pro-400-credits-day-1-month-full-warranty-pk-731c38972576/) at PKR 4,250 (quote 2026-12-22), is API-credit access with a daily credit allowance. It can power coding workflows that accept API access, but it is not a Grok Build Plus/Premium subscription and does not include the editor subscription features.",
+          "Ultra rows are quoted at PKR 35,739 and PKR 38,678 for 1 month with 24-hour to 7-day warranty (quotes 2026-12-04), and a 12-month redeem row at PKR 41,635 carries no warranty promised on the page (quote 2026-12-22). Against official Ultra at US$200/month, ask exactly what account, tier name and usage pool any five-figure row delivers, and why its warranty is measured in hours."
+        ],
+        "bullets": [
+          "API-credit rows: metered credits per day; confirm which models, rate limits and tools the credits work in.",
+          "Ultra/redeem rows: confirm the plan name as it will appear in the account — Grok Build tier or legacy Cursor plan — before paying.",
+          "Warranty in hours on a monthly row means most of the term is unbacked; price that risk or walk away."
+        ]
+      },
+      {
+        "id": "which",
+        "heading": "Which route suits a developer in Pakistan?",
+        "paragraphs": [
+          "If you want the editor itself with cloud agents and review, official Premium at US$30/month on your own account is the honest comparison point, and Plus at US$8 is the cheap official entry if Grok-only models suit your stack. Both need a card that allows recurring international billing.",
+          "If you mainly need model access inside your own tooling, an API-credit row can be rational — provided the credits, models and daily cap match your usage. Do the arithmetic on credits per day against your real agent sessions; a daily cap you hit by noon is not a saving."
+        ]
+      },
+      {
+        "id": "payment",
+        "heading": "Paying from Pakistan without a card",
+        "paragraphs": [
+          "Payment on Ai Tools PK is by Easypaisa or JazzCash in rupees, confirmed on WhatsApp before you pay; Binance is available for international clients. You do not need an international card for a store quote, but you also do not get card chargeback protection, so get the exact plan, duration, access type and warranty in writing before sending money.",
+          "Confirm in writing: subscription or API credits, exact tier name, daily/monthly usage allowance, start and end dates, and warranty remedy. Related reading: [Claude Pro price in Pakistan](https://aitoolspk.tech/blog/claude-pro-price-in-pakistan/) — Claude Code is included with Claude Pro and is the main alternative many developers compare."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Can I still buy Cursor Pro for $20 as a new user?",
+        "answer": "No. Legacy Cursor Pro at US$20/month continues for existing subscribers only. New subscriptions are Grok Build tiers: Plus US$8, Premium US$30, Super US$100, Ultra US$200 a month (checked 2026-12-27)."
+      },
+      {
+        "question": "What is the PKR 4,250 row on Ai Tools PK?",
+        "answer": "API access labelled Cursor Pro with 400 credits/day for 1 month, full warranty, quote dated 2026-12-22. It is metered API-style access, not a Grok Build subscription with editor features."
+      },
+      {
+        "question": "Is usage unlimited on any tier?",
+        "answer": "No. Grok Build tiers carry a usage pool (Plus base, Premium about 4x, Super about 15x, Ultra about 50x), and third-party models on Premium and above bill at API list price from prepaid credit."
+      },
+      {
+        "question": "Why are Ultra rows PKR 35,739+ with tiny warranty?",
+        "answer": "Those quotes (2026-12-04) pair a high tier name with 24-hour to 7-day warranty. Ask what account and tier you actually receive; official Ultra is US$200/month on your own account."
+      },
+      {
+        "question": "Can I pay with Easypaisa or JazzCash?",
+        "answer": "Yes, for store quotes: Easypaisa or JazzCash in rupees, confirmed on WhatsApp before payment. Official Grok Build billing needs a card."
+      },
+      {
+        "question": "Plus at $8 or the API-credit row?",
+        "answer": "Plus is the real editor subscription on Grok models only. The API row suits your own tooling if 400 credits/day matches your usage. They solve different problems; do not compare them on price alone."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Grok pricing (formerly Cursor)",
+        "href": "https://grok.com/pricing"
+      },
+      {
+        "label": "Grok Build",
+        "href": "https://grok.com/"
       }
     ]
   }

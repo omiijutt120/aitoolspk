@@ -13,6 +13,8 @@ import { heroSkus, heroPrice } from '@/lib/hero-skus';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
 import { blogPosts } from '@/lib/blog';
 import { freeTools } from '@/lib/free-tools';
+import { guides } from '@/lib/guides';
+import { PRIORITY_COLLECTIONS } from '@/lib/indexable-allowlist.mjs';
 import type { Metadata } from 'next';
 import { metadata as makeMetadata, origin } from '@/lib/seo';
 
@@ -21,8 +23,8 @@ const approvedCount = products.filter(
 ).length;
 
 export const metadata: Metadata = {
-  ...makeMetadata('Ai Tools PK: AI tools and subscriptions in Pakistan', `AI subscriptions in Pakistan with clear PKR prices — ChatGPT Plus, Canva Pro, Netflix and ${approvedCount} approved plans. Pay via Easypaisa/JazzCash, no card needed.`, '/'),
-  title: { absolute: 'Ai Tools PK: AI tools and subscriptions in Pakistan' },
+  ...makeMetadata('AI Subscriptions in Pakistan — Easypaisa/JazzCash', 'ChatGPT Plus, Canva Pro, Netflix, Cursor and more AI subscriptions in Pakistan with clear PKR prices. Pay via Easypaisa or JazzCash — no card needed.', '/'),
+  title: { absolute: 'AI Subscriptions in Pakistan — Easypaisa/JazzCash | Ai Tools PK' },
   alternates: { canonical: `${origin}/`, types: { 'text/plain': `${origin}/llms.txt` } },
 };
 
@@ -32,7 +34,8 @@ const money = (value: number) => new Intl.NumberFormat('en-PK', { maximumFractio
 export default function Home() {
   const picks = featured.slice(0, 6);
   const selected = homeCollections(products);
-  const collectionCount = groupCollections(products).length;
+  const allCollections = groupCollections(products);
+  const collectionCount = allCollections.length;
   return (
     <div className="reference-home">
       <section className="reference-hero">
@@ -108,6 +111,42 @@ export default function Home() {
           </tbody>
         </table>
         </div>
+      </section>
+
+      <section className="reference-products" aria-labelledby="priority-collections-heading">
+        <div className="reference-section-heading">
+          <div><span className="reference-overline">✦ MOST SEARCHED IN PAKISTAN</span><h2 id="priority-collections-heading">Popular subscriptions, priced in PKR</h2><p>ChatGPT, Gemini, Claude, Canva, CapCut, Cursor, Lovable, Netflix, ElevenLabs, Perplexity, Figma and Adobe — one clear price each, pay via Easypaisa or JazzCash.</p></div>
+          <Link className="reference-view-all" href="/price-index/">Full price index <ArrowRight size={16}/></Link>
+        </div>
+        <nav aria-label="Popular subscription collections">
+          <ul className="flex flex-wrap gap-x-6">
+            {PRIORITY_COLLECTIONS.map((slug) => {
+              const collection = allCollections.find((c) => c.slug === slug);
+              if (!collection) return null;
+              return (
+                <li key={slug}>
+                  <Link href={`/plans/${slug}/`} prefetch={false} className="text-link">
+                    {collection.brand} price in Pakistan
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <nav aria-label="Buying guides" className="mt-6">
+          <p>Before you pay, read the buying guides:</p>
+          <ul className="flex flex-wrap gap-x-6">
+            {guides.slice(0, 6).map((guide) => (
+              <li key={guide.slug}>
+                <Link href={`/guides/${guide.slug}/`} prefetch={false} className="text-link">
+                  {guide.title}
+                </Link>
+              </li>
+            ))}
+            <li><Link href="/guides/" prefetch={false} className="text-link">All buying guides</Link></li>
+            <li><Link href="/blog/" prefetch={false} className="text-link">Blog &amp; product guides</Link></li>
+          </ul>
+        </nav>
       </section>
 
       <section className="reference-benefits">

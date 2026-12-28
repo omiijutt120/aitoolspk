@@ -1,4 +1,5 @@
 import type { Product } from './types';
+import { isHeroProduct } from './indexable-allowlist.mjs';
 
 /**
  * A product detail page is served `noindex` until its seller terms clear
@@ -15,5 +16,11 @@ import type { Product } from './types';
  * gate to use here. Deliberately dependency-free: this runs inside client
  * components, and seo-publication.mjs pulls in node:crypto.
  */
+/*
+ * Indexable-set shrink (2026-12-27): only hero variants are indexable, so
+ * only hero links are followed. Buyer plan-table links to non-hero
+ * variants stay clickable but nofollow, keeping crawl equity on the
+ * ~150-250 pages Google is being asked to index.
+ */
 export const productLinkRel = (product: Product) =>
-  product.approval === 'approved' ? undefined : 'nofollow';
+  isHeroProduct(product) ? undefined : 'nofollow';

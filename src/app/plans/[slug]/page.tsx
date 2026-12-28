@@ -32,6 +32,11 @@ import { PAGE_SIZE } from '@/lib/pagination';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
 import { blogPostsForCollection } from '@/lib/blog';
 import { heroPrice } from '@/lib/hero-skus';
+import {
+  HEROES_BY_COLLECTION,
+  NOINDEX_COLLECTIONS,
+} from '@/lib/indexable-allowlist.mjs';
+import { productLinkRel } from '@/lib/product-link';
 
 const collections = groupCollections(products);
 export const dynamicParams = false;
@@ -169,7 +174,7 @@ export async function generateMetadata({
    * 2026-12-23). It also leaves the sitemap (src/app/sitemap.ts).
    */
   const collectionRobots =
-    collection.approvedCount === 0
+    collection.approvedCount === 0 || NOINDEX_COLLECTIONS.includes(slug)
       ? { index: false, follow: true }
       : pageRobots(page);
   const override = page === 1 ? collectionSeoOverrides[slug] : undefined;
@@ -716,6 +721,37 @@ export default async function PlansPage({
           </p>
         </section>
       )}
+      {page === 1 &&
+        (() => {
+          const heroIds = new Set(HEROES_BY_COLLECTION[slug] ?? []);
+          const heroPlans = plans.filter((plan) => heroIds.has(plan.id));
+          if (!heroPlans.length) return null;
+          return (
+            <section className="page-intro" aria-labelledby="hero-plans">
+              <h2 id="hero-plans">Most buyable {c.brand} plans</h2>
+              <p>
+                The standard {c.brand} options most buyers compare first,
+                with exact duration, warranty and dated seller quote. Every
+                other variant stays in the full list below.
+              </p>
+              <ul>
+                {heroPlans.map((plan) => (
+                  <li key={plan.id}>
+                    <Link
+                      href={`/tool/${plan.slug}/`}
+                      prefetch={false}
+                      rel={productLinkRel(plan)}
+                    >
+                      {plan.name}
+                    </Link>{' '}
+                    — {money(plan.price)} · {plan.duration} · {plan.warranty}{' '}
+                    · quote dated {plan.date}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })()}
       <Catalog collection={slug} initialPage={page} />
       <PlanComparison plans={pagePlans} brand={c.brand} page={page} />
       {page === 1 && <CollectionGuide slug={slug} plans={plans} />}

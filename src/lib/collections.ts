@@ -3,6 +3,7 @@ import { homeSelection, orderCatalog } from './catalog-order';
 import { brandDisplayName, collectionSlug } from './catalog-identity.mjs';
 import { durationBand } from './duration-band';
 import { heroSkus, type HeroSku } from './hero-skus';
+import { NOINDEX_COLLECTIONS } from './indexable-allowlist.mjs';
 export { collectionSlug } from './catalog-identity.mjs';
 
 /** Cheapest and middle listed quote inside one normalized duration band. */
@@ -347,7 +348,10 @@ function sameFamily(a: Product, b: Product): boolean {
 
 export function homeCollections(input: Product[]): PlanCollection[] {
   const featured = new Set(homeSelection(input).map(collectionSlug));
-  return groupCollections(input).filter((g) => featured.has(g.slug) || g.isApi);
+  return groupCollections(input).filter(
+    (g) =>
+      (featured.has(g.slug) || g.isApi) && !NOINDEX_COLLECTIONS.includes(g.slug)
+  );
 }
 
 /**
@@ -377,7 +381,12 @@ export function relatedCollections(
 ): RelatedCollection[] {
   const self = all.find((c) => c.slug === slug);
   if (!self) return [];
-  const others = all.filter((c) => c.slug !== slug);
+  const others = all.filter(
+    (c) =>
+      c.slug !== slug &&
+      c.approvedCount > 0 &&
+      !NOINDEX_COLLECTIONS.includes(c.slug)
+  );
 
   // Log ratio so a PKR 400 collection is not "close" to a PKR 40,000 one.
   const distance = (c: PlanCollection) =>

@@ -1,10 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { origin } from '@/lib/seo';
 import { categories } from '@/lib/categories';
 import { products } from '@/lib/catalog';
-import { groupCollections } from '@/lib/collections';
+import { collectionSlug, groupCollections } from '@/lib/collections';
 import { guides } from '@/lib/guides';
 import { productPublication } from '@/lib/seo-editorial';
 import { collectionGuides } from '@/lib/collection-guides';
@@ -12,6 +10,8 @@ import collectionModified from '../../data/seo/collection-modified.json';
 import { blogDirectoryPaths, blogPosts, blogReviewed } from '@/lib/blog';
 import { freeTools } from '@/lib/free-tools';
 import { latest, modified } from '@/lib/content-freshness';
+import { NOINDEX_COLLECTIONS } from '@/lib/indexable-allowlist.mjs';
+import editorial from '../../data/seo/editorial.json';
 
 export const dynamic = 'force-static';
 
@@ -59,27 +59,6 @@ const staticRoutes: { path: string; sources: string[] }[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // A product page renders its catalog row, its own FAQ/keywords shard, the
-  // editorial decision that makes it indexable, and the shared product
-  // template — so its lastmod is the newest commit across exactly those
-  // sources. Previously every product claimed the catalog date (2026-12-04)
-  // even after the Dec 9 FAQ deploy changed all 717 pages, giving Google no
-  // recrawl signal. The shard lookup reads the shard files themselves (not
-  // the manifests' id ranges), so a future re-shard cannot silently
-  // misattribute a product.
-  const faqShard = shardFileByProduct('data/seo/product-faqs');
-  const keywordShard = shardFileByProduct('data/seo/product-keywords');
-  const productSources = (p: (typeof products)[number]): string[] =>
-    [
-      'data/catalog.json',
-      'data/seo/editorial.json',
-      faqShard.get(p.id),
-      keywordShard.get(p.id),
-      'src/app/tool/[slug]/page.tsx',
-      'src/lib/seo-publication.mjs',
-      'src/lib/product-keywords-faq.ts',
-      'src/lib/author.ts',
-    ].filter((source): source is string => Boolean(source));
   return [
     // Later listing pages are noindex, follow (see pageRobots), so they do
     // not belong in the sitemap either — only /blog/ itself is listed here.
@@ -129,28 +108,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Collections with no approved product are noindex (see plans page),
     // so they stay out of the sitemap until a product clears review.
     ...groupCollections(products)
-      .filter((c) => c.approvedCount > 0)
+      .filter(
+        (c) => c.approvedCount > 0 && !NOINDEX_COLLECTIONS.includes(c.slug)
+      )
       .map((c) => {
-      // A band renders the per-duration answer table and rewrites the
-      // description, so only those collections can claim the template's commit
-      // date. Collections without a band render the same HTML as before and
-      // must not look freshly edited.
-      const bandTemplate =
-        c.bands.month || c.bands.year
-          ? modified(
-              'src/app/plans/[slug]/page.tsx',
-              'src/components/collection-cost-answer.tsx',
-              'src/lib/collections.ts',
-              'src/lib/duration-band.ts'
-            )
-          : undefined;
       return {
         url: `${origin}/plans/${c.slug}/`,
         lastModified: latest(
           '2026-10-24',
           collectionGuides[c.slug]?.checked,
           (collectionModified as Record<string, string>)[c.slug],
-          bandTemplate
+          // Newest seller quote in the collection: the page's prices are
+          // its content, so its lastmod follows the quote, not a bulk
+          // catalog commit that touched every collection at once.
+          products
+            .filter((p) => collectionSlug(p) === c.slug)
+            .reduce((newest, p) => (p.date > newest ? p.date : newest), '')
         ),
       };
     }),
@@ -158,21 +131,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((p) => productPublication(p).sitemapEligible)
       .map((p) => ({
         url: `${origin}/tool/${p.slug}/`,
-        lastModified: modified(...productSources(p)),
+        // Honest per-page lastmod (2026-12-27 shrink): the quote date and
+        // editorial review date are when this page's facts last changed.
+        // The old source-commit date stamped 846/905 URLs with one bulk
+        // date, which teaches Google to ignore lastmod entirely.
+        lastModified: latest(
+          p.date,
+          (editorial as Record<string, { reviewedAt?: string }>)[p.id]
+            ?.reviewedAt
+        ),
       })),
   ];
 }
 
-/** Which shard file holds a product's keywords/FAQs, keyed by product id. */
-function shardFileByProduct(dir: string): Map<string, string> {
-  const byProduct = new Map<string, string>();
-  for (const file of readdirSync(join(process.cwd(), dir))) {
-    if (!file.startsWith('part-') || !file.endsWith('.json')) continue;
-    const data = JSON.parse(readFileSync(join(process.cwd(), dir, file), 'utf8')) as {
-      products?: Record<string, unknown>;
-    };
-    for (const id of Object.keys(data.products ?? {}))
-      byProduct.set(id, `${dir}/${file}`);
-  }
-  return byProduct;
-}

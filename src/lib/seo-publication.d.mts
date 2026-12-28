@@ -26,7 +26,10 @@ export function contentFingerprint(product: Product): string;
 export function publicationDecision(
   product: Product,
   review?: EditorialReview,
-  now?: Date
+  now?: Date,
+  options?: {
+    heroAllowlist?: ((product: Product) => boolean) | null;
+  }
 ): PublicationDecision;
 export function productDisplayH1(product: Product, allProducts?: Product[]): string;
 export function productSearchCopy(

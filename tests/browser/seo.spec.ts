@@ -119,7 +119,7 @@ test('the homepage title starts with its distinct site name', async ({
   expect(response.status()).toBe(200);
   const title =
     (await response.text()).match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
-  expect(title).toBe('Ai Tools PK: AI tools and subscriptions in Pakistan');
+  expect(title).toBe('AI Subscriptions in Pakistan — Easypaisa/JazzCash | Ai Tools PK');
 });
 
 test('ordering instructions introduce an H2 before step H3s', async ({

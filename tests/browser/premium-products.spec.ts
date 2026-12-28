@@ -5,6 +5,7 @@ import type { Product } from '../../src/lib/types';
 import { isStale } from '../../src/lib/commerce.mjs';
 import { displayName } from '../../src/lib/product-name';
 import { productDisplayH1 } from '../../src/lib/seo-publication.mjs';
+import { isHeroProduct } from '../../src/lib/indexable-allowlist.mjs';
 
 const added = (catalog as Product[]).filter(
   (p) => p.sourceType === 'seller-listed'
@@ -53,7 +54,7 @@ test('all six new offers retain exact prices, honest eligibility, canonical, war
       'href',
       `https://aitoolspk.tech/tool/${p.slug}/`
     );
-    if (p.approval === 'approved')
+    if (p.approval === 'approved' && isHeroProduct(p))
       await expect(page.locator('meta[name=robots]')).not.toHaveAttribute(
         'content',
         /noindex/
@@ -66,7 +67,7 @@ test('all six new offers retain exact prices, honest eligibility, canonical, war
     titles.add(await page.title());
     expect(
       sitemap.includes(`<loc>https://aitoolspk.tech/tool/${p.slug}/</loc>`)
-    ).toBe(p.approval === 'approved');
+    ).toBe(p.approval === 'approved' && isHeroProduct(p));
     expect(
       await page
         .locator('.detail-art img')

@@ -34,155 +34,190 @@ export const INDEXABLE_ROUTE_PATTERNS = [
 ];
 
 export const HEROES_BY_COLLECTION = {
-  "chatgpt": [
-    "PK-048ECED3CEFB",
-    "PK-92F1D815A2F1"
+  "claude": [
+    "PK-2A48E5916DDE",
+    "PK-0035DA704E8B"
   ],
   "gemini": [
-    "PK-1C4151BB27E1",
-    "PK-484B3A4E1173"
+    "PK-20E4901B83EC",
+    "PK-8F188B26F1CE"
   ],
-  "claude": [
-    "PK-3A0929C1A780",
-    "PK-9B2FFBE4D6BE"
-  ],
-  "canva": [
-    "PK-65B9D4D71838",
-    "PK-6F7078522DB6"
-  ],
-  "capcut": [
-    "PK-2CE488E41B15",
-    "PK-6DB626A69807"
-  ],
-  "cursor": [
-    "PK-731C38972576"
-  ],
-  "lovable": [
-    "PK-92704077EBC6",
-    "PK-0125459583A6"
-  ],
-  "netflix": [
-    "PK-7DC1DE731A50",
-    "PK-488F148B6F53"
-  ],
-  "elevenlabs": [
-    "PK-82DA716505A2",
-    "PK-1EEA9DDDF163"
-  ],
-  "perplexity": [
-    "PK-67691D054DA0"
-  ],
-  "figma": [
-    "PK-95AF80037530"
-  ],
-  "adobe": [
-    "PK-7AF662A95EA8",
-    "PK-83339F3041B2"
-  ],
-  "tradingview": [
-    "PK-78E71486CF56"
-  ],
-  "api": [
-    "PK-88F2F8B45B27"
-  ],
-  "microsoft": [
-    "PK-CD1374BF9B37"
-  ],
-  "kling": [
-    "PK-21D54D4E33C2"
+  "deepseek": [
+    "PK-0AF134169DD9",
+    "PK-1214B0163165"
   ],
   "grok": [
-    "PK-E441F629EA4B"
+    "PK-717EBB2A905E",
+    "PK-1BE504369B61"
   ],
-  "higgfield": [
-    "PK-775843E074BC"
+  "vpn": [
+    "PK-BEEDA9997FA3",
+    "PK-91EEFE76403C"
   ],
-  "youtube": [
-    "PK-972FF8C81947"
+  "kling": [
+    "PK-825E63AD2D98",
+    "PK-F5ACB67A9DEE"
+  ],
+  "chatgpt": [
+    "PK-775E589017C9",
+    "PK-21DC3E653292"
+  ],
+  "capcut": [
+    "PK-E64AA3BF20F9",
+    "PK-9ED74C1A5961"
+  ],
+  "microsoft": [
+    "PK-B9636A6A1CE6",
+    "PK-206F182B00BB"
+  ],
+  "muse-ai": [
+    "PK-E85BA80484BD",
+    "PK-B914EA28AFFF"
+  ],
+  "cursor": [
+    "PK-1D4925FEC731",
+    "PK-62623C2DDFD1"
+  ],
+  "adobe": [
+    "PK-9A8AD6695D92",
+    "PK-3917C65C6816"
+  ],
+  "elevenlabs": [
+    "PK-2109F86984A3",
+    "PK-EAD765AD7AD0"
+  ],
+  "canva": [
+    "PK-DBFBBBD26474",
+    "PK-16F49CF35F1D"
   ],
   "notion": [
-    "PK-D0B51958B516"
-  ],
-  "digital-tools": [
-    "PK-B4C4014838C4"
-  ],
-  "duolingo": [
-    "PK-B7B412C67D9C"
-  ],
-  "gamma": [
-    "PK-FA9E5903C656"
-  ],
-  "meitu": [
-    "PK-B5C9F7A51897"
-  ],
-  "icloud": [
-    "PK-C54A1774BAF9"
-  ],
-  "express": [
-    "PK-7457188E73F0"
-  ],
-  "nordvpn": [
-    "PK-F812FF882715"
-  ],
-  "minimax": [
-    "PK-5D790ACDE957"
-  ],
-  "vieon": [
-    "PK-120ED124EC86"
-  ],
-  "suno": [
-    "PK-301018B4B2D4"
-  ],
-  "autodesk": [
-    "PK-C5247FBC65FA"
-  ],
-  "gpm-login": [
-    "PK-CCE438301035"
-  ],
-  "zoom": [
-    "PK-8D66B9BEF0BF"
-  ],
-  "fpt-play": [
-    "PK-4C1924A1CDF3"
-  ],
-  "heygen": [
-    "PK-159A56C0E0CA"
-  ],
-  "hma-vpn": [
-    "PK-533FEA0E2F07"
-  ],
-  "xingtu": [
-    "PK-490EBAEC67A8"
-  ],
-  "spotify": [
-    "PK-215D36D4E4A5"
-  ],
-  "discord": [
-    "PK-B0C71A2A1197"
-  ],
-  "kahoot": [
-    "PK-E4E5B777B3FB"
-  ],
-  "surfshark": [
-    "PK-54049A22FFC4"
-  ],
-  "tv360": [
-    "PK-D66C1F6AFB85"
-  ],
-  "wink": [
-    "PK-186232171237"
-  ],
-  "kaspersky": [
-    "PK-C23FDBC042F9"
-  ],
-  "galaxy-play": [
-    "PK-3B2C54292879"
-  ],
-  "brain-fm": [
-    "PK-2930E1685BD4"
+    "PK-19DE51BA731B",
+    "PK-2150EEDBDD0F"
   ],
   "runway": [
-    "PK-783FCEF920A5"
+    "PK-5FF3EFE69D22",
+    "PK-0907FA88BAD5"
+  ],
+  "gamma": [
+    "PK-EC2DF760D0BA",
+    "PK-40FF6B0A5A42"
+  ],
+  "spotify": [
+    "PK-BBADD319A987",
+    "PK-6088452F1D1D"
+  ],
+  "lovable": [
+    "PK-9F5B87997C56",
+    "PK-D26FB1E5E17C"
+  ],
+  "manus": [
+    "PK-0AD266FFB0DF",
+    "PK-E08D2CBAA435"
+  ],
+  "netflix": [
+    "PK-06090D779AD9"
+  ],
+  "zoom": [
+    "PK-79588862DEFA"
+  ],
+  "suno": [
+    "PK-F319F3181DF7"
+  ],
+  "figma": [
+    "PK-28A34418984F"
+  ],
+  "seedance-ai": [
+    "PK-B491223B3F35"
+  ],
+  "youtube": [
+    "PK-0DDE67135A33"
+  ],
+  "linkedin": [
+    "PK-FB3B7EC59033"
+  ],
+  "minimax": [
+    "PK-BFC2AE5CC351"
+  ],
+  "fpt-play": [
+    "PK-C362127438A8"
+  ],
+  "grammarly": [
+    "PK-00E4571A1473"
+  ],
+  "meitu-svip": [
+    "PK-0596D49C5EFB"
+  ],
+  "freepik": [
+    "PK-4FC5CE2ED148"
+  ],
+  "duolingo": [
+    "PK-6AE629B91FDC"
+  ],
+  "replit": [
+    "PK-AC74FE4C7A06"
+  ],
+  "discord": [
+    "PK-810E1DAFCC8C"
+  ],
+  "dreamina-advanced": [
+    "PK-A03329C62BE2"
+  ],
+  "coursera": [
+    "PK-A45106D12EBC"
+  ],
+  "amazon-prime": [
+    "PK-4FD66C4A0502"
+  ],
+  "autodesk": [
+    "PK-6F3F48759B2B"
+  ],
+  "galaxy-play": [
+    "PK-CB8F38F5E3D8"
+  ],
+  "picsart-pro": [
+    "PK-68A7FD620B9B"
+  ],
+  "quizlet-plus": [
+    "PK-A3BE6E686B93"
+  ],
+  "api-qwen": [
+    "PK-EF8FA082FE4C"
+  ],
+  "udemy-personal": [
+    "PK-D291A2943DD7"
+  ],
+  "windows": [
+    "PK-06BD69D4DC2F"
+  ],
+  "meshy-ai": [
+    "PK-866B8EAAA2CF"
+  ],
+  "heygen": [
+    "PK-F66D53DB81D4"
+  ],
+  "wispr-flow": [
+    "PK-BD272323ABEB"
+  ],
+  "genspark": [
+    "PK-CDA091885A08"
+  ],
+  "venice-ai": [
+    "PK-F56FB6AC1177"
+  ],
+  "telegram-pretium": [
+    "PK-4FDE66676133"
+  ],
+  "tiktok-vn": [
+    "PK-2E38731A653A"
+  ],
+  "gamma-plus": [
+    "PK-84FE6E42B791"
+  ],
+  "official-gpm": [
+    "PK-96C2F79CDEC3"
+  ],
+  "official-key": [
+    "PK-03775FDED071"
   ]
 };
 

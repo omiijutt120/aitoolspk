@@ -716,7 +716,45 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     sources: [{ label: 'Cursor', href: 'https://cursor.com/' }],
     checked: '2026-12-29',
   },
+  higgsfield: {
+    heading: 'Compare Higgsfield credits, not just the plan name',
+    intro:
+      'Higgsfield listings here mix very different things under one brand: short Genjutsu/Isekai video packages, fixed credit bundles (60 to 9K credits), and Plus/Pro/Ultra terms from a few days to 12 months. A credit count is not a number of finished videos — cost per generation depends on the model, duration and resolution — so compare the exact allowance, not the headline label.',
+    choose: [
+      'State what you will generate (model, clip length, resolution, how many videos) and confirm the credits that work actually consumes before choosing a bundle.',
+      'Separate a fixed credit pack from a time-based plan: credits can run out long before a 1-month term ends, and a 2-day Ultra term is not a monthly plan at a discount.',
+      'Check the warranty on the exact row — several Higgsfield listings state only 24–48 hours — and get the access method and expiry in writing on WhatsApp.',
+    ],
+    questions: [
+      {
+        question: 'How many videos do 60 Higgsfield credits make?',
+        answer:
+          'It depends on the model, duration and resolution you generate at; the listing title alone does not establish a video count. Ask the seller to confirm the credit cost per generation for your intended settings, or start with a small bundle and measure your own usage before buying a larger one.',
+      },
+      {
+        question: 'Is a Higgsfield Ultra listing the same as an official Ultra subscription?',
+        answer:
+          'Not necessarily. These are dated seller quotes with their own durations and warranty labels, including very short terms. Confirm who controls the account, the exact term and what the warranty covers before paying via Easypaisa, JazzCash or Binance.',
+      },
+      {
+        question: 'Higgsfield ka plan lene se pehle kya confirm karna chahiye?',
+        answer:
+          'Exact product ID, credits ya term, model aur resolution par credit kharch, access ka tareeqa, expiry aur warranty likhwa kar confirm karein. Sirf “Ultra” ya “unlimited” label par bharosa na karein, aur password ya OTP share na karein.',
+      },
+    ],
+    related: [
+      { label: 'Kling credit plans', href: '/plans/kling/' },
+      { label: 'Runway plans', href: '/plans/runway/' },
+      {
+        label: 'Compare video and audio AI credits',
+        href: '/guides/compare-video-audio-ai-credits/',
+      },
+    ],
+    sources: [{ label: 'Higgsfield', href: 'https://higgsfield.ai/' }],
+    checked: '2026-12-30',
+  },
 };
+
 
 /*
  * Hand-written guides win over the imported JSON ones. The two sets overlap on

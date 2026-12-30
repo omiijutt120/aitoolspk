@@ -12,7 +12,12 @@
           "You can compare listed PKR prices and send AiToolsPk a WhatsApp enquiry without entering card details on this website. The site has no checkout or payment gateway. That does not mean any particular local transfer service is accepted: ask which payment methods are currently available before sending money.",
           "If you subscribe directly with a vendor instead, its supported countries, payment methods, taxes and renewal conditions apply. A vendor subscription and a seller-supplied package can have different terms; compare the exact entitlement rather than assuming the two offers are identical."
         ],
-        "links": [{ "label": "How ordering works", "href": "/how-to-order/" }]
+        "links": [
+          {
+            "label": "How ordering works",
+            "href": "/how-to-order/"
+          }
+        ]
       },
       {
         "heading": "Request one complete written quote",
@@ -22,7 +27,12 @@
           "Ask when access starts, what delivery requires and which usage limits apply.",
           "Agree the seller warranty and refund conditions before payment."
         ],
-        "links": [{ "label": "Compare listed plans", "href": "/tools/" }]
+        "links": [
+          {
+            "label": "Compare listed plans",
+            "href": "/tools/"
+          }
+        ]
       },
       {
         "heading": "Keep a useful order record",
@@ -31,15 +41,30 @@
           "Do not enter payment credentials into a support chat or send account passwords, recovery codes, browser cookies or two-factor codes. Ask for a legitimate delivery method that does not require those secrets."
         ],
         "links": [
-          { "label": "Contact by WhatsApp", "href": "/contact/" },
-          { "label": "Refund policy", "href": "/refund-policy/" }
+          {
+            "label": "Contact by WhatsApp",
+            "href": "/contact/"
+          },
+          {
+            "label": "Refund policy",
+            "href": "/refund-policy/"
+          }
         ]
       }
     ],
     "sources": [
-      { "label": "AiToolsPk ordering process", "href": "/how-to-order/" },
-      { "label": "AiToolsPk terms", "href": "/terms/" },
-      { "label": "AiToolsPk refund policy", "href": "/refund-policy/" }
+      {
+        "label": "AiToolsPk ordering process",
+        "href": "/how-to-order/"
+      },
+      {
+        "label": "AiToolsPk terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "AiToolsPk refund policy",
+        "href": "/refund-policy/"
+      }
     ]
   },
   {
@@ -60,8 +85,14 @@
             "label": "ChatGPT plans and PKR prices",
             "href": "/plans/chatgpt/"
           },
-          { "label": "Claude plans and PKR prices", "href": "/plans/claude/" },
-          { "label": "Gemini plans and PKR prices", "href": "/plans/gemini/" }
+          {
+            "label": "Claude plans and PKR prices",
+            "href": "/plans/claude/"
+          },
+          {
+            "label": "Gemini plans and PKR prices",
+            "href": "/plans/gemini/"
+          }
         ]
       },
       {
@@ -117,7 +148,10 @@
           "Canva for Education has eligibility requirements. Do not buy on the assumption that an Education-labelled offer is interchangeable with a personal commercial subscription or that any buyer qualifies. Do not submit false academic details to obtain access."
         ],
         "links": [
-          { "label": "Canva plans and PKR prices", "href": "/plans/canva/" }
+          {
+            "label": "Canva plans and PKR prices",
+            "href": "/plans/canva/"
+          }
         ]
       },
       {
@@ -141,7 +175,10 @@
             "label": "Creative project licensing checklist",
             "href": "/guides/creative-tool-licenses-client-work/"
           },
-          { "label": "Ask AiToolsPk about a package", "href": "/contact/" }
+          {
+            "label": "Ask AiToolsPk about a package",
+            "href": "/contact/"
+          }
         ]
       }
     ],
@@ -154,7 +191,10 @@
         "label": "Canva licensing explanation",
         "href": "https://www.canva.com/licensing-explained/"
       },
-      { "label": "AiToolsPk ordering terms", "href": "/terms/" }
+      {
+        "label": "AiToolsPk ordering terms",
+        "href": "/terms/"
+      }
     ]
   },
   {
@@ -194,8 +234,14 @@
           "If an issue occurs, use the existing WhatsApp contact and provide the product ID, agreed terms and a description of the failure. Do not send passwords, recovery codes or session cookies. The refund policy and the specific agreed terms determine the next step; this guide does not promise a remedy for every case."
         ],
         "links": [
-          { "label": "Refund policy", "href": "/refund-policy/" },
-          { "label": "Contact AiToolsPk", "href": "/contact/" }
+          {
+            "label": "Refund policy",
+            "href": "/refund-policy/"
+          },
+          {
+            "label": "Contact AiToolsPk",
+            "href": "/contact/"
+          }
         ]
       }
     ],
@@ -204,7 +250,10 @@
         "label": "AiToolsPk seller warranty terms",
         "href": "/terms/#seller-warranty"
       },
-      { "label": "AiToolsPk refund policy", "href": "/refund-policy/" }
+      {
+        "label": "AiToolsPk refund policy",
+        "href": "/refund-policy/"
+      }
     ]
   },
   {
@@ -220,7 +269,12 @@
           "A label is a starting point for a question, not proof of ownership or authorization. Private can describe different arrangements; shared can describe different permissions. Ask what will be delivered, who controls it, and whether that delivery is permitted under the provider's terms.",
           "An individual subscription, an authorised team invitation and a software license are different products. Do not compare their prices as though their controls, privacy and rights are identical. If the listing does not specify access, resolve it before payment."
         ],
-        "links": [{ "label": "Compare exact packages", "href": "/tools/" }]
+        "links": [
+          {
+            "label": "Compare exact packages",
+            "href": "/tools/"
+          }
+        ]
       },
       {
         "heading": "Use this workspace checklist",
@@ -239,14 +293,26 @@
           "Avoid testing a new arrangement with confidential information. Check the provider's current data handling terms and your workspace settings first. A seller warranty does not replace an access-control review or guarantee confidentiality."
         ],
         "links": [
-          { "label": "Privacy policy", "href": "/privacy-policy/" },
-          { "label": "Ordering checklist", "href": "/how-to-order/" }
+          {
+            "label": "Privacy policy",
+            "href": "/privacy-policy/"
+          },
+          {
+            "label": "Ordering checklist",
+            "href": "/how-to-order/"
+          }
         ]
       }
     ],
     "sources": [
-      { "label": "AiToolsPk privacy policy", "href": "/privacy-policy/" },
-      { "label": "AiToolsPk access and warranty terms", "href": "/terms/" }
+      {
+        "label": "AiToolsPk privacy policy",
+        "href": "/privacy-policy/"
+      },
+      {
+        "label": "AiToolsPk access and warranty terms",
+        "href": "/terms/"
+      }
     ]
   },
   {
@@ -263,7 +329,10 @@
           "An app subscription is usually chosen for work inside an interface, while an API package needs a defined developer integration and usage model. Confirm the endpoint operator, included models, restrictions and legitimate provisioning before choosing either."
         ],
         "links": [
-          { "label": "All API plans", "href": "/plans/api/" },
+          {
+            "label": "All API plans",
+            "href": "/plans/api/"
+          },
           {
             "label": "Compare AI chat subscriptions",
             "href": "/category/ai-chat/"
@@ -299,8 +368,14 @@
         "label": "OpenAI: ChatGPT Plus and separate API billing",
         "href": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
       },
-      { "label": "AiToolsPk API buying guidance", "href": "/plans/api/" },
-      { "label": "AiToolsPk privacy policy", "href": "/privacy-policy/" }
+      {
+        "label": "AiToolsPk API buying guidance",
+        "href": "/plans/api/"
+      },
+      {
+        "label": "AiToolsPk privacy policy",
+        "href": "/privacy-policy/"
+      }
     ]
   },
   {
@@ -317,7 +392,10 @@
           "This is a practical recordkeeping checklist, not a license grant or legal clearance. If the relevant terms are unclear, ask the rights holder before delivering a client project."
         ],
         "links": [
-          { "label": "Design tool collections", "href": "/category/design/" },
+          {
+            "label": "Design tool collections",
+            "href": "/category/design/"
+          },
           {
             "label": "Creative resources",
             "href": "/category/design/"
@@ -342,8 +420,8 @@
         ],
         "links": [
           {
-            "label": "Envato plans and package notes",
-            "href": "/plans/envato/"
+            "label": "Freepik plans",
+            "href": "/plans/freepik/"
           },
           {
             "label": "Canva eligibility checklist",
@@ -357,7 +435,10 @@
         "label": "Envato Elements license",
         "href": "https://help.elements.envato.com/hc/en-us/articles/360000628966-Envato-Elements-License"
       },
-      { "label": "AiToolsPk license and warranty terms", "href": "/terms/" }
+      {
+        "label": "AiToolsPk license and warranty terms",
+        "href": "/terms/"
+      }
     ]
   },
   {
@@ -378,7 +459,10 @@
             "label": "Video and audio collections",
             "href": "/category/video/"
           },
-          { "label": "ElevenLabs plans", "href": "/plans/elevenlabs/" },
+          {
+            "label": "ElevenLabs plans",
+            "href": "/plans/elevenlabs/"
+          },
           {
             "label": "Gemini and video-related packages",
             "href": "/plans/gemini/"
@@ -418,7 +502,10 @@
         "label": "AiToolsPk video and audio inventory",
         "href": "/category/video/"
       },
-      { "label": "AiToolsPk usage and warranty terms", "href": "/terms/" },
+      {
+        "label": "AiToolsPk usage and warranty terms",
+        "href": "/terms/"
+      },
       {
         "label": "AiToolsPk credit and duration guide",
         "href": "/guides/understanding-credits-and-plan-duration/"

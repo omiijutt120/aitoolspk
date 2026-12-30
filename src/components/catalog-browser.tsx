@@ -434,7 +434,11 @@ export function CatalogBrowser({
       <div className="filter-heading">
         <h2>
           <SlidersHorizontal size={16} />
-          Filters
+          {collection
+            ? `Filter ${collection} plans`
+            : category
+              ? `Filter ${category} plans`
+              : 'Filter plans by duration and warranty'}
         </h2>
         <button className="filter-clear" onClick={clear}>
           Reset all

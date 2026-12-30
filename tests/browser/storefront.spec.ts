@@ -118,7 +118,7 @@ test('homepage parent search/filter narrows to one card per tool; browse-all ope
   await expect(cards).toHaveCount(home.length);
   await page.getByLabel('Search tools').fill('higgsfield');
   await expect(cards).toHaveCount(1);
-  await expect(cards.first()).toHaveAttribute('data-collection', 'higgfield');
+  await expect(cards.first()).toHaveAttribute('data-collection', 'higgsfield');
   await page.getByLabel('Search tools').fill('nordvpn');
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toHaveAttribute('data-collection', 'nordvpn');

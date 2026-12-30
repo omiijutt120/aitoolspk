@@ -84,13 +84,21 @@ function summarizeBand(
 }
 
 /** Every eligible offer belongs to exactly one parent, including all API offers. */
-export function groupCollections(input: Product[]): PlanCollection[] {
+export function groupCollections(
+  input: Product[],
+  options: { preserveOrder?: boolean } = {}
+): PlanCollection[] {
   const groups = new Map<string, PlanCollection>();
   const prices = new Map<string, number[]>();
   const bandTotals = new Map<string, { month?: number[]; year?: number[] }>();
   const bandFloors = new Map<string, { month?: Product; year?: Product }>();
   const basisProducts = new Map<string, Product[]>();
-  const listed = orderCatalog(input.filter((p) => p.approval !== 'excluded'));
+  // Search results arrive in relevance order; reordering them by the
+  // storefront selection would put an unrelated featured collection
+  // first (searching "claude" led with ChatGPT in the migrated catalog).
+  const listed = options.preserveOrder
+    ? input.filter((p) => p.approval !== 'excluded')
+    : orderCatalog(input.filter((p) => p.approval !== 'excluded'));
   /* Advertised figures (typical, range, term bands) come from approved rows
    * when the collection has any. A pending row is an unverified offer whose
    * detail page is deliberately noindex; letting it set the collection's
@@ -175,6 +183,7 @@ export function groupCollections(input: Product[]): PlanCollection[] {
     group.hero = pickHero(group.slug, basisProducts.get(group.slug) ?? []);
   }
   const collections = [...groups.values()];
+  if (options.preserveOrder) return collections;
   return [
     ...collections.filter((g) => !g.isApi),
     ...collections.filter((g) => g.isApi),

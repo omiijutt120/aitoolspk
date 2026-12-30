@@ -40,21 +40,17 @@ test('the price-index metadata date range and counts match the catalog', () => {
   const dates = listed.map((p) => p.date).sort();
   const oldestQuote = dates[0];
   const newestQuote = dates.at(-1);
-  assert.equal(oldestQuote, '2026-10-19');
-  assert.equal(newestQuote, '2026-12-25');
-  assert.equal(
-    quoteDateRangeLabel(oldestQuote, newestQuote),
-    '19 Oct – 25 Dec 2026'
-  );
-  // The description still states these counts literally; pin them so a
-  // catalog change that moves them fails here instead of shipping stale copy.
-  assert.equal(listed.length, 1092);
+  // Catalog migration 2026-12-29: one dated snapshot, 1138 variants.
+  assert.equal(oldestQuote, '2026-12-29');
+  assert.equal(newestQuote, '2026-12-29');
+  assert.equal(quoteDateRangeLabel(oldestQuote, newestQuote), '29 Dec 2026');
+  assert.equal(listed.length, 1138);
 
   const source = readFileSync('src/app/price-index/page.tsx', 'utf8');
   const metadata = source.slice(source.indexOf('export const metadata'));
   assert.doesNotMatch(metadata, /19–24 Oct 2026|19-24 Oct 2026/);
   // Master mission 2026-12-23: the meta leads with most-buyable hero
   // prices, not outlier floors (ChatGPT PKR 112, Canva/CapCut PKR 14).
-  assert.match(metadata, /heroSkus\.chatgpt\.price/);
+  assert.match(metadata, /heroPrice\(heroSkus\.chatgpt\)/);
   assert.doesNotMatch(metadata, /from PKR \$\{(?:chatgpt|canva|capcut|netflix)\?\.from\}/);
 });

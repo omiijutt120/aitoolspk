@@ -71,7 +71,7 @@ export type CollectionFacts = {
 };
 
 const NONE = /^(?:no|without) warranty\b/i;
-const UNSPECIFIED = /^(?:not specified|unknown|n\/?a|-)$/i;
+const UNSPECIFIED = /^(?:not specified|unknown|n\/?a|-|confirm on whatsapp)$/i;
 const warrantyLabel = (plan: Product) => (plan.warranty ?? '').trim();
 
 /**

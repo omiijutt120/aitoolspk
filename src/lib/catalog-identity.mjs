@@ -2,15 +2,16 @@
 
 /*
  * Hand-curated hero rows that must live in their brand collection even though
- * their supplier name contains "API" (SEO reset hero, 2026-12-22). The Cursor
- * Pro hero is API-credit access, but it is the collection's most buyable plan
- * and its title/intro/homepage price all lead with it; routing it to the API
- * collection left the Cursor page advertising Ultra PKR 35,739 in the
- * most-buyable box while the title said Pro PKR 4,250. Only this row is
+ * their supplier name contains "API" (SEO reset hero, 2026-12-22; row
+ * re-selected in the catalog migration 2026-12-29). The Cursor Pro hero is
+ * API-credit access, but it is the collection's most buyable plan and its
+ * title/intro/homepage price all lead with it; routing it to the API
+ * collection would leave the Cursor page advertising a redeem row instead.
+ * Only this row is
  * exempt — every other API row still belongs to the API collection.
  * tests/hero-skus.test.mjs asserts every hand hero routes to its collection.
  */
-export const HAND_HERO_PRODUCT_IDS = new Set(['PK-731C38972576']);
+export const HAND_HERO_PRODUCT_IDS = new Set(['PK-62623C2DDFD1']);
 
 export function isApiProduct(product) {
   if (HAND_HERO_PRODUCT_IDS.has(product.id)) return false;
@@ -34,6 +35,17 @@ export const collectionSlug = (product) =>
  * vidIQ) keep their correct form.
  */
 export const BRAND_DISPLAY_NAMES = {
+  chatgpt: 'ChatGPT',
+  capcut: 'CapCut',
+  elevenlabs: 'ElevenLabs',
+  deepseek: 'DeepSeek',
+  vpn: 'VPN',
+  youtube: 'YouTube',
+  linkedin: 'LinkedIn',
+  heygen: 'HeyGen',
+  minimax: 'MiniMax',
+  github: 'GitHub',
+  tiktok: 'TikTok',
   apigpt: 'ApiGPT',
   proton: 'Proton',
   'hotspot-shield': 'Hotspot Shield',

@@ -156,10 +156,10 @@ test(
     // Master mission 2026-12-23: intro/meta lead with most-buyable hero
     // prices, not outlier floors; the table keeps the true floor.
     for (const [label, price] of [
-      ['ChatGPT Plus PKR', '2,917'],
-      ['Canva Pro PKR', '1,224'],
-      ['CapCut Pro PKR', '776'],
-      ['Gemini Pro PKR', '1,200'],
+      ['ChatGPT Plus PKR', '3,230'],
+      ['Canva Pro slot PKR', '1,310'],
+      ['CapCut Pro PKR', '440'],
+      ['Veo 3.1 AI 4000 credits PKR', '7,370'],
     ]) {
       assert.ok(
         text.includes(`${label} ${price}`),
@@ -187,7 +187,7 @@ test(
     assert.ok(description, 'meta description present');
     assert.match(
       description[1],
-      /ChatGPT Plus PKR 2,917\/month/,
+      /ChatGPT Plus PKR 3,230\/month/,
       'metadata leads with the ChatGPT hero price'
     );
     assert.doesNotMatch(description[1], /from PKR (?:112|14)\b/);

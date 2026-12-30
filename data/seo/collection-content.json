@@ -19,8 +19,14 @@
       }
     ],
     "related": [
-      { "label": "ElevenLabs plans", "href": "/plans/elevenlabs/" },
-      { "label": "Video and audio tools", "href": "/category/video/" }
+      {
+        "label": "ElevenLabs plans",
+        "href": "/plans/elevenlabs/"
+      },
+      {
+        "label": "Video and audio tools",
+        "href": "/category/video/"
+      }
     ],
     "sources": [
       {
@@ -49,8 +55,14 @@
       }
     ],
     "related": [
-      { "label": "AKOOL plans", "href": "/plans/akool/" },
-      { "label": "Video and audio tools", "href": "/category/video/" }
+      {
+        "label": "AKOOL plans",
+        "href": "/plans/akool-pro/"
+      },
+      {
+        "label": "Video and audio tools",
+        "href": "/category/video/"
+      }
     ],
     "sources": [
       {
@@ -79,8 +91,14 @@
       }
     ],
     "related": [
-      { "label": "Productivity tools", "href": "/category/productivity/" },
-      { "label": "How to order", "href": "/how-to-order/" }
+      {
+        "label": "Productivity tools",
+        "href": "/category/productivity/"
+      },
+      {
+        "label": "How to order",
+        "href": "/how-to-order/"
+      }
     ],
     "sources": [
       {
@@ -109,7 +127,10 @@
       }
     ],
     "related": [
-      { "label": "Apple music listings", "href": "/plans/apple/" },
+      {
+        "label": "Apple music listings",
+        "href": "/plans/apple/"
+      },
       {
         "label": "Entertainment subscriptions",
         "href": "/category/entertainment/"
@@ -142,8 +163,14 @@
       }
     ],
     "related": [
-      { "label": "Apple listings", "href": "/plans/apple/" },
-      { "label": "Productivity tools", "href": "/category/productivity/" }
+      {
+        "label": "Apple listings",
+        "href": "/plans/apple/"
+      },
+      {
+        "label": "Productivity tools",
+        "href": "/category/productivity/"
+      }
     ],
     "sources": [
       {
@@ -172,7 +199,10 @@
       }
     ],
     "related": [
-      { "label": "Netflix plans", "href": "/plans/netflix/" },
+      {
+        "label": "Netflix plans",
+        "href": "/plans/netflix/"
+      },
       {
         "label": "Entertainment subscriptions",
         "href": "/category/entertainment/"
@@ -205,7 +235,10 @@
       }
     ],
     "related": [
-      { "label": "TV360 plans", "href": "/plans/tv360/" },
+      {
+        "label": "TV360 plans",
+        "href": "/plans/tv360-standard/"
+      },
       {
         "label": "Entertainment subscriptions",
         "href": "/category/entertainment/"
@@ -219,169 +252,6 @@
       {
         "label": "Galaxy Play customer help",
         "href": "https://galaxyplay.vn/help"
-      }
-    ]
-  },
-  "akool": {
-    "checked": "2026-10-27",
-    "heading": "Choose AKOOL by credits, output requirements and licence",
-    "intro": "The catalog contains Starter offers labelled 200 credits and Pro offers labelled 600 credits, each for one month. AKOOL's official pricing distinguishes credit allowances, model access, output settings and licences. Match the supplied package to the work you plan to create, then compare the seller's warranty separately.",
-    "choose": [
-      "Describe your intended video length, model and resolution; ask how much of the supplied credit balance that workload consumes.",
-      "Confirm the current licence for your intended use, especially client or commercial work. A Pro label alone is not permission for every use.",
-      "Compare the listed 12-hour and one-day warranty variants by product ID; those periods differ from the one-month subscription."
-    ],
-    "questions": [
-      {
-        "question": "Do 600 credits guarantee a fixed number of finished videos?",
-        "answer": "No fixed output count is established by this catalog. Generation settings and the chosen model matter. Confirm the current credit consumption for your workflow using AKOOL's pricing details."
-      },
-      {
-        "question": "Are the similarly named AKOOL offers duplicates?",
-        "answer": "Some names and credit amounts overlap, but the listed warranty periods differ. Compare the exact product IDs and confirmed delivery terms rather than assuming the lowest price has identical coverage."
-      }
-    ],
-    "related": [
-      { "label": "Video and audio tools", "href": "/category/video/" },
-      { "label": "ElevenLabs plans", "href": "/plans/elevenlabs/" }
-    ],
-    "sources": [
-      {
-        "label": "AKOOL official credits, features and licence details",
-        "href": "https://akool.com/pricing"
-      }
-    ]
-  },
-  "railway": {
-    "checked": "2026-10-27",
-    "heading": "Separate Railway subscription access from hosting usage costs",
-    "intro": "This catalog's Railway offer is labelled Hobby Redeem for one year. Railway's billing combines a plan subscription with resource usage. Before choosing it for an application, establish exactly what the redemption supplies and who pays for resource consumption beyond any included allowance.",
-    "choose": [
-      "Confirm the redemption's eligibility, expiry date and the Railway workspace that receives it.",
-      "Estimate your application's compute, memory, storage and network needs against Railway's current pricing.",
-      "Ask who owns the workspace, manages usage limits and handles additional charges or renewal after the listed period."
-    ],
-    "questions": [
-      {
-        "question": "Does a one-year Railway listing mean unlimited hosting for a year?",
-        "answer": "No. Railway documents separate usage costs and included allowances. The catalog's duration label does not establish unlimited resources or payment of every hosting bill."
-      },
-      {
-        "question": "Can I compare this PKR price directly with my total hosting budget?",
-        "answer": "Treat it as the seller's package quote, not a complete operating-cost estimate. Confirm its exact credit or subscription entitlement and budget separately for any additional usage."
-      }
-    ],
-    "related": [
-      { "label": "Coding tools", "href": "/category/coding/" },
-      { "label": "API plans", "href": "/plans/api/" }
-    ],
-    "sources": [
-      {
-        "label": "Railway plan and resource pricing",
-        "href": "https://docs.railway.com/pricing/plans"
-      },
-      {
-        "label": "Understanding a Railway bill",
-        "href": "https://docs.railway.com/pricing/understanding-your-bill"
-      }
-    ]
-  },
-  "tv360": {
-    "checked": "2026-10-27",
-    "heading": "Match TV360 Standard or VIP access to your viewing needs",
-    "intro": "TV360 listings here use both Standard and VIP labels, with one-month or three-month equivalents. Start with the actual package and the channels or programmes you want. A seller's upgrade label does not establish the service's current package contents or eligibility for playback in Pakistan.",
-    "choose": [
-      "Check the named package against TV360's official package page and ask whether your target channel or programme is included.",
-      "Confirm supported devices, account requirements and permitted access from your location.",
-      "For upgrade listings, agree which eligible account receives the upgrade and when the 30-day or 90-day period begins."
-    ],
-    "questions": [
-      {
-        "question": "Does a VIP label prove that every TV360 channel is included?",
-        "answer": "No. Confirm the actual package and the specific channel's availability. These catalog labels are insufficient to promise particular sports, films or third-party subscriptions."
-      },
-      {
-        "question": "Is an upgrade listing the same as a new membership?",
-        "answer": "The access arrangements can differ. Ask whether an existing eligible account is required and what the seller will deliver. Keep passwords and verification codes private."
-      }
-    ],
-    "related": [
-      { "label": "Galaxy Play plans", "href": "/plans/galaxy-play/" },
-      {
-        "label": "Entertainment subscriptions",
-        "href": "/category/entertainment/"
-      }
-    ],
-    "sources": [
-      {
-        "label": "TV360 official packages",
-        "href": "https://tv360.vn/packages"
-      }
-    ]
-  },
-  "youku": {
-    "checked": "2026-10-27",
-    "heading": "Check the Youku service, membership term and devices",
-    "intro": "The Youku listings use a VIP label with 30-day or three-month access. Identify the exact application and membership supplied before comparing prices. Youku's international VIP agreement covers its international service; the catalog name alone does not establish compatibility with another Youku service or account.",
-    "choose": [
-      "Confirm the exact app or website and account that will receive the membership.",
-      "Check your intended programme, subtitles and device against that service's current VIP privileges.",
-      "Agree activation and expiry dates, whether renewal is automatic, and how cancellation is handled."
-    ],
-    "questions": [
-      {
-        "question": "Can I assume every Youku membership works in the same app?",
-        "answer": "No. Establish the exact service first. Youku publishes a dedicated agreement for its international VIP service; a shortened seller label does not prove eligibility for your account or device."
-      },
-      {
-        "question": "Does a 30-day VIP listing automatically renew?",
-        "answer": "The listing's duration alone does not establish recurring billing. Confirm whether the offer is a fixed term, what happens at expiry and where any renewal can be managed."
-      }
-    ],
-    "related": [
-      { "label": "iQIYI plans", "href": "/plans/iqiyi/" },
-      {
-        "label": "Entertainment subscriptions",
-        "href": "/category/entertainment/"
-      }
-    ],
-    "sources": [
-      {
-        "label": "Youku international VIP service agreement",
-        "href": "https://terms.alicdn.com/legal-agreement/terms/product/20220531191524167/20220531191524167.html"
-      }
-    ]
-  },
-  "iqiyi": {
-    "checked": "2026-10-27",
-    "heading": "Choose iQIYI access for the right account and platform",
-    "intro": "Compare these one-month and three-month Premium listings by the membership actually supplied. iQIYI's international help explains that VIP is attached to the account used for purchase and cannot be transferred afterward. Account selection matters as much as the advertised duration.",
-    "choose": [
-      "Confirm the service, membership tier and account that receives access before purchase or voucher redemption.",
-      "Check the desired programme and the membership privileges available on your television, browser or mobile app.",
-      "Establish whether this is a fixed term or an automatically renewing subscription, and where renewal is managed."
-    ],
-    "questions": [
-      {
-        "question": "Can VIP be moved to another iQIYI account after purchase?",
-        "answer": "iQIYI's international help says the purchased membership is linked to the account used and cannot be transferred. Verify the correct account before activating any eligible offer."
-      },
-      {
-        "question": "Does a three-month label automatically mean recurring billing?",
-        "answer": "No. iQIYI distinguishes subscriptions with automatic renewal from non-subscription purchases. Confirm which arrangement applies and review the renewal setting in the actual purchase channel."
-      }
-    ],
-    "related": [
-      { "label": "Youku plans", "href": "/plans/youku/" },
-      {
-        "label": "Entertainment subscriptions",
-        "href": "/category/entertainment/"
-      }
-    ],
-    "sources": [
-      {
-        "label": "iQIYI international membership, redemption and renewal help",
-        "href": "https://intl-help.iq.com/m/?agentType=426&entry=pc&lang=en_us&mod=my"
       }
     ]
   },
@@ -405,7 +275,10 @@
       }
     ],
     "related": [
-      { "label": "YouTube and music plans", "href": "/plans/youtube/" },
+      {
+        "label": "YouTube and music plans",
+        "href": "/plans/youtube/"
+      },
       {
         "label": "Entertainment subscriptions",
         "href": "/category/entertainment/"
@@ -606,78 +479,6 @@
       }
     ]
   },
-  "nordvpn": {
-    "checked": "2026-10-24",
-    "heading": "Compare NordVPN duration, device needs and account control",
-    "intro": "Choose a VPN package by your devices and intended use, then check the actual plan and access method. A VPN brand name does not verify that an account can be transferred, that a seller is authorized, or that a service will meet a particular regional access requirement.",
-    "choose": [
-      "Check support for your operating systems and the devices you intend to use with the supplied package.",
-      "Confirm who owns and controls the subscription, the legitimate activation method and the purchased start/end dates.",
-      "Separate the seller’s warranty and refund terms from the provider’s direct-purchase terms; do not assume either guarantees access to every website."
-    ],
-    "questions": [
-      {
-        "question": "Does a VPN subscription guarantee access to a particular service?",
-        "answer": "No universal access promise should be assumed. A website or service can have its own restrictions, and availability can change. Compare the documented VPN features with your intended use and comply with the applicable service rules."
-      },
-      {
-        "question": "Are seller refund terms identical to NordVPN’s direct-purchase terms?",
-        "answer": "Do not assume so. Confirm the seller’s written terms for the exact product ID and distinguish them from conditions that apply when buying directly from the provider."
-      }
-    ],
-    "related": [
-      {
-        "label": "Security and privacy tools",
-        "href": "/category/security/"
-      },
-      {
-        "label": "Surfshark plans",
-        "href": "/plans/surfshark/"
-      }
-    ],
-    "sources": [
-      {
-        "label": "NordVPN: plans and prices",
-        "href": "https://support.nordvpn.com/hc/en-us/articles/19744251757841-How-to-check-the-plans-and-prices-of-NordVPN"
-      }
-    ]
-  },
-  "surfshark": {
-    "checked": "2026-10-24",
-    "heading": "Distinguish Surfshark VPN access from bundled services",
-    "intro": "Before comparing prices, identify whether a listing describes VPN access or a broader Surfshark package. Check device requirements, the supplied subscription, its activation dates and who controls it. Product-family names and a long duration should not be treated as proof that every bundled feature is included.",
-    "choose": [
-      "List the devices and specific VPN or security features you need, and ask which are included in the exact package.",
-      "Confirm the legitimate account/activation arrangement and whether you retain control throughout the purchased period.",
-      "Read seller warranty, renewal and refund conditions separately from the provider’s current direct-purchase offers."
-    ],
-    "questions": [
-      {
-        "question": "Does every Surfshark listing include the same feature bundle?",
-        "answer": "Do not assume equivalence from the brand name. Confirm the actual package and its documented included services; a VPN-only offer and a broader bundle may serve different needs."
-      },
-      {
-        "question": "What should I compare when one VPN quote is much cheaper?",
-        "answer": "Compare equal durations, package scope, account control and written support terms. A low total price for a short or different access arrangement is not a like-for-like saving on an annual subscription."
-      }
-    ],
-    "related": [
-      {
-        "label": "Security tools",
-        "href": "/category/security/"
-      },
-      {
-        "label": "NordVPN plans",
-        "href": "/plans/nordvpn/"
-      }
-    ],
-    "sources": [
-      {
-        "label": "Surfshark official package comparison",
-        "href": "https://surfshark.com/pricing"
-      }
-    ]
-  },
   "linkedin": {
     "checked": "2026-10-24",
     "heading": "Match LinkedIn Premium to career, business or sales needs",
@@ -739,8 +540,8 @@
     ],
     "related": [
       {
-        "label": "Software and licenses",
-        "href": "/category/software/"
+        "label": "Productivity tools",
+        "href": "/category/productivity/"
       },
       {
         "label": "Order confirmation checklist",
@@ -751,42 +552,6 @@
       {
         "label": "Microsoft Windows support and activation guidance",
         "href": "https://support.microsoft.com/windows"
-      }
-    ]
-  },
-  "helium-10": {
-    "checked": "2026-10-24",
-    "heading": "Compare Helium 10 packages against your actual research tasks",
-    "intro": "Amazon sellers should identify the research workflow before comparing a Helium 10 package. A familiar tier name does not establish every included module or allowance. In this catalog, the seller’s Platinum package expressly excludes Cerebro and Magnet; compare the listed package, not an assumed official tier equivalence.",
-    "choose": [
-      "Name the product, keyword or competitor research tasks you need, and confirm each required module for the supplied package.",
-      "Check marketplace eligibility, fair usage and the practical limits of the actual account/workspace.",
-      "Compare the package exclusions and seller warranty alongside the duration and PKR quote; no unlimited-search promise is made."
-    ],
-    "questions": [
-      {
-        "question": "Does this Platinum package include Cerebro and Magnet?",
-        "answer": "No. The owner-supplied package description excludes Cerebro and Magnet. If either module is essential, do not infer access from the Platinum name; confirm a different eligible package before payment."
-      },
-      {
-        "question": "Can a research subscription guarantee a profitable Amazon product?",
-        "answer": "No. Research tools provide inputs to your decisions, not a profit guarantee. Check the underlying data, marketplace context, fees and practical package limits yourself."
-      }
-    ],
-    "related": [
-      {
-        "label": "Amazon FBA tools",
-        "href": "/category/amazon-fba/"
-      },
-      {
-        "label": "How to compare subscriptions",
-        "href": "/guides/choosing-ai-subscriptions-pakistan/"
-      }
-    ],
-    "sources": [
-      {
-        "label": "Helium 10 official product context",
-        "href": "https://www.helium10.com/pricing/"
       }
     ]
   },
@@ -811,8 +576,8 @@
     ],
     "related": [
       {
-        "label": "AI image generation tools",
-        "href": "/category/ai-image-generation/"
+        "label": "Design tools",
+        "href": "/category/design/"
       },
       {
         "label": "Canva plans",
@@ -847,8 +612,8 @@
     ],
     "related": [
       {
-        "label": "Creative resources",
-        "href": "/category/creative-resources/"
+        "label": "Design tools",
+        "href": "/category/design/"
       },
       {
         "label": "Adobe plans",
@@ -859,42 +624,6 @@
       {
         "label": "Envato official licensing overview",
         "href": "https://help.elements.envato.com/hc/en-us/articles/360000628966-Envato-Elements-License"
-      }
-    ]
-  },
-  "vidiq": {
-    "checked": "2026-10-24",
-    "heading": "Compare vidIQ by channel needs and actual optimization tools",
-    "intro": "For a YouTube channel, identify the research and planning tasks you need before choosing a vidIQ package. Confirm the actual connected-channel eligibility, tool access and AI allowances. A Max label or a paid optimization tool is not a promise of views, monetization or a particular search position.",
-    "choose": [
-      "List the keyword, idea and channel-review tasks you need, then confirm the actual tools supplied.",
-      "Establish the permitted channel connection and account ownership without handing over passwords or security codes.",
-      "Check AI allowances, duration, reset rules and seller warranty for the exact package."
-    ],
-    "questions": [
-      {
-        "question": "Does vidIQ guarantee YouTube views or monetization?",
-        "answer": "No. Research and optimization tools support planning, while audience response, content quality and platform decisions remain separate. Do not buy an offer on an unsupported views or earnings promise."
-      },
-      {
-        "question": "What should I confirm before connecting a channel?",
-        "answer": "Check account ownership, authorized permissions, channel eligibility and how access can be revoked. Confirm the exact package and use only a legitimate connection method that keeps credentials private."
-      }
-    ],
-    "related": [
-      {
-        "label": "YouTube SEO tools",
-        "href": "/category/youtube-seo/"
-      },
-      {
-        "label": "Video and audio tools",
-        "href": "/category/video/"
-      }
-    ],
-    "sources": [
-      {
-        "label": "vidIQ official plans and features",
-        "href": "https://vidiq.com/plans/"
       }
     ]
   }

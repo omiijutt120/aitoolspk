@@ -13,16 +13,12 @@ import {
 } from '@/components/product-card';
 import { metadata, JsonLd, origin } from '@/lib/seo';
 import { author, authorPath } from '@/lib/author';
-import { canBuy, money, isStale } from '@/lib/commerce.mjs';
+import { canBuy, money } from '@/lib/commerce.mjs';
 import { collectionSlug } from '@/lib/collections';
 import inventory from '../../../../data/inventory.json';
 import { productPublication } from '@/lib/seo-editorial';
 import { productSearchCopy } from '@/lib/seo-publication.mjs';
-import {
-  productFaqsFor,
-  productFaqsVisible,
-  productSpecificFaqs,
-} from '@/lib/product-keywords-faq';
+import { productSpecificFaqs } from '@/lib/product-keywords-faq';
 import { productLinkRel } from '@/lib/product-link';
 import { isHeroProduct } from '@/lib/indexable-allowlist.mjs';
 import { differentiationFor } from '@/lib/product-differentiation';

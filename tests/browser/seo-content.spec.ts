@@ -3,6 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 import catalog from '../../data/catalog.json';
 import { PAGE_SIZE } from '../../src/lib/pagination';
 import { faqs } from '../../src/components/faq';
+import type { Product } from '../../src/lib/types';
+import { isHeroProduct } from '../../src/lib/indexable-allowlist.mjs';
 
 test('static browsing avoids the full-catalog download until search needs it', async ({
   page,
@@ -30,7 +32,7 @@ test('offer buyer-guide links are native and operational intelligence is never p
 }) => {
   for (const product of [
     catalog[0],
-    catalog.find((p) => p.sourceType === 'seller-listed')!,
+    catalog.find((p) => p.stock === 'out-of-stock')!,
   ]) {
     await page.goto(`/tool/${product.slug}/`);
     const section = page
@@ -108,7 +110,7 @@ test('twelve priority collections expose specific sourced guidance and honest li
     'capcut',
     'notion',
     'lovable',
-    'n8n',
+    'cursor',
     'api',
   ];
   for (const slug of priority) {
@@ -183,13 +185,16 @@ test('original guides have sourced visible text, one canonical, truthful Article
   expect(results.violations).toEqual([]);
 });
 
-test('pending premium and legacy offers stay out of indexing and purchase-rich schema', async ({
+test('non-hero offers stay out of indexing and purchase-rich schema', async ({
   request,
 }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  const samples = catalog
-    .filter((p) => p.approval !== 'approved')
+  // Migrated catalog: all rows approved; non-hero variants are the
+  // noindex set (heroes are the only indexable product pages).
+  const samples = (catalog as Product[])
+    .filter((p) => !isHeroProduct(p))
     .slice(0, 8);
+  expect(samples.length).toBeGreaterThan(0);
   for (const product of samples) {
     const html = await (await request.get(`/tool/${product.slug}/`)).text();
     expect(html).toMatch(/name="robots" content="[^"]*noindex/);

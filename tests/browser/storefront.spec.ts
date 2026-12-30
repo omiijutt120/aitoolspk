@@ -21,9 +21,9 @@ const home = homeCollections(products);
 const chatgpt = collectionProducts(products, 'chatgpt');
 const api = collectionProducts(products, 'api');
 
-test('parents partition every offer once; API, APIGPT and ZAPI stay separate from subscriptions', () => {
+test('parents partition every offer once; API plans stay separate from subscriptions', () => {
   const ordered = orderCatalog(products);
-  expect(ordered.slice(0, 19).map((p) => p.id)).toEqual(
+  expect(ordered.slice(0, selection.featuredProductIds.length).map((p) => p.id)).toEqual(
     selection.featuredProductIds
   );
   expect(
@@ -41,7 +41,7 @@ test('parents partition every offer once; API, APIGPT and ZAPI stay separate fro
   ).toBe(true);
   expect(
     products
-      .filter((p) => p.brandSlug === 'apigpt')
+      .filter((p) => isApiProduct(p))
       .every((p) => collectionSlug(p) === 'api')
   ).toBe(true);
   expect(groups.at(-1)?.slug).toBe('api');
@@ -114,14 +114,14 @@ test('both discovery links work; plan search opens its matching parent with the 
     .getByRole('link', { name: 'Find your next tool', exact: true })
     .click();
   await expect(page.locator('#catalog-search')).toBeFocused();
-  await page.locator('#catalog-search').fill('Windows 11 Pro License Key');
+  await page.locator('#catalog-search').fill('Microsoft Copilot');
   await expect(page.locator('.collection-card').first()).toContainText(
     /Microsoft/i
   );
   await page.locator('#catalog-search').press('Escape');
   await page.locator('.collection-card').first().click();
   await expect(page.locator('.product-card').first()).toContainText(
-    /Windows 11 Pro/i
+    /Microsoft Copilot/i
   );
   await page.goto('/');
   await page
@@ -238,10 +238,10 @@ test('API collection includes every API plan and allows provider search', async 
       api.slice((n - 1) * 24, n * 24).map(shown)
     );
   }
-  await page.locator('#catalog-search').fill('ZAPI');
+  await page.locator('#catalog-search').fill('Claude API');
   await page.locator('#catalog-search').press('Escape');
-  await expect(page.locator('.product-card').first()).toContainText(/ZAPI/i);
-  await expect(page).toHaveURL(/\/plans\/api\/\?q=ZAPI/);
+  await expect(page.locator('.product-card').first()).toContainText(/Claude/i);
+  await expect(page).toHaveURL(/\/plans\/api\/\?q=Claude\+API/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://aitoolspk.tech/plans/api/'

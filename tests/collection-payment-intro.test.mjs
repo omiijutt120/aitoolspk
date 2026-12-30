@@ -4,45 +4,26 @@ import { readFileSync } from 'node:fs';
 import { collectionSlug } from '../src/lib/catalog-identity.mjs';
 
 /*
- * Regression guard for T-08 + COPY-WAVE1 (2026-12-17).
+ * Regression guard for T-08 + COPY-WAVE1 (2026-12-17), updated for the
+ * catalog migration 2026-12-29.
  *
- * The Gemini/Canva/Netflix collection intros once hardcoded all-rows
- * figures and "awaiting commercial verification" wording that contradicted
- * the approved-basis headline on the same page (Gemini intro typical
- * PKR 29,111 vs approved typical PKR 35,578). The payment answer
- * (Easypaisa/JazzCash/Binance, owner-confirmed) was live on the homepage,
- * /faq/, /contact/ and the ChatGPT collection only, so priority-collection
- * landing pages never answered the buyer's first question.
+ * Collection intros once hardcoded all-rows figures and "awaiting
+ * commercial verification" wording that contradicted the headline on the
+ * same page. Intros and snippets now derive from the hero SKU in
+ * src/lib/hero-skus.ts at build time, so a catalog replacement cannot
+ * leave stale prices behind. The payment answer (Easypaisa/JazzCash/
+ * Binance, owner-confirmed) must stay on every collection page.
  */
 const source = readFileSync('src/app/plans/[slug]/page.tsx', 'utf8');
 const catalog = JSON.parse(readFileSync('data/catalog.json', 'utf8')).filter(
   (p) => p.approval !== 'excluded'
 );
 
-const fmt = (n) => n.toLocaleString('en-US');
-
-function approvedStats(slug) {
-  const rows = catalog.filter((p) => collectionSlug(p) === slug);
-  const approved = rows.filter((p) => p.approval === 'approved');
-  const basis = approved.length ? approved : rows;
-  const prices = basis.map((p) => p.price).sort((a, b) => a - b);
-  const middle = Math.floor((prices.length - 1) / 2);
-  return {
-    approved: approved.length,
-    pending: rows.length - approved.length,
-    min: prices[0],
-    max: prices.at(-1),
-    median:
-      prices.length % 2 === 0
-        ? Math.round((prices[middle] + prices[middle + 1]) / 2)
-        : prices[middle],
-  };
-}
-
 test('every collection states the verified payment methods on-page', () => {
-  // Extended 2026-12-21 from the 12 priority collections to all collections
-  // under the owner's every-product/every-page mandate; TradingView (GSC
-  // position 19) was the verified gap. No slug gate may return.
+  // Extended 2026-12-21 from the priority collections to all collections
+  // under the owner's every-product/every-page mandate. No slug gate may
+  // return. TradingView has no rows in the migrated catalog and is not a
+  // collection any more.
   assert.ok(
     !source.includes('paymentCollections'),
     'payment section is gated to a slug set again'
@@ -60,7 +41,6 @@ test('every collection states the verified payment methods on-page', () => {
     'figma',
     'adobe',
     'netflix',
-    'tradingview',
     'notion',
     'midjourney',
   ]) {
@@ -69,6 +49,10 @@ test('every collection states the verified payment methods on-page', () => {
       `${slug} is a real collection`
     );
   }
+  assert.ok(
+    !catalog.some((p) => collectionSlug(p) === 'tradingview'),
+    'tradingview rows were removed in the migration'
+  );
   assert.match(source, /How to pay for \{c\.brand\} in Pakistan/);
   assert.match(source, /pay\s+in PKR via Easypaisa or JazzCash/);
   assert.match(source, /International clients can pay via Binance/);
@@ -79,13 +63,20 @@ test('every collection states the verified payment methods on-page', () => {
   );
 });
 
-test('Gemini, Canva and Netflix intros lead with hero price (SEO reset P0)', () => {
-  // 2026-12-22: intros no longer lead with approved-basis median/ceiling
-  // outlier figures; they lead with the hero SKU price from hero-skus.ts.
+test('collection intros lead with the catalog hero price, never stale figures', () => {
   assert.doesNotMatch(source, /awaiting commercial verification/);
-  assert.doesNotMatch(source, /typically PKR 29,111/);
-  assert.doesNotMatch(source, /typical PKR 35,578/);
-  for (const figure of ['PKR 1,200 for 18 months', 'PKR 1,224 for a 1-year slot', 'PKR 758 for 1 month']) {
-    assert.ok(source.includes(figure), `hero intro figure ${figure}`);
-  }
+  assert.doesNotMatch(source, /collectionSeoOverrides/);
+  // Pre-migration hardcoded hero figures must not return.
+  for (const stale of [
+    'PKR 2,917',
+    'PKR 1,200 for 18 months',
+    'PKR 1,224 for a 1-year slot',
+    'PKR 758 for 1 month',
+    'PKR 4,250',
+    'PKR 827',
+  ])
+    assert.ok(!source.includes(stale), `stale figure ${stale} in plans page`);
+  // The intro is built from the collection hero (catalog-derived).
+  assert.match(source, /c\.hero\.label\} in Pakistan is listed at \$\{heroPrice\(c\.hero\)\}/);
+  assert.match(source, /pay via Easypaisa or JazzCash — no international card needed/);
 });

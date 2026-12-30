@@ -122,6 +122,18 @@ export const categories = [
       'Keyword research, video ideas and optimization tools for YouTube creators.',
   },
 ] as const;
+/**
+ * Categories that actually have catalog rows. The migrated catalog
+ * (2026-12-29) has no software/amazon-fba/ai-image-generation/
+ * creative-resources/youtube-seo rows; empty category pages must not be
+ * generated, linked or sitemapped (empty ItemList schema, thin pages).
+ */
+export function categoriesWithProducts(
+  products: readonly { category: string }[]
+) {
+  const present = new Set(products.map((p) => p.category));
+  return categories.filter((c) => present.has(c.slug));
+}
 export function categoryName(slug: string) {
   return categories.find((c) => c.slug === slug)?.name ?? 'Software';
 }

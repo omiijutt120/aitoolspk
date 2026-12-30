@@ -4,52 +4,69 @@ import { readFileSync } from 'node:fs';
 import { applyCatalogUpdates } from '../scripts/catalog-updates.mjs';
 import { whatsappUrl } from '../src/lib/commerce.mjs';
 
+/*
+ * Catalog migration 2026-12-29 replaced the catalog wholesale; the old
+ * Gemini consolidation ids no longer exist and data/catalog-updates.json
+ * is empty. The update/consolidation mechanism itself is still guarded
+ * here with synthetic rows, and the committed file must stay applicable
+ * to the committed catalog (prebuild runs it on every build).
+ */
 const catalog = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
 const updates = JSON.parse(readFileSync('data/catalog-updates.json', 'utf8'));
-const keep = 'PK-1C4151BB27E1';
-const mergedIds = ['PK-8F87F47B2D50', 'PK-F08F8B73C1FF'];
 
-test('Gemini Pro 18-month listings consolidate to one PKR 1200 full seller warranty plan', () => {
-  const active = catalog.filter(
-    (p) =>
-      // Approved only: a pending out-of-stock supplier row (2026-12-22)
-      // also matches the name/duration shape but is not the consolidated plan.
-      p.approval === 'approved' &&
-      p.brandSlug === 'gemini' &&
-      p.duration === '18 months' &&
-      /pro/i.test(p.name)
-  );
+const row = (id, extra = {}) => ({
+  id,
+  slug: id.toLowerCase(),
+  name: 'Example Pro',
+  brand: 'Example',
+  brandSlug: 'example',
+  category: 'ai-chat',
+  price: 800,
+  duration: '18 months',
+  warranty: 'Not specified',
+  access: 'Access is confirmed on WhatsApp before payment',
+  credits: '',
+  stock: 'in-stock',
+  approval: 'approved',
+  description: 'Example listing.',
+  date: '2026-12-29',
+  logo: null,
+  purchasable: true,
+  risk: false,
+  renewal: 'Manual renewal.',
+  ...extra,
+});
+const keep = 'PK-AAAAAAAAAAAA';
+const mergedIds = ['PK-BBBBBBBBBBBB', 'PK-CCCCCCCCCCCC'];
+const fixture = [row(keep), ...mergedIds.map((id) => row(id))];
+const fixtureUpdates = {
+  products: {
+    [keep]: {
+      price: 1200,
+      warranty: 'Full seller warranty (18 months)',
+      date: '2026-12-29',
+    },
+  },
+  consolidations: { [keep]: mergedIds },
+};
+
+test('consolidation keeps one plan and excludes merged duplicates', () => {
+  const result = applyCatalogUpdates(fixture, fixtureUpdates);
+  const active = result.filter((p) => p.approval === 'approved');
   assert.equal(active.length, 1);
   const product = active[0];
   assert.equal(product.id, keep);
   assert.equal(product.price, 1200);
   assert.equal(product.warranty, 'Full seller warranty (18 months)');
-  assert.equal(product.date, '2026-10-24');
-  assert.equal(
-    product.approval,
-    'approved',
-    'Owner confirmation on 2026-12-04 established resale authorization'
-  );
   const message = new URL(whatsappUrl(product, 'confirm')).searchParams.get(
     'text'
   );
-  for (const expected of [
-    '1,200',
-    product.warranty,
-    product.id,
-    product.duration,
-  ])
+  for (const expected of ['1,200', product.warranty, product.id, product.duration])
     assert.ok(message.includes(expected));
-  const publicCatalog = JSON.parse(
-    readFileSync('public/catalog/index.json', 'utf8')
-  );
   for (const id of mergedIds) {
-    assert.equal(catalog.find((p) => p.id === id).approval, 'excluded');
-    assert.equal(catalog.find((p) => p.id === id).purchasable, false);
-    assert.equal(
-      publicCatalog.some((p) => p.id === id),
-      false
-    );
+    const merged = result.find((p) => p.id === id);
+    assert.equal(merged.approval, 'excluded');
+    assert.equal(merged.purchasable, false);
   }
 });
 
@@ -59,7 +76,7 @@ test('owner updates remain idempotent and cannot approve products or add supplie
     applyCatalogUpdates(applyCatalogUpdates(catalog, updates), updates),
     catalog
   );
-  const product = catalog.find((p) => p.id === keep);
+  const product = fixture[0];
   for (const patch of [
     { price: 0 },
     { price: 1200 },
@@ -72,25 +89,17 @@ test('owner updates remain idempotent and cannot approve products or add supplie
   assert.throws(
     () =>
       applyCatalogUpdates([product], {
-        products: { unknown: { price: 1200, date: '2026-10-24' } },
+        products: { unknown: { price: 1200, date: '2026-12-29' } },
       }),
     /Unknown/
   );
 });
 
 test('reimported and previously approved duplicate variants cannot reappear as purchasable', () => {
-  const original = catalog.map((p) =>
-    mergedIds.includes(p.id)
-      ? { ...p, approval: 'approved', purchasable: true }
-      : p.id === keep
-        ? { ...p, price: 800, warranty: 'Not specified' }
-        : p
-  );
-  const result = applyCatalogUpdates(original, updates);
-  assert.deepEqual(result, catalog);
-  const before = new Map(catalog.map((p) => [p.id, p]));
-  for (const p of result.filter(
-    (p) => p.id !== keep && !mergedIds.includes(p.id)
-  ))
-    assert.deepEqual(p, before.get(p.id));
+  const result = applyCatalogUpdates(fixture, fixtureUpdates);
+  assert.deepEqual(applyCatalogUpdates(result, fixtureUpdates), result);
+  for (const p of result.filter((p) => mergedIds.includes(p.id))) {
+    assert.equal(p.approval, 'excluded');
+    assert.equal(p.purchasable, false);
+  }
 });

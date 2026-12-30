@@ -251,7 +251,11 @@ function computeBaseProductTitle(product) {
   const name = cleanTitleName(product);
   const rawDuration = String(product.duration || '').toLowerCase();
   const duration =
-    rawDuration === 'permanent license' ? 'permanent' : rawDuration;
+    rawDuration === 'permanent license'
+      ? 'permanent'
+      : /confirm|not specified/.test(rawDuration)
+        ? 'plan'
+        : rawDuration;
   const withPlace = ` ${money(product.price)}/${duration} in Pakistan`;
   if (TITLE_BASE_BUDGET - withPlace.length >= 16)
     return capTitleName(name, TITLE_BASE_BUDGET - withPlace.length) + withPlace;

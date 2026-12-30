@@ -99,12 +99,22 @@ test('search, fuzzy matching, filters, pagination and URL persistence', async ({
   await page.locator('#catalog-search').fill('');
   await page.locator('#sort').selectOption('price-asc');
   await expect(page).toHaveURL(/sort=price-asc/);
-  const values = await page
-    .locator('.collection-card strong')
-    .allTextContents();
-  expect(values.map((v) => Number(v.match(/PKR ([\d,]+)/)?.[1].replace(/,/g, '')))).toEqual(
-    values.map((v) => Number(v.match(/PKR ([\d,]+)/)?.[1].replace(/,/g, ''))).sort((a, b) => a - b)
-  );
+  // Clearing the search and sorting commit asynchronously; poll the
+  // settled page instead of snapshotting mid-transition.
+  await expect
+    .poll(async () => {
+      const values = await page
+        .locator('.collection-card strong')
+        .allTextContents();
+      const prices = values.map((v) =>
+        Number(v.match(/PKR ([\d,]+)/)?.[1].replace(/,/g, ''))
+      );
+      return (
+        prices.length === PAGE_SIZE &&
+        prices.every((price, i) => i === 0 || prices[i - 1] <= price)
+      );
+    })
+    .toBe(true);
   await page.locator('#catalog-search').fill('zzqnonexistentproduct');
   await expect(page.getByText('No tools found.')).toBeVisible();
   await page.getByRole('button', { name: 'Clear all filters' }).click();
@@ -138,15 +148,19 @@ test('navigation and mobile filter dialogs support keyboard close', async ({
     .selectOption('in-stock');
   await page.getByRole('button', { name: /Show .* offers/ }).click();
   await page.locator('.collection-card').first().click();
-  await expect(page.locator('.product-card').first()).toContainText(
-    'Pending verification'
+  // No pending rows remain after the migration; the in-stock filter must
+  // surface purchasable rows only, never an out-of-stock restock card.
+  await expect(page.locator('.product-card').first()).not.toContainText(
+    'Out of stock'
   );
   await expect(page.locator('.product-card').first().locator('.buy-button'))
-    .toContainText('Check availability');
-  const pendingHref = new URL(
+    .toContainText('Buy Now');
+  const buyHref = new URL(
     (await page.locator('.product-card').first().locator('.buy-button').getAttribute('href'))!
   );
-  expect(pendingHref.searchParams.get('text')).toContain('please confirm availability and eligibility');
+  expect(buyHref.searchParams.get('text')).toMatch(
+    /I want to order|please confirm availability/
+  );
 });
 for (const width of [320, 375, 390, 600, 768, 820, 1024, 1280, 1440]) {
   test(`responsive layout ${width}px`, async ({ page }) => {

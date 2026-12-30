@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-for (const slug of ['pia-vpn', 'tradingview', 'buzzy-ai']) {
+for (const slug of ['vpn', 'netflix', 'buzzy-infinite']) {
   test(`${slug} comparison avoids unsupported package differences`, async ({ page }) => {
     await page.goto(`/plans/${slug}/`);
     const comparison = page.getByRole('heading', {

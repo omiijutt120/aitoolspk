@@ -38,7 +38,11 @@ async function fixture(run) {
 }
 
 async function browserVisit(f, path) {
-  const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox, headless: true });
+  // CI installs Google Chrome; local machines may only have Playwright's
+  // bundled Chromium. The redirect guard under test is browser-agnostic.
+  const browser = await chromium
+    .launch({ channel: 'chrome', chromiumSandbox, headless: true })
+    .catch(() => chromium.launch({ chromiumSandbox, headless: true }));
   try {
     const context = await browser.newContext({ ignoreHTTPSErrors: false, serviceWorkers: 'block' });
     let intercepted = 0;

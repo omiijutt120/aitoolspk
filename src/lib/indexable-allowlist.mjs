@@ -50,7 +50,7 @@ export const PRIORITY_COLLECTIONS = ["chatgpt","gemini","claude","canva","capcut
 export const NOINDEX_COLLECTIONS = ["google","tele","facebook"];
 
 /*
- * Curated indexable collections (34): the >=10-variant brands plus
+ * Curated indexable collections (35): the >=10-variant brands plus
  * money brands with real Pakistan demand (cursor, perplexity, figma,
  * grammarly, midjourney, youtube, zoom, freepik, seedance-ai,
  * duolingo, replit, autodesk). Fragment/typo/risky collections
@@ -94,6 +94,7 @@ export const INDEXABLE_COLLECTIONS = [
   "autodesk",
   "heygen",
   "freepik",
+  "higgsfield",
 ];
 
 const indexableCollectionSet = new Set(INDEXABLE_COLLECTIONS);

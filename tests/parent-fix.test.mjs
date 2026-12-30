@@ -31,7 +31,7 @@ test('parent fix: 281 fragment parents merged into 135 canonical parents', () =>
     assert.ok(isCanonicalParent(slug), `${slug} is canonical`);
   // One parent per tool: every ChatGPT plan family inside chatgpt.
   assert.equal(byParent.get('chatgpt').length, 62);
-  assert.equal(byParent.get('higgfield').length, 26);
+  assert.equal(byParent.get('higgsfield').length, 26);
   assert.equal(byParent.get('gemini').length, 112);
   assert.equal(byParent.get('tiktok').length, 24);
   assert.equal(byParent.get('elevenlabs').length, 24);
@@ -91,7 +91,7 @@ test('parent fix: clean display names, one category and logo per parent', () => 
 });
 
 test('parent fix: indexability not widened, vpn hero moved to nordvpn', () => {
-  assert.equal(INDEXABLE_COLLECTIONS.length, 34);
+  assert.equal(INDEXABLE_COLLECTIONS.length, 35);
   assert.equal(Object.keys(HEROES_BY_COLLECTION).length, 32);
   assert.ok(INDEXABLE_COLLECTIONS.includes('nordvpn'));
   assert.equal(INDEXABLE_COLLECTIONS.includes('vpn'), false);
@@ -107,7 +107,7 @@ test('parent fix: fragment URLs redirect to canonical parents', () => {
   const redirects = new Map(
     (vercel.redirects ?? []).map((r) => [r.source, r.destination])
   );
-  assert.equal(redirects.size, 218);
+  assert.equal(redirects.size, 219);
   for (const [from, to] of Object.entries(PARENT_ALIASES))
     assert.equal(
       redirects.get(`/plans/${from}/`),
@@ -121,8 +121,8 @@ test('parent fix: fragment URLs redirect to canonical parents', () => {
 
 test('parent fix: importer detection cannot re-fragment parents', () => {
   const cases = [
-    ['Higgsfield Starter 60 credits 1 month', 'higgfield'],
-    ['🔥Higgsfield Ultra 9K credits', 'higgfield'],
+    ['Higgsfield Starter 60 credits 1 month', 'higgsfield'],
+    ['🔥Higgsfield Ultra 9K credits', 'higgsfield'],
     ['ChatGPT Plus 1 month', 'chatgpt'],
     ['SLOT CHAT GPT BUSINESS 1 MONTH', 'chatgpt'],
     ['200M Credit API Codex 14 Days', 'chatgpt'],
@@ -170,7 +170,7 @@ test('parent fix: normalize() assigns canonical parents', () => {
     RateDate: '2026-12-30',
   };
   const product = normalize(row, {}, {}, {});
-  assert.equal(product.brandSlug, 'higgfield');
+  assert.equal(product.brandSlug, 'higgsfield');
   assert.equal(product.brand, 'Higgsfield');
   assert.equal(product.category, 'video');
   const junk = normalize(

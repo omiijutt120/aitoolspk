@@ -85,6 +85,16 @@ export const freeTools: FreeTool[] = [
         answer:
           'Some detail is always traded away. At quality 75–85 most photos look unchanged on a phone screen; go lower only when a strict size limit forces it.',
       },
+      {
+        question: 'My form asks for a photo under 20 KB or 100 KB — what do I pick?',
+        answer:
+          'Use the matching preset: 20 KB for strict passport-style uploads, 50 KB and 100 KB for common job and admission portals, 200 KB when the form allows a larger file. If your form states a different cap, type that exact number as a custom target instead of rounding to a preset. Always re-read the limit and required format on your own form, because portals differ and limits change.',
+      },
+      {
+        question: 'The portal still rejects my photo after compressing — why?',
+        answer:
+          'Check three things in order: the file is actually under the stated KB cap (some portals count 1 KB as 1,000 bytes, so this tool targets the stricter count), the format matches what the form asks for (usually JPG, not WebP or PNG), and the pixel dimensions are inside any minimum or maximum the form states. Compressing fixes size only; it cannot fix a wrong format or dimensions.',
+      },
     ],
     restored: FREE_TOOLS_RESTORED,
   },
@@ -211,6 +221,16 @@ export const freeTools: FreeTool[] = [
         answer:
           'No. Counting happens in your browser as you type, so essays, scripts and client drafts never leave your device.',
       },
+      {
+        question: 'How do I cut an essay down to a word limit?',
+        answer:
+          'Paste the full draft, note the count, then trim in passes: delete repeated points first, shorten long sentences second, and only then hunt individual words. Watch the sentence and paragraph counts as you go — if sentences stay long while words fall, the text usually reads denser, not clearer. Re-check the final count with headings included if your limit covers the whole document.',
+      },
+      {
+        question: 'Why does my count differ from Microsoft Word or Google Docs?',
+        answer:
+          'Tools split text differently: hyphenated words, numbers, URLs and text in headers, footers or text boxes may count in one place and not another. The difference is normally a few words. If a limit is strict, leave a small margin instead of landing exactly on the number.',
+      },
     ],
     restored: FREE_TOOLS_RESTORED,
   },
@@ -244,6 +264,16 @@ export const freeTools: FreeTool[] = [
         question: 'What are camelCase and snake_case used for?',
         answer:
           'They are naming styles in code: camelCase joins words with capital letters (myVariableName) and snake_case joins them with underscores (my_variable_name). Converting here is faster than retyping identifiers by hand.',
+      },
+      {
+        question: 'Will converting case break names like McDonald, iPhone or NASA?',
+        answer:
+          'Automatic conversion cannot know special capitalisation, so names and acronyms can come out as Mcdonald, Iphone or Nasa. Convert the bulk text here, then scan for brand names, people’s names and abbreviations and fix those few by hand before you publish.',
+      },
+      {
+        question: 'How do I fix a whole document pasted in ALL CAPS?',
+        answer:
+          'Paste it, convert to Sentence case, then re-apply Title Case only to the headings. Sentence case restores normal reading flow for paragraphs, while headings converted separately keep the document structure visible. Check the first word after abbreviations and numbers, which converters sometimes misread as new sentences.',
       },
     ],
     restored: FREE_TOOLS_RESTORED,
@@ -385,6 +415,11 @@ export const freeTools: FreeTool[] = [
         answer:
           'Minify when the JSON will be sent over a network or stored in a config value, where whitespace only adds size. Format when a human has to read, diff or debug it.',
       },
+      {
+        question: 'Does formatting change my data or key order?',
+        answer:
+          'No. Formatting only changes whitespace and indentation; values, types and key order stay as parsed. If a number comes back looking different (for example 1.0 becoming 1), that is how JSON itself represents the value, not something the formatter invented.',
+      },
     ],
     restored: FREE_TOOLS_RESTORED,
   },
@@ -417,6 +452,11 @@ export const freeTools: FreeTool[] = [
         question: 'Can I encode Urdu text or emoji?',
         answer:
           'Yes. Text is encoded as UTF-8 first, so Urdu script and emoji survive the round trip, unlike older encoders that only handled plain English letters.',
+      },
+      {
+        question: 'Why is the Base64 output longer than my original text?',
+        answer:
+          'Base64 represents every 3 bytes of data with 4 characters, so output is about a third larger than the input. That overhead is normal and is why Base64 suits config values and data URIs, not shrinking files.',
       },
     ],
     restored: FREE_TOOLS_RESTORED,

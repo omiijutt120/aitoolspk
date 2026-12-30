@@ -38,6 +38,103 @@ import {
 } from '@/lib/indexable-allowlist.mjs';
 import { productLinkRel } from '@/lib/product-link';
 
+
+/*
+ * Official-price anchors for the top money collections (2026-12-30 audit).
+ * Each figure was checked on 30 December 2026 against the vendor's own
+ * pricing/student page as reported for Pakistan (see source link per
+ * section); vendor prices change, so every section tells the buyer to
+ * recheck. Store figures elsewhere on the page are dated seller quotes,
+ * not vendor prices. No warranty, delivery or refund term is stated here
+ * beyond what the listing itself says — confirm on WhatsApp.
+ */
+const OFFICIAL_ANCHORS: Record<
+  string,
+  { heading: string; paragraphs: string[]; sourceLabel: string; sourceHref: string }
+> = {
+  chatgpt: {
+    heading: 'ChatGPT Go vs Plus: what OpenAI itself charges in Pakistan',
+    paragraphs: [
+      'OpenAI now sells a cheaper entry tier in Pakistan: ChatGPT Go at Rs 1,400/month in the app, against Plus at Rs 4,900/month in the app (web list price $20/month, reported around Rs 5,700 before bank charges). Go raises the free limits — more messages, uploads and image generation — but with lower allowances than Plus, and OpenAI notes Go may include ads. Plus is the tier with the higher model limits, advanced reasoning, Deep Research and no ads.',
+      'The listings below are seller quotes, not Go or Plus bought from OpenAI: the headline Plus quote on this page sits between the official Go and Plus prices because access type, duration and warranty differ from an official subscription. If Go covers your workload and you can pay in the app, buying Go officially is the simplest route. The store route exists for buyers who need Plus-level access paid in PKR via Easypaisa or JazzCash without an international card — confirm the exact edition, access method and warranty for your product ID before paying.',
+    ],
+    sourceLabel: 'ChatGPT pricing (OpenAI)',
+    sourceHref: 'https://chatgpt.com/pricing/',
+  },
+  gemini: {
+    heading: 'Google AI Plus, Pro and the student free year — claim by 31 December 2026',
+    paragraphs: [
+      'Google sells Gemini in Pakistan through Google AI plans: AI Plus at about Rs 1,400/month and AI Pro at about Rs 5,600/month. Separately, eligible higher-education students in Pakistan can claim 12 months of Google AI Plus free — Plus, not Pro (the Pro free year is US-only) — but the offer must be redeemed by 31 December 2026. The free year runs 12 months from the day you claim, not to the deadline date.',
+      'Eligibility is strict: 18 or older, enrolled at a recognised university or degree college in Pakistan (school, matric and intermediate students do not qualify), verified through SheerID, on a personal Google account rather than a school-managed one, with a payment method added at sign-up because the plan auto-renews at the normal price after the free year unless cancelled. Claim it yourself at one.google.com/ai-student — Ai Tools PK cannot claim it for you, and you should never share your password, OTP or recovery codes with anyone offering to. The Gemini listings below are dated seller quotes for app, package and video-credit variants; they are not the student offer, so compare the exact service, credits and duration before paying via Easypaisa, JazzCash or Binance.',
+    ],
+    sourceLabel: 'Google AI student offer (Google One)',
+    sourceHref: 'https://one.google.com/ai-student',
+  },
+  canva: {
+    heading: 'What Canva itself charges — and why “lifetime” and “edu” need care',
+    paragraphs: [
+      'On Canva’s own Pakistan pricing page, Pro for one person is Rs 1,150/month or Rs 9,200/year, paid by card or PayPal. Canva has never sold a lifetime Pro plan, so any “lifetime” listing anywhere is a seller’s arrangement — typically a seat on a team or education workspace the seller administers — not a Canva product. That seat can be removed by the workspace admin, and designs stored in a workspace you do not own are at risk if access ends.',
+      'Canva for Education is free only for K-12 (school) teachers and the students they invite; university and college students are not eligible under Canva’s guidelines, so an “edu” seat sold to a university student or freelancer is not an official entitlement. The Canva listings below are dated seller quotes (the headline slot quote is far below the official yearly price for exactly these access reasons): confirm whether you are buying an invite, an education-labelled seat or an individually managed subscription, what role and permissions you get, and what happens to your designs when the term ends — then pay in PKR via Easypaisa or JazzCash, or Binance internationally.',
+    ],
+    sourceLabel: 'Canva pricing',
+    sourceHref: 'https://www.canva.com/pricing/',
+  },
+  capcut: {
+    heading: 'CapCut Standard vs Pro: the official tiers behind the quotes',
+    paragraphs: [
+      'CapCut restructured its plans in 2026. The old $9.99 tier is now Standard — sold only inside the mobile apps, capped at 1080p export — while Pro is $19.99/month or $179.99/year with 4K export, the full AI toolkit and a monthly AI-credit allowance that varies by region and platform. Prices also vary by country, device and promotion, so the checkout figure in your own app is the one that counts.',
+      'That split is why CapCut quotes in Pakistan differ so widely: a cheap monthly quote may be Standard, a mobile-only seat, a short term or a credit-limited package rather than full Pro on PC and mobile. The listings below are dated seller quotes — before paying via Easypaisa, JazzCash or Binance, confirm the tier (Standard or Pro), the devices covered (phone, desktop, web), the AI credits included and the warranty on your exact product ID.',
+    ],
+    sourceLabel: 'CapCut pricing',
+    sourceHref: 'https://www.capcut.com/pricing',
+  },
+  cursor: {
+    heading: 'Cursor pricing changed: legacy Pro, new tiers, and what is sold here',
+    paragraphs: [
+      'Cursor’s old Pro plan at $20/month is now a legacy plan kept only for existing subscribers; new buyers are sold the renamed Grok Build tiers (Plus at $8/month without third-party models, Premium at $30/month as the first tier that includes them, with model usage billed on top). Anyone advertising a brand-new official “Cursor Pro $20” seat today is describing a plan Cursor no longer sells to new customers.',
+      'The headline listing on this page is labelled honestly for that reason: it is API-credit access (400 credits/day), not an official Cursor Pro seat, and the other rows mix redeem, Ultra and credit packages. Compare the credit allowance, model access and duration you actually need, confirm the exact access method and warranty on WhatsApp, and only then pay in PKR via Easypaisa or JazzCash (Binance for international clients).',
+    ],
+    sourceLabel: 'Cursor pricing',
+    sourceHref: 'https://cursor.com/pricing',
+  },
+  claude: {
+    heading: 'Claude Pro vs Max: official prices, and what the headline quote is',
+    paragraphs: [
+      'Anthropic lists Claude Pro at $20/month (or $17/month billed annually), Max at $100/month for roughly five times the Pro usage, and Ultra at $200/month. Usage is limited in rolling windows on every tier — a longer subscription is not unlimited messages, and API usage is billed separately from the chat subscription unless a plan expressly includes credits.',
+      'Read the headline quote on this page with that in mind: it is an X5-class listing, not Claude Pro, so its price cannot be compared with the $20 Pro tier or with “Claude Pro” quotes elsewhere. Rows below include different tiers, API-credit packages and durations at very different prices. Confirm the exact tier, usage allowance, access method and warranty for your product ID before paying via Easypaisa, JazzCash or Binance.',
+    ],
+    sourceLabel: 'Claude pricing (Anthropic)',
+    sourceHref: 'https://claude.com/pricing',
+  },
+  spotify: {
+    heading: 'What Spotify itself charges in Pakistan',
+    paragraphs: [
+      'Spotify’s own Pakistan prices are already low: Premium Individual Rs 379/month, Student Rs 199/month for verified students, Duo Rs 519 and Family Rs 679 for up to six people at the same address. If you have a payment method Spotify accepts, buying officially is cheaper than the seller quotes below — this page will not pretend otherwise.',
+      'The listings here exist for buyers whose blocker is the payment route, not the price: confirm the exact plan, whether it is an individual account, a Family slot or an activation arrangement, the duration and warranty, and then pay in PKR via Easypaisa or JazzCash (Binance internationally). Student and Family eligibility is Spotify’s to verify; a seller cannot make an ineligible account eligible.',
+    ],
+    sourceLabel: 'Spotify Premium Pakistan',
+    sourceHref: 'https://www.spotify.com/pk-en/premium/',
+  },
+  youtube: {
+    heading: 'What YouTube Premium itself charges in Pakistan',
+    paragraphs: [
+      'YouTube’s own Pakistan prices are Premium Individual Rs 479/month, Student Rs 329/month with yearly enrolment verification, Family Rs 899/month for up to six people in the same household, and Premium Lite Rs 299/month, which removes ads from most videos but does not include YouTube Music Premium. Full Premium includes ad-free video, background play, downloads and YouTube Music.',
+      'The listings below are dated seller quotes for slots and packages, which is why a headline quote can sit below the official Individual price: a slot on someone else’s Family plan is not your own membership, and household and student rules still apply. Confirm the exact arrangement, duration and warranty on WhatsApp before paying via Easypaisa, JazzCash or Binance — and if you qualify for the official Student price and can pay YouTube directly, that route is hard to beat.',
+    ],
+    sourceLabel: 'YouTube Premium',
+    sourceHref: 'https://www.youtube.com/premium',
+  },
+  grammarly: {
+    heading: 'What Grammarly itself charges for Pro',
+    paragraphs: [
+      'Grammarly sells Pro in US dollars: $30/month billed monthly, $60 per quarter, or $144/year — the $12/month figure in its advertising is the yearly rate, not a monthly price. There is no rupee checkout for Pakistan, so the official route needs a card that works for international payments, with bank conversion and card tax on top.',
+      'The listings below are dated seller quotes in PKR for Grammarly access of different durations and account types, which is why they sit far below the official monthly rate. Confirm whether the offer is a seat, a shared arrangement or an individually managed account, which features and AI-prompt allowance are included, and the warranty — then pay via Easypaisa or JazzCash, or Binance internationally.',
+    ],
+    sourceLabel: 'Grammarly plans',
+    sourceHref: 'https://www.grammarly.com/plans',
+  },
+};
+
 const collections = groupCollections(products);
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -463,6 +560,29 @@ export default async function PlansPage({
             >
               Confirm {c.brand} price on WhatsApp →
             </a>
+          </p>
+        </section>
+      )}
+      {page === 1 && OFFICIAL_ANCHORS[slug] && (
+        <section
+          className="page-intro"
+          aria-labelledby={`${slug}-official-price`}
+        >
+          <h2 id={`${slug}-official-price`}>
+            {OFFICIAL_ANCHORS[slug].heading}
+          </h2>
+          {OFFICIAL_ANCHORS[slug].paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+          ))}
+          <p>
+            Official prices checked{' '}
+            <time dateTime="2026-12-30">30 December 2026</time>:{' '}
+            <a href={OFFICIAL_ANCHORS[slug].sourceHref}>
+              {OFFICIAL_ANCHORS[slug].sourceLabel}
+            </a>
+            . Vendor prices and eligibility rules change; recheck before
+            deciding. Store listings are dated seller quotes — confirm
+            duration, access and warranty on WhatsApp before paying.
           </p>
         </section>
       )}

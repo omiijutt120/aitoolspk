@@ -91,7 +91,7 @@ const brandRules = [
   ['icloud', 'iCloud', /icloud/i, 'productivity'],
   ['apple', 'Apple', /\bapple\b/i, 'entertainment'],
   ['kaspersky', 'Kaspersky', /kaspersky/i, 'security'],
-  ['higgfield', 'Higgsfield', /higgs?field/i, 'video'],
+  ['higgsfield', 'Higgsfield', /higgs?field/i, 'video'],
   ['ilovepdf', 'iLovePDF', /i\s*love\s*pdf/i, 'productivity'],
   ['adguard-vpn', 'AdGuard VPN', /adguard/i, 'security'],
   ['tele', 'Telegram', /telegram|\btele\s+bot/i, 'productivity'],

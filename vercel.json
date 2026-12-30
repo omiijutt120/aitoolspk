@@ -399,97 +399,97 @@
     },
     {
       "source": "/plans/higg-3k/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higg-pro/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgfield-60cre/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgfield-starter/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgmax-2k/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-100cre/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-2/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-3/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-60/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-80/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-9k/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-genjutsu/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-isekai/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-lite/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-plus/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-pro/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-start/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-starter/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
       "source": "/plans/higgsfield-ultra/",
-      "destination": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     },
     {
@@ -1130,6 +1130,11 @@
     {
       "source": "/plans/ytb-premium/",
       "destination": "/plans/youtube/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgfield/",
+      "destination": "/plans/higgsfield/",
       "permanent": true
     }
   ]

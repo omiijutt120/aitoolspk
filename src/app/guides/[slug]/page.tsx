@@ -5,6 +5,72 @@ import { metadata, JsonLd, origin } from '@/lib/seo';
 import { authorSchema } from '@/lib/author';
 import { published, latest, modified } from '@/lib/content-freshness';
 const SOURCE_PATHS = ['data/seo/additional-guides.json', 'src/lib/guides.ts'];
+
+/*
+ * Guide -> money-page internal links (2026-12-30 audit): every guide links
+ * to at least three indexable plan collections it actually discusses, so
+ * informational pages pass readers (and crawl paths) to the transactional
+ * pages instead of dead-ending at Sources. Only curated indexable
+ * collections are listed here.
+ */
+const GUIDE_PLAN_LINKS: Record<string, { label: string; href: string }[]> = {
+  'choosing-ai-subscriptions-pakistan': [
+    { label: 'ChatGPT plans and PKR prices', href: '/plans/chatgpt/' },
+    { label: 'Canva plans and PKR prices', href: '/plans/canva/' },
+    { label: 'CapCut plans and PKR prices', href: '/plans/capcut/' },
+    { label: 'Cursor plans and PKR prices', href: '/plans/cursor/' },
+  ],
+  'understanding-credits-and-plan-duration': [
+    { label: 'API credit plans', href: '/plans/api/' },
+    { label: 'ElevenLabs plans and credits', href: '/plans/elevenlabs/' },
+    { label: 'Kling credit plans', href: '/plans/kling/' },
+    { label: 'Higgsfield plans and credits', href: '/plans/higgsfield/' },
+  ],
+  'buy-ai-subscription-pakistan-payment-checklist': [
+    { label: 'ChatGPT plans and PKR prices', href: '/plans/chatgpt/' },
+    { label: 'Netflix plans in Pakistan', href: '/plans/netflix/' },
+    { label: 'Spotify plans in Pakistan', href: '/plans/spotify/' },
+    { label: 'YouTube Premium plans', href: '/plans/youtube/' },
+  ],
+  'chatgpt-claude-gemini-plan-comparison-pakistan': [
+    { label: 'ChatGPT plans and PKR prices', href: '/plans/chatgpt/' },
+    { label: 'Claude plans and PKR prices', href: '/plans/claude/' },
+    { label: 'Gemini plans and PKR prices', href: '/plans/gemini/' },
+  ],
+  'canva-pro-pakistan-buying-checklist': [
+    { label: 'Canva plans and PKR prices', href: '/plans/canva/' },
+    { label: 'Adobe plans and PKR prices', href: '/plans/adobe/' },
+    { label: 'Figma plans and PKR prices', href: '/plans/figma/' },
+  ],
+  'seller-warranty-vs-vendor-warranty': [
+    { label: 'ChatGPT plans and warranty labels', href: '/plans/chatgpt/' },
+    { label: 'Netflix plans and warranty labels', href: '/plans/netflix/' },
+    { label: 'NordVPN plans and warranty labels', href: '/plans/nordvpn/' },
+  ],
+  'private-shared-workspace-access': [
+    { label: 'Notion plans and workspace access', href: '/plans/notion/' },
+    { label: 'Canva plans and team access', href: '/plans/canva/' },
+    { label: 'Grammarly plans and PKR prices', href: '/plans/grammarly/' },
+  ],
+  'subscriptions-vs-api-credits': [
+    { label: 'API credit plans', href: '/plans/api/' },
+    { label: 'ChatGPT subscription plans', href: '/plans/chatgpt/' },
+    { label: 'Cursor plans and API credits', href: '/plans/cursor/' },
+  ],
+  'creative-tool-licenses-client-work': [
+    { label: 'Adobe plans and PKR prices', href: '/plans/adobe/' },
+    { label: 'Canva plans and PKR prices', href: '/plans/canva/' },
+    { label: 'Freepik plans and PKR prices', href: '/plans/freepik/' },
+    { label: 'Figma plans and PKR prices', href: '/plans/figma/' },
+  ],
+  'compare-video-audio-ai-credits': [
+    { label: 'Kling credit plans', href: '/plans/kling/' },
+    { label: 'Higgsfield plans and credits', href: '/plans/higgsfield/' },
+    { label: 'Runway plans and credits', href: '/plans/runway/' },
+    { label: 'ElevenLabs plans and credits', href: '/plans/elevenlabs/' },
+  ],
+};
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
@@ -85,6 +151,23 @@ export async function generateMetadata({
             )}
           </section>
         ))}
+        {GUIDE_PLAN_LINKS[slug] && (
+          <section>
+            <h2>Compare the plans this guide discusses</h2>
+            <p>
+              Dated PKR seller quotes, durations, access types and warranty
+              labels for each collection — confirm the exact plan on WhatsApp
+              before paying via Easypaisa, JazzCash or Binance.
+            </p>
+            <div className="guide-links">
+              {GUIDE_PLAN_LINKS[slug].map((link) => (
+                <Link key={link.href} href={link.href} prefetch={false}>
+                  {link.label} →
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
         <h2>Sources and editorial scope</h2>
         <p>
           Prepared for AiToolsPk from the linked official documentation and our

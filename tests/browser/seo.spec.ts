@@ -75,16 +75,16 @@ test('audited landing-page titles fit their search intent without boilerplate re
 }) => {
   const paths = [
     '/about/',
-    '/category/amazon-fba/',
-    '/category/ai-image-generation/',
-    '/category/creative-resources/',
-    '/category/youtube-seo/',
-    '/category/software/page/2/',
+    '/category/design/',
+    '/category/coding/',
+    '/category/security/',
+    '/category/entertainment/',
+    '/category/productivity/page/2/',
     '/tools/page/2/',
     '/tools/page/3/',
     '/tools/page/4/',
     '/tools/page/5/',
-    '/plans/microsoft/page/2/',
+    '/plans/gemini/page/2/',
     '/plans/canva/',
     '/guides/understanding-credits-and-plan-duration/',
     '/guides/buy-ai-subscription-pakistan-payment-checklist/',
@@ -144,8 +144,9 @@ test.describe('crawlable pagination without JavaScript', () => {
   test('page two contains its actual plans and native links reach page three', async ({
     page,
   }) => {
-    const plans = collectionProducts(catalog as Product[], 'chatgpt');
-    await page.goto('/plans/chatgpt/page/2/');
+    // ChatGPT now fits two pages; Gemini still spans three.
+    const plans = collectionProducts(catalog as Product[], 'gemini');
+    await page.goto('/plans/gemini/page/2/');
     await expect(page.locator('.product-card h3')).toHaveText(
       plans.slice(24, 48).map(shown)
     );
@@ -153,13 +154,13 @@ test.describe('crawlable pagination without JavaScript', () => {
       page.getByRole('link', { name: 'Page 2', exact: true })
     ).toHaveAttribute('aria-current', 'page');
     await page.getByRole('link', { name: 'Next page', exact: true }).click();
-    await expect(page).toHaveURL(/\/plans\/chatgpt\/page\/3\/$/);
+    await expect(page).toHaveURL(/\/plans\/gemini\/page\/3\/$/);
     await expect(page.locator('.product-card h3')).toHaveText(
       plans.slice(48, 72).map(shown)
     );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://aitoolspk.tech/plans/chatgpt/page/3/'
+      'https://aitoolspk.tech/plans/gemini/page/3/'
     );
   });
 });

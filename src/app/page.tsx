@@ -93,7 +93,7 @@ export default function Home() {
 
       <section className="reference-products" aria-labelledby="hero-prices-heading">
         <div className="reference-section-heading">
-          <div><span className="reference-overline">✦ CLEAR PRICES IN PAKISTAN</span><h2 id="hero-prices-heading">Popular tools, one clear price each</h2><p>Most buyable plan per tool. Seller quotes dated October–December 2026 — confirm on WhatsApp, pay via Easypaisa or JazzCash.</p></div>
+          <div><span className="reference-overline">✦ CLEAR PRICES IN PAKISTAN</span><h2 id="hero-prices-heading">Popular tools, one clear price each</h2><p>Most buyable plan per tool. Seller quotes dated 29 December 2026 — confirm on WhatsApp, pay via Easypaisa or JazzCash.</p></div>
         </div>
         <div className="comparison-scroll" role="region" aria-label="Most buyable plan per tool" tabIndex={0}>
         <table>

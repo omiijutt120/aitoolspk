@@ -20,8 +20,11 @@ test('real Netflix records distinguish labels from unspecified warranty without 
   const netflix = catalog.filter((p) => p.brandSlug === 'netflix');
   const before = JSON.stringify(netflix);
   const facts = collectionFacts(netflix);
-  assert.equal(facts.count, 7); // +2 supplier rows 2026-12-22
-  assert.equal(facts.warrantyStated, 6);
+  // Migrated catalog 2026-12-29: 10 Netflix rows — 5 state full warranty,
+  // 1 states no warranty, 4 leave warranty to confirm on WhatsApp (not
+  // counted as stated coverage).
+  assert.equal(facts.count, 10);
+  assert.equal(facts.warrantyStated, 5);
   assert.equal(facts.warrantyNone, 1);
   assert.equal(JSON.stringify(netflix), before);
 });

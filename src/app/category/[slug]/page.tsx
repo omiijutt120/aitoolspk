@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { CategoryGuidance } from '@/components/category-guidance';
-import { categories } from '@/lib/categories';
+import { categories, categoriesWithProducts } from '@/lib/categories';
 import { Catalog } from '@/components/catalog';
 import { metadata } from '@/lib/seo';
 import { products } from '@/lib/catalog';
@@ -17,7 +17,7 @@ import { PAGE_SIZE } from '@/lib/pagination';
 import { CollectionSchema } from '@/components/collection-schema';
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return categories.map((c) => ({ slug: c.slug }));
+  return categoriesWithProducts(products).map((c) => ({ slug: c.slug }));
 }
 export async function generateMetadata({
   params,

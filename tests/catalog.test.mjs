@@ -31,7 +31,10 @@ const sample = {
   RateDate: '2026-10-19',
 };
 const catalog = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
-const originalCatalog = catalog.filter((p) => p.sourceType !== 'seller-listed');
+// Catalog migration 2026-12-29: the 3-API catalog replaced the old one
+// wholesale and the seller-listed premium rows were removed, so every
+// row is a migrated catalog row with no sourceType marker.
+const originalCatalog = catalog;
 test('public names omit unsupported monetization notes without changing stable source slugs', () => {
   const sourceName =
     '(can be monetized) Upgrade X Premium 3 months full warranty';
@@ -50,8 +53,16 @@ test('public names omit unsupported monetization notes without changing stable s
 const catalogUpdates = JSON.parse(
   readFileSync('data/catalog-updates.json', 'utf8')
 );
-test('all 1088 offers retain exact integer retail prices and unique identities', () => {
-  assert.equal(originalCatalog.length, 1088);
+test('all 1138 offers retain exact integer retail prices and unique identities', () => {
+  assert.equal(originalCatalog.length, 1138);
+  assert.ok(catalog.every((p) => p.sourceType === undefined));
+  // Out-of-stock rows are never purchasable; in-stock approved rows are.
+  for (const p of catalog)
+    assert.equal(
+      p.purchasable,
+      p.approval === 'approved' && p.stock === 'in-stock',
+      p.id
+    );
   assert.equal(new Set(catalog.map((p) => p.id)).size, catalog.length);
   assert.equal(new Set(catalog.map((p) => p.slug)).size, catalog.length);
   assert.ok(catalog.every((p) => Number.isSafeInteger(p.price) && p.price > 0));
@@ -77,9 +88,14 @@ test(
 );
 test('owner-confirmed inventory survives imports without approving unverified offers', () => {
   const inventory = JSON.parse(readFileSync('data/inventory.json', 'utf8'));
-  assert.equal(Object.keys(inventory).length, originalCatalog.length);
+  // Migration emptied the old inventory overrides; any future entry must
+  // name a current catalog row and agree with its stock.
+  const byId = new Map(originalCatalog.map((p) => [p.id, p]));
+  for (const [id, entry] of Object.entries(inventory)) {
+    assert.ok(byId.has(id), `inventory id ${id} exists in catalog`);
+    assert.equal(byId.get(id).stock, entry.stock);
+  }
   for (const p of originalCatalog) {
-    assert.equal(p.stock, inventory[p.id].stock);
     const today = new Intl.DateTimeFormat('en-CA', {
       timeZone: 'Asia/Karachi',
     }).format(new Date());

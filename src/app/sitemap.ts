@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { origin } from '@/lib/seo';
-import { categories } from '@/lib/categories';
+import { categoriesWithProducts } from '@/lib/categories';
 import { products } from '@/lib/catalog';
 import { collectionSlug, groupCollections } from '@/lib/collections';
 import { guides } from '@/lib/guides';
@@ -94,7 +94,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${origin}${path}/`,
       lastModified: modified(...sources),
     })),
-    ...categories.map((c) => ({
+    ...categoriesWithProducts(products).map((c) => ({
       url: `${origin}/category/${c.slug}/`,
       lastModified: latest(
         '2026-10-24',

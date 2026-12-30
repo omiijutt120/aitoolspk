@@ -83,7 +83,7 @@ test('expanded collections have distinct guidance, local social previews and acc
     expect(image.headers()['content-type']).toContain('image/png');
   }
   await page.goto('/plans/gemini/');
-  const plan = catalog.find((p) => p.id === 'PK-1C4151BB27E1')!;
+  const plan = catalog.find((p) => p.id === 'PK-8F188B26F1CE')!;
   // The row is found by its plan name, not its id: indexable pages no longer
   // print the catalogue id, and this test should fail if one comes back.
   const row = page
@@ -98,8 +98,8 @@ test('expanded collections have distinct guidance, local social previews and acc
     await page.getByRole('link', { name: 'Next page', exact: true }).click();
   }
   await page.locator('.plan-comparison summary').click();
-  await expect(row).toContainText('PKR 1,200');
-  await expect(row).toContainText('Full seller warranty (18 months)');
+  await expect(row).toContainText('PKR 7,370');
+  await expect(row).toContainText('warranty included');
   await expect(row).not.toContainText(plan.id);
   // The first link in the row is the exact plan; the price cell additionally
   // carries an outbound link to the vendor's own site.

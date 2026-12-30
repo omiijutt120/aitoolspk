@@ -11,7 +11,7 @@ import {
 } from '@/lib/price-index';
 import { author, authorPath } from '@/lib/author';
 import { metadata as makeMetadata } from '@/lib/seo';
-import { heroSkus } from '@/lib/hero-skus';
+import { heroPrice, heroSkus } from '@/lib/hero-skus';
 
 const rows = priceIndex();
 const stats = priceIndexStats();
@@ -52,7 +52,7 @@ export const metadata = makeMetadata(
   // Lead with most-buyable hero prices, not outlier floors (ChatGPT PKR 112,
   // Canva/CapCut PKR 14 gift rows) — the bait-floor pattern the SEO reset
   // removed from collections (master mission 2026-12-23).
-  `Compare ${stats.tools} AI tools in PKR: ChatGPT Plus PKR ${heroSkus.chatgpt.price.toLocaleString('en-PK')}/month, Canva Pro PKR ${heroSkus.canva.price.toLocaleString('en-PK')}/year, Netflix slot PKR ${heroSkus.netflix.price.toLocaleString('en-PK')}/month. ${stats.offers} quotes — confirm before paying.`,
+  `Compare ${stats.tools} AI tools in PKR: ${heroSkus.chatgpt.label} ${heroPrice(heroSkus.chatgpt)}, ${heroSkus.canva.label} ${heroPrice(heroSkus.canva)}, ${heroSkus.netflix.label} ${heroPrice(heroSkus.netflix)}. ${stats.offers} quotes — confirm before paying.`,
   '/price-index/'
 );
 
@@ -149,14 +149,13 @@ export default function PriceIndex() {
           AI tools in Pakistan start from PKR {cheapestFrom} in this index —{' '}
           {cheapestBrands} quotes — and {underThousand.length} of the{' '}
           {stats.tools} tools have a starting quote at or below PKR 1,000.
-          Most buyable plans: ChatGPT Plus PKR{' '}
-          {heroSkus.chatgpt.price.toLocaleString('en-PK')}/month (
-          {chatgpt?.count} ChatGPT plans listed), Canva Pro PKR{' '}
-          {heroSkus.canva.price.toLocaleString('en-PK')}/year, CapCut Pro PKR{' '}
-          {heroSkus.capcut.price.toLocaleString('en-PK')}/month, Gemini Pro PKR{' '}
-          {heroSkus.gemini.price.toLocaleString('en-PK')}/18 months and a Netflix
-          Premium 4K slot at PKR {heroSkus.netflix.price.toLocaleString('en-PK')}
-          /month. Every figure is a seller quote; approved offers carry
+          Most buyable plans: {heroSkus.chatgpt.label}{' '}
+          {heroPrice(heroSkus.chatgpt)} ({chatgpt?.count} ChatGPT plans
+          listed), {heroSkus.canva.label} {heroPrice(heroSkus.canva)},{' '}
+          {heroSkus.capcut.label} {heroPrice(heroSkus.capcut)},{' '}
+          {heroSkus.gemini.label} {heroPrice(heroSkus.gemini)} and a{' '}
+          {heroSkus.netflix.label} at {heroPrice(heroSkus.netflix)}. Every
+          figure is a seller quote; approved offers carry
           an owner-confirmed quote date, while pending offers still await
           commercial verification — use it as a starting point, then confirm the
           exact package, duration and warranty on WhatsApp before paying.

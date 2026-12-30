@@ -129,10 +129,10 @@ const originalGuides: Record<string, CollectionGuideContent> = {
   grok: {
     heading: 'Choose Grok access for your workload',
     intro:
-      'Grok listings here carry different package labels — Super, Pre and Ultra among them — and different terms, from 6–7 days to 1 year. A label describes the listing, not an independently verified vendor entitlement, so compare your actual need with the exact offer instead of reading a package name as a feature guarantee.',
+      'Grok listings here carry different package labels — Super, Pre and Ultra among them — and different terms, from a few days to 1 year. A label describes the listing, not an independently verified vendor entitlement, so compare your actual need with the exact offer instead of reading a package name as a feature guarantee.',
     choose: [
       'State which package label and term you need, and confirm the exact product ID — Super, Pre and Ultra listings are not interchangeable.',
-      'Check the access method and warranty on the exact row: the cheapest 1-month quote (PKR 9,720) is explicitly without warranty.',
+      'Check the access method and warranty on the exact row: the cheapest quote for a term is often explicitly without warranty.',
       'Compare like with like: a 6–7 day quote and a 1-month quote are different purchases, not the same plan at two prices.',
     ],
     questions: [
@@ -142,9 +142,9 @@ const originalGuides: Record<string, CollectionGuideContent> = {
           'Not necessarily. The listings use different package labels, and a shared brand label does not establish identical or different entitlements. Ask the seller to confirm the exact access, allowance and term for your product ID in writing before paying.',
       },
       {
-        question: 'Is the typical PKR 1,802 quote a monthly price?',
+        question: 'Is the typical quote a monthly price?',
         answer:
-          'No. PKR 1,802 is the typical quote across all 11 listings, which include short 6–7 day terms. The cheapest stated 1-month quote is PKR 9,720 (median PKR 14,905 across 4 listings). A low figure usually means a shorter duration, so check the term before comparing prices.',
+          'Not necessarily. The typical quote spans listings with different terms, including short 6–7 day offers. A low figure usually means a shorter duration, so check the term on the exact row before comparing prices.',
       },
       {
         question: 'What is a shared slot, and what is seller warranty?',
@@ -154,7 +154,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
       {
         question: 'Does full seller warranty mean official vendor warranty?',
         answer:
-          'No. An explicit AiToolsPk seller warranty is separate from the software company’s own terms. Check the actual coverage period, exclusions, start date and agreed remedy. A source label on a pending offer does not establish verified coverage or unlimited service — and note that one Grok listing here states no warranty at all, and two specify none.',
+          'No. An explicit AiToolsPk seller warranty is separate from the software company’s own terms. Check the actual coverage period, exclusions, start date and agreed remedy. A source label on a pending offer does not establish verified coverage or unlimited service — and note that some Grok listings here state no warranty at all, while others leave warranty to confirm on WhatsApp.',
       },
       {
         question: 'Grok ka plan lene se pehle kya confirm karna chahiye?',
@@ -413,7 +413,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     ],
     related: [
       { label: 'Coding tools', href: '/category/coding/' },
-      { label: 'n8n plans', href: '/plans/n8n/' },
+      { label: 'n8n plans', href: '/plans/n8n-starter/' },
       {
         label: 'Credits guide',
         href: '/guides/understanding-credits-and-plan-duration/',
@@ -490,7 +490,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     ],
     related: [
       { label: 'ChatGPT plans', href: '/plans/chatgpt/' },
-      { label: 'n8n plans', href: '/plans/n8n/' },
+      { label: 'n8n plans', href: '/plans/n8n-starter/' },
       {
         label: 'Credits and usage guide',
         href: '/guides/understanding-credits-and-plan-duration/',
@@ -585,7 +585,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
       },
     ],
     related: [
-      { label: 'Software listings', href: '/category/software/' },
+      { label: 'Productivity listings', href: '/category/productivity/' },
       {
         label: 'Shared versus private access',
         href: '/guides/private-shared-workspace-access/',
@@ -629,7 +629,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
       },
     ],
     related: [
-      { label: 'Google listings', href: '/plans/google/' },
+      { label: 'Google AI listings', href: '/plans/google-ai/' },
       { label: 'Entertainment listings', href: '/category/entertainment/' },
       {
         label: 'Seller warranty vs vendor warranty',
@@ -687,7 +687,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
   cursor: {
     heading: 'Cursor Pro API credits, Ultra monthly and Pro annual are different purchases',
     intro:
-      'This collection lists seven rows, and they are not seven prices for one plan: the most buyable is Cursor Pro as API access with 400 credits/day for 1 month at PKR 4,250 (full warranty), two Cursor Ultra listings for 1 month (PKR 35,739 with a 24-hour seller warranty label and PKR 38,678 with a 7-day label), one Cursor Pro Redeem listing for 12 months at PKR 41,635 with no warranty promised, and three pending Ultra/Super/Premium rows still awaiting verification. Other API-credit Cursor offers sit in the separate API collection.',
+      'Cursor rows are not prices for one plan: the most buyable is Cursor Pro as API access with 400 credits/day for 1 month (full warranty), while Ultra listings, a Pro Redeem annual row and other tiers are different purchases at different prices. Other API-credit Cursor offers sit in the separate API collection. Compare the exact row, term and warranty before paying.',
     choose: [
       'Decide the tier and term first: Pro by API credits, Ultra by the month and Pro Redeem by the year cannot be compared by headline price alone; the annual row works out far lower per month but commits you for a year with no warranty promised.',
       'Confirm what access is actually delivered for the exact product ID — API credits, account, redeem code or shared seat — plus the usage allowance and start and end dates, in writing before paying.',
@@ -697,7 +697,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
       {
         question: 'Is there a Cursor Pro monthly plan listed here?',
         answer:
-          'Yes. Cursor Pro is listed at PKR 4,250 for 1 month as API access with 400 credits/day (full warranty). That is API-credit access, not a standard Cursor subscription seat — confirm the credit allowance and how access is delivered on WhatsApp before paying. The Ultra monthly prices are a different tier, not the Pro price.',
+          'Yes. Cursor Pro is listed for 1 month as API access with 400 credits/day (full warranty) — see the hero price at the top of this page. That is API-credit access, not a standard Cursor subscription seat — confirm the credit allowance and how access is delivered on WhatsApp before paying. The Ultra monthly prices are a different tier, not the Pro price.',
       },
       {
         question: 'Why is one month of Ultra close to a year of Pro?',
@@ -714,7 +714,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
       },
     ],
     sources: [{ label: 'Cursor', href: 'https://cursor.com/' }],
-    checked: '2026-12-23',
+    checked: '2026-12-29',
   },
 };
 

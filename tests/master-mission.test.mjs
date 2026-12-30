@@ -22,7 +22,7 @@ test('every hand-curated hero routes to its own collection', () => {
       /^  (\w+): \{\n    productId: '(PK-[A-Z0-9]+)',/gm
     ),
   ];
-  assert.equal(entries.length, 13, '13 hand-curated heroes');
+  assert.equal(entries.length, 12, '12 hand-curated heroes');
   for (const [, slug, id] of entries) {
     const row = catalog.find((p) => p.id === id);
     assert.ok(row, `${id} exists`);
@@ -32,10 +32,11 @@ test('every hand-curated hero routes to its own collection', () => {
       `${slug} hero ${id} must live in /plans/${slug}/, not /plans/${collectionSlug(row)}/`
     );
   }
-  // The Cursor defect specifically: Pro PKR 4,250, not Ultra PKR 35,739.
-  const cursor = catalog.find((p) => p.id === 'PK-731C38972576');
+  // The Cursor defect specifically: the API-credit Pro hero routes to the
+  // Cursor collection, not the API collection or an Ultra/redeem row.
+  const cursor = catalog.find((p) => p.id === 'PK-62623C2DDFD1');
   assert.equal(collectionSlug(cursor), 'cursor');
-  assert.equal(cursor.price, 4250);
+  assert.equal(cursor.price, 5290);
 });
 
 test('product titles are short, unique and price-led; metas fit 160', () => {
@@ -73,15 +74,19 @@ test('brand entity is Ai Tools PK with AiToolsPk as alternate name', () => {
 });
 
 test('zero-approved collections are noindex and out of the sitemap', () => {
-  for (const slug of ['roblox', 'mb']) {
-    const rows = listed.filter((p) => collectionSlug(p) === slug);
-    assert.ok(rows.length > 0, slug);
-    assert.equal(
-      rows.filter((p) => p.approval === 'approved').length,
-      0,
-      `${slug} has no approved product`
-    );
+  // Migrated catalog: every row is approved, so no collection is
+  // zero-approved today; the gate must remain for future pending rows.
+  const bySlug = new Map();
+  for (const p of listed) {
+    const rows = bySlug.get(collectionSlug(p)) ?? [];
+    rows.push(p);
+    bySlug.set(collectionSlug(p), rows);
   }
+  for (const [slug, rows] of bySlug)
+    assert.ok(
+      rows.some((p) => p.approval === 'approved'),
+      `${slug} has an approved product`
+    );
   assert.match(
     read('src/app/plans/[slug]/page.tsx'),
     /collection\.approvedCount === 0/
@@ -109,31 +114,21 @@ test('collection brand display names are not raw lowercase labels', () => {
   );
 });
 
-test('quote refresh: 151 verified 2026-12-25, supplier-OOS unconfirmed', () => {
-  // 2026-12-25 Canboso snapshot: 151 approved exact-match rows re-dated
-  // (price kept); 32 approved rows still carry the 2026-12-22 quote.
-  assert.equal(
-    catalog.filter((p) => p.approval === 'approved' && p.date === '2026-12-25')
-      .length,
-    151
+test('quote dates: migrated catalog is one dated snapshot, stock gates purchase', () => {
+  // Catalog migration 2026-12-29: every variant carries the migration
+  // quote date; purchasability follows stock, never the date alone.
+  assert.equal(catalog.length, 1138);
+  assert.ok(catalog.every((p) => p.date === '2026-12-29'));
+  assert.equal(catalog.filter((p) => p.stock === 'in-stock').length, 778);
+  assert.equal(catalog.filter((p) => p.stock === 'out-of-stock').length, 360);
+  assert.ok(
+    catalog
+      .filter((p) => p.stock === 'out-of-stock')
+      .every((p) => p.purchasable === false)
   );
-  assert.equal(
-    catalog.filter((p) => p.approval === 'approved' && p.date === '2026-12-22')
-      .length,
-    32
-  );
-  // 88 approved unconfirmed after 2026-12-23 + 28 approved flips from the
-  // 2026-12-25 snapshot (supplier OOS/removed; rest of the 45 were pending).
-  assert.equal(
-    catalog.filter(
-      (p) => p.approval === 'approved' && p.stock === 'unconfirmed'
-    ).length,
-    116
-  );
-  // Prices were not touched by the refresh: hero figures still match.
-  const cursor = catalog.find((p) => p.id === 'PK-731C38972576');
-  assert.equal(cursor.date, '2026-12-25');
-  assert.equal(cursor.price, 4250);
+  const cursor = catalog.find((p) => p.id === 'PK-62623C2DDFD1');
+  assert.equal(cursor.date, '2026-12-29');
+  assert.equal(cursor.price, 5290);
 });
 
 test('discovery generator has no mojibake and states brand + counts', () => {

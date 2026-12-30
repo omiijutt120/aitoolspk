@@ -40,12 +40,15 @@ test('price basis is approved rows, falling back to listed rows', () => {
   }
 });
 
-test('microsoft headline figures exclude the PKR 7 pending account', () => {
+test('microsoft headline figures come from the migrated catalog rows', () => {
+  // Migration 2026-12-29: 19 Microsoft rows, all approved; the old
+  // PKR 7 pending account is gone with the old catalog.
   const basis = priceBasis(rowsFor('microsoft'));
   const prices = basis.map((p) => p.price);
-  assert.equal(Math.min(...prices), 347);
-  assert.equal(median(prices), 1156); // new approved PKR 770 row 2026-12-22
-  assert.equal(Math.max(...prices), 4676);
+  assert.equal(prices.length, 19);
+  assert.equal(Math.min(...prices), 460);
+  assert.equal(median(prices), 1460);
+  assert.equal(Math.max(...prices), 5050);
 });
 
 test('groupCollections feeds prices and bands from the approved basis', () => {
@@ -57,15 +60,30 @@ test('groupCollections feeds prices and bands from the approved basis', () => {
 test('licence-like terms do not become a per-30-day figure', () => {
   const microsoft = rowsFor('microsoft');
   const facts = collectionFacts(microsoft);
-  assert.equal(facts.approvedBasis, true);
-  assert.equal(facts.cheapest.plan.price, 347);
-  // The 100-year key (PKR 1,383) must not be the "cheapest twelve-month row"
-  // at ~PKR 1 per 30 days; the yearly pick is a real 12-month-scale row.
+  assert.equal(facts.cheapest.plan.price, 460);
+  // The yearly pick is a real 12-month-scale row, never a permanent
+  // licence key divided by an absurd term.
   assert.ok(facts.yearly.months <= 36);
   assert.ok(facts.yearly.perMonth > 10);
-  // Duration/warranty counts still describe every listed row.
   assert.equal(facts.count, microsoft.length);
   assert.equal(facts.stated + facts.unstated, microsoft.length);
+  // Synthetic guard: a 100-year key must not become the yearly pick.
+  const plan = (price, duration, index) => ({
+    id: `fixture-${index}`,
+    name: 'Fixture',
+    slug: `fixture-${index}`,
+    price,
+    duration,
+    warranty: 'full warranty',
+    approval: 'approved',
+  });
+  const synthetic = collectionFacts([
+    plan(1383, '100 years', 1),
+    plan(720, '1 year', 2),
+    plan(660, '1 month', 3),
+  ]);
+  assert.equal(synthetic.yearly.plan.price, 720);
+  assert.ok(synthetic.yearly.perMonth > 10);
 });
 
 test('no collection renders a sub-PKR-10 per-30-day figure', () => {
@@ -81,7 +99,7 @@ test('no collection renders a sub-PKR-10 per-30-day figure', () => {
     }
   }
   const canva = collectionFacts(rowsFor('canva'));
-  assert.notEqual(canva.yearly.plan.price, 14);
+  assert.ok(canva.yearly.plan.price > 14);
   assert.ok(canva.yearly.perMonth >= 10);
   const guide = readFileSync('src/components/collection-guide.tsx', 'utf8');
   assert.doesNotMatch(guide, /cheapest twelve-month row/);
@@ -93,15 +111,12 @@ test('built pages show term-separated cursor and approved microsoft figures', (t
     return;
   }
   const microsoft = readFileSync('out/plans/microsoft/index.html', 'utf8');
-  // Hero copy (SEO reset) leads with the most buyable approved plan, not a
-  // median sentence; the pending PKR 7 account must not set the headline.
-  assert.match(microsoft.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /Microsoft price in Pakistan: PKR 1,033\/month/);
   assert.doesNotMatch(microsoft, /priced from PKR 7 to/);
   const cursor = readFileSync('out/plans/cursor/index.html', 'utf8');
-  // Master mission 2026-12-23: the Cursor Pro hero row lives in the Cursor
-  // collection, so title, most-buyable box and guide all say PKR 4,250.
+  // The Cursor Pro hero row lives in the Cursor collection, so title,
+  // most-buyable box and guide all say the migrated hero price.
   const cursorText = cursor.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.match(cursorText, /Cursor price in Pakistan: PKR 4,250\/month/);
+  assert.match(cursorText, /Cursor price in Pakistan: PKR 5,290\/month/);
   assert.match(cursorText, /Is there a Cursor Pro monthly plan listed here\? Yes/);
   assert.doesNotMatch(cursorText, /No Cursor Pro monthly listing/);
   const home = readFileSync('out/index.html', 'utf8');

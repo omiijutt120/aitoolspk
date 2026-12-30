@@ -324,14 +324,18 @@ export function CatalogBrowser({
   }, [source, fuse, debounced, params]);
   const grouped = !collection;
   const collections = useMemo(() => {
-    const result = all ? groupCollections(filtered) : [...initialCollections];
+    const result = all
+      ? groupCollections(filtered, {
+          preserveOrder: Boolean(debounced.trim()),
+        })
+      : [...initialCollections];
     if (params.get('sort') === 'price-asc') result.sort((a, b) => cardPrice(a) - cardPrice(b));
     else if (params.get('sort') === 'price-desc')
       result.sort((a, b) => cardPrice(b) - cardPrice(a));
     else if (params.get('sort') === 'name')
       result.sort((a, b) => a.title.localeCompare(b.title));
     return result;
-  }, [all, filtered, initialCollections, params]);
+  }, [all, filtered, initialCollections, params, debounced]);
   const itemCount = grouped
     ? collections.length
     : all
@@ -399,7 +403,9 @@ export function CatalogBrowser({
   );
   const suggestions =
     q.trim().length > 1 && q === debounced && fuse
-      ? groupCollections(fuse.search(q).map((r) => r.item)).slice(0, 4)
+      ? groupCollections(fuse.search(q).map((r) => r.item), {
+          preserveOrder: true,
+        }).slice(0, 4)
       : [];
   const shortcuts = [
     'chatgpt',

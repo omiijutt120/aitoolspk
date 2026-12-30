@@ -135,7 +135,7 @@ const originalGuides: BuyingGuide[] = [
         links: [
           { label: 'Compare API plans', href: '/plans/api/' },
           { label: 'ElevenLabs plans', href: '/plans/elevenlabs/' },
-          { label: 'n8n plans', href: '/plans/n8n/' },
+          { label: 'n8n plans', href: '/plans/n8n-starter/' },
         ],
       },
       {

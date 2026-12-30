@@ -95,3 +95,18 @@ test('QR encoder produces structurally valid codes within capacity', () => {
   assert.equal(qrMatrix('x'.repeat(214)), null);
   assert.equal(qrMatrix(''), null);
 });
+
+test('image compressor target-KB mode and blob CSP are wired', () => {
+  // 2026-12-30: target-size presets shipped; the CSP must allow blob:
+  // images or URL.createObjectURL uploads/results are blocked and every
+  // free image tool fails with "could not be read as an image".
+  const widget = readFileSync('src/components/free-tool-image.tsx', 'utf8');
+  assert.ok(widget.includes('compressToTarget'));
+  assert.ok(widget.includes('[20, 50, 100, 200]'));
+  assert.ok(registry.includes('Compress to 50KB, 100KB or Any Target Size'));
+  for (const file of ['src/app/layout.tsx', 'public/_headers'])
+    assert.ok(
+      readFileSync(file, 'utf8').includes("img-src 'self' data: blob:"),
+      `${file} CSP allows blob: images`
+    );
+});

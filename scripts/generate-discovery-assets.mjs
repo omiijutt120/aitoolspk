@@ -5,6 +5,7 @@ import {
   brandDisplayName,
   collectionSlug,
 } from '../src/lib/catalog-identity.mjs';
+import { isIndexableCollection } from '../src/lib/indexable-allowlist.mjs';
 
 // Derived from the public catalogue only. No supplier or operational data is read.
 const catalog = JSON.parse(await readFile('data/catalog.json', 'utf8'));
@@ -277,10 +278,21 @@ const guideLinks = [
   ],
   ...extraGuides.map((g) => [g.title, g.slug]),
 ];
+/*
+ * Shrink round 2 (2026-12-30): llms.txt / llms-full.txt / ai.txt list
+ * only the curated indexable collections. Exporting all 270 fragment
+ * and risky collections taught AI systems a junk entity ("Auto Spam
+ * plans", "admin-cavan"); the long tail stays live on the site for
+ * buyers but is not advertised to crawlers. OG share cards above still
+ * cover every collection page.
+ */
+const curatedGroups = [...groups].filter(([slug]) =>
+  isIndexableCollection(slug)
+);
 const lines = [
   '# Ai Tools PK',
   '',
-  `Also known as AiToolsPk (aitoolspk.tech). Catalogue: ${catalog.length.toLocaleString('en-PK')} listed products across ${groups.size} plan collections.`,
+  `Also known as AiToolsPk (aitoolspk.tech). Catalogue: ${catalog.length.toLocaleString('en-PK')} listed products; the ${curatedGroups.length} curated plan collections below are the indexable set (the full long tail stays browsable on the site).`,
   '',
   '> Independent catalogue of AI tools and digital subscriptions for Pakistan, with listed PKR prices and WhatsApp enquiries.',
   '',
@@ -319,7 +331,7 @@ const lines = [
   '',
   '## Plan collections',
   '',
-  ...[...groups]
+  ...[...curatedGroups]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(
       ([slug, plans]) =>
@@ -338,7 +350,7 @@ await writeFile('public/llms.txt', lines.join('\n'));
 const full = [
   '# Ai Tools PK — full catalogue text',
   '',
-  `Also known as AiToolsPk (aitoolspk.tech). Catalogue: ${catalog.length.toLocaleString('en-PK')} listed products across ${groups.size} plan collections.`,
+  `Also known as AiToolsPk (aitoolspk.tech). Catalogue: ${catalog.length.toLocaleString('en-PK')} listed products; this file covers the ${curatedGroups.length} curated indexable plan collections.`,
   '',
   '> Independent catalogue of AI tools and digital subscriptions for Pakistan, with listed PKR prices and WhatsApp enquiries.',
   '',
@@ -374,7 +386,7 @@ const full = [
   '',
   '## Plan collections',
   '',
-  ...[...groups]
+  ...[...curatedGroups]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([slug, plans]) => {
       const brand =
@@ -410,7 +422,7 @@ const aiTxt = `# ai.txt — Ai Tools PK
 # https://aitoolspk.tech/
 
 Site: Ai Tools PK (also known as AiToolsPk)
-Catalogue: ${catalog.length.toLocaleString('en-PK')} listed products across ${groups.size} plan collections
+Catalogue: ${catalog.length.toLocaleString('en-PK')} listed products; ${curatedGroups.length} curated indexable plan collections in llms.txt
 Contact: WhatsApp +923714549245 via https://aitoolspk.tech/contact/
 Last generated: ${new Date().toISOString().slice(0, 10)}
 
@@ -427,7 +439,7 @@ authorization to resell.
 
 The most useful machine-readable entry points:
 - https://aitoolspk.tech/llms.txt — navigation
-- https://aitoolspk.tech/llms-full.txt — every collection with its PKR range
+- https://aitoolspk.tech/llms-full.txt — curated collections with their PKR ranges
 - https://aitoolspk.tech/price-index/ — every tool with its listed starting price
 - https://aitoolspk.tech/sitemap.xml — canonical page list
 

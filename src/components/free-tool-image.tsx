@@ -144,6 +144,11 @@ export function ImageCompressor() {
   const [result, setResult] = useState<{ blob: Blob; url: string } | null>(
     null
   );
+  // Target-size mode (2026-12-29 patch): form portals cap uploads in KB,
+  // not quality %, so search quality (then dimensions) to fit a cap.
+  const [targetKb, setTargetKb] = useState(50);
+  const [targetBusy, setTargetBusy] = useState(false);
+  const [targetNote, setTargetNote] = useState('');
 
   useEffect(() => {
     if (!loaded) return;
@@ -167,6 +172,54 @@ export function ImageCompressor() {
     };
   }, [loaded, quality, maxWidth, format]);
 
+  const compressToTarget = async () => {
+    if (!loaded || targetBusy) return;
+    setTargetBusy(true);
+    setTargetNote('');
+    try {
+      // Counted as KB x 1000 so the result passes either KB definition.
+      const targetBytes = Math.max(5, targetKb) * 1000;
+      let width = Math.min(loaded.img.naturalWidth, maxWidth);
+      let best: { blob: Blob; width: number; quality: number } | null = null;
+      for (let attempt = 0; attempt < 14 && !best; attempt++) {
+        const height = (loaded.img.naturalHeight * width) / loaded.img.naturalWidth;
+        const canvas = drawScaled(loaded.img, width, height, format === 'image/jpeg');
+        // Prefer shrinking dimensions over quality below 30, except once
+        // the image is already small.
+        let lo = width <= 300 ? 5 : 30;
+        let hi = 95;
+        while (lo <= hi) {
+          const q = Math.floor((lo + hi) / 2);
+          const blob = await canvasBlob(canvas, format, q / 100);
+          if (blob.size <= targetBytes) {
+            best = { blob, width: canvas.width, quality: q };
+            lo = q + 1;
+          } else hi = q - 1;
+        }
+        if (!best) {
+          if (width <= 80) break;
+          width = Math.max(80, Math.floor(width * 0.8));
+        }
+      }
+      const found = best as { blob: Blob; width: number; quality: number } | null;
+      if (found) {
+        setResult((prev) => {
+          if (prev) URL.revokeObjectURL(prev.url);
+          return { blob: found.blob, url: URL.createObjectURL(found.blob) };
+        });
+        setTargetNote(
+          `Fits under ${targetKb} KB: ${kb(found.blob.size)} at ${found.width}px wide, quality ${found.quality}.`
+        );
+      } else {
+        setTargetNote(
+          `Could not reach ${targetKb} KB even at 80px wide — try a larger target.`
+        );
+      }
+    } finally {
+      setTargetBusy(false);
+    }
+  };
+
   return (
     <div className="free-tool-body">
       <FilePicker label="Choose an image to compress" onFiles={pick} />
@@ -181,7 +234,7 @@ export function ImageCompressor() {
                 min={10}
                 max={100}
                 value={quality}
-                onChange={(e) => setQuality(Number(e.target.value))}
+                onChange={(e) => { setQuality(Number(e.target.value)); setTargetNote(''); }}
               />
             </label>
             <label>
@@ -191,20 +244,53 @@ export function ImageCompressor() {
                 min={50}
                 max={8000}
                 value={maxWidth}
-                onChange={(e) => setMaxWidth(Number(e.target.value) || 1920)}
+                onChange={(e) => { setMaxWidth(Number(e.target.value) || 1920); setTargetNote(''); }}
               />
             </label>
             <label>
               Format
               <select
                 value={format}
-                onChange={(e) => setFormat(e.target.value as typeof format)}
+                onChange={(e) => { setFormat(e.target.value as typeof format); setTargetNote(''); }}
               >
                 <option value="image/webp">WebP (smallest)</option>
                 <option value="image/jpeg">JPG (most compatible)</option>
               </select>
             </label>
           </div>
+          <div className="free-tool-controls">
+            <label>
+              Target size for form uploads (KB)
+              <input
+                type="number"
+                min={5}
+                max={5000}
+                value={targetKb}
+                onChange={(e) => setTargetKb(Number(e.target.value) || 50)}
+              />
+            </label>
+          </div>
+          <div className="free-tool-actions">
+            {[20, 50, 100, 200].map((preset) => (
+              <button
+                key={preset}
+                className="button outline small"
+                onClick={() => setTargetKb(preset)}
+              >
+                {preset} KB
+              </button>
+            ))}
+            <button
+              className="button"
+              disabled={targetBusy}
+              onClick={compressToTarget}
+            >
+              {targetBusy
+                ? 'Compressing…'
+                : `Compress to under ${targetKb} KB`}
+            </button>
+          </div>
+          {targetNote && <p className="free-tool-note">{targetNote}</p>}
           <div className="free-tool-compare">
             <Preview loaded={loaded} />
             {result && (

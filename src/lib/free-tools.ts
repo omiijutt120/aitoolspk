@@ -57,18 +57,24 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'image-compressor',
     name: 'Image Compressor',
-    title: 'Free Image Compressor — Reduce JPG, PNG and WebP Size Online',
+    title: 'Free Image Compressor — Compress to 50KB, 100KB or Any Target Size',
     description:
-      'Compress images in your browser: pick a quality and maximum width, see the new file size, and download. Free, private, no upload and no sign-up.',
+      'Compress an image to under 20KB, 50KB, 100KB or any target size for form uploads, or set quality yourself. Free, private, no upload and no sign-up.',
     intro:
-      'Large photos slow down WhatsApp sharing, listings and websites. Drop an image here, choose a quality level and an optional maximum width, and download a smaller JPG or WebP. You see the before and after size before you save, so you can trade quality against kilobytes with your eyes open. Processing happens on your device.',
+      'Large photos slow down WhatsApp sharing, listings and websites. Drop an image here, choose a quality level and an optional maximum width, and download a smaller JPG or WebP. You see the before and after size before you save, so you can trade quality against kilobytes with your eyes open. Processing happens on your device. Many job, admission and exam forms cap photo uploads at a fixed size in kilobytes rather than a quality percentage, so the target-size mode works backwards from that cap: pick 20, 50, 100 or 200 KB (or type your form\'s exact limit) and it finds the best quality that fits. Always check the limit stated on your own form.',
     category: 'Image',
     howTo: [
       'Choose a JPG, PNG or WebP image.',
       'Set quality (80 is a good start) and, if needed, a maximum width.',
       'Compare the original and compressed sizes, then download.',
+      'For a form with a size cap, pick a target (20/50/100/200 KB or custom) and press “Compress to under … KB” instead of guessing with the slider.',
     ],
     faqs: [
+      {
+        question: 'How do I compress a photo to under 50 KB for a form?',
+        answer:
+          'Choose the photo, tap the 50 KB preset, then “Compress to under 50 KB”. The tool searches for the highest quality that fits under the cap and shrinks the dimensions only if quality alone is not enough. The result is counted as 50,000 bytes, so it passes whether the portal counts 1 KB as 1,000 or 1,024 bytes. Check your form\'s exact stated limit and format (most want JPG) before uploading.',
+      },
       {
         question: 'Which format should I download?',
         answer:

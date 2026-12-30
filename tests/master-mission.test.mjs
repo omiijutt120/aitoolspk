@@ -107,7 +107,7 @@ test('collection brand display names are not raw lowercase labels', () => {
       `${slug} display brand "${display}" starts lowercase`
     );
   }
-  assert.equal(brandDisplayName({ brandSlug: 'mb', brand: 'mb' }), 'MB');
+  assert.equal(brandDisplayName({ brandSlug: 'mb', brand: 'mb' }), 'MB Bank');
   assert.equal(
     brandDisplayName({ brandSlug: 'amazon-prime', brand: 'amazon prime' }),
     'Amazon Prime'

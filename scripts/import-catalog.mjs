@@ -8,6 +8,10 @@ import {
   mergePremiumProducts,
   preserveCommittedReviews,
 } from './premium-catalog.mjs';
+import {
+  CANONICAL_PARENTS,
+  detectCanonicalParent,
+} from '../src/lib/catalog-parents.mjs';
 
 export function clean(value = '') {
   return String(value)
@@ -111,16 +115,16 @@ const brandRules = [
   ['genspark', 'Genspark', /genspark/i, 'ai-chat'],
   ['pixverse', 'PixVerse', /pixverse/i, 'video'],
   ['crunchyroll', 'Crunchyroll', /crunchyroll/i, 'entertainment'],
-  ['express', 'express', /express\s*vpn/i, 'security'],
-  ['hma-vpn', 'hma vpn', /\bhma\b/i, 'security'],
-  ['proton', 'proton', /proton\s*vpn/i, 'security'],
-  ['openart', 'openart', /open\s?art/i, 'design'],
-  ['krea', 'krea', /\bkrea\b/i, 'design'],
-  ['seedance', 'seedance', /seedance/i, 'video'],
-  ['wispr-flow', 'wispr flow', /wispr flow/i, 'productivity'],
+  ['express', 'ExpressVPN', /express\s*vpn/i, 'security'],
+  ['hma-vpn', 'HMA VPN', /\bhma\b/i, 'security'],
+  ['proton', 'Proton', /proton\s*vpn/i, 'security'],
+  ['openart', 'OpenArt', /open\s?art/i, 'design'],
+  ['krea', 'Krea', /\bkrea\b/i, 'design'],
+  ['seedance-ai', 'Seedance', /seedance/i, 'video'],
+  ['wispr-flow', 'Wispr Flow', /wispr flow/i, 'productivity'],
   ['vidiq', 'vidIQ', /vidiq/i, 'youtube-seo'],
-  ['meitu', 'meitu', /meitu/i, 'design'],
-  ['wink', 'wink', /\bwink\b/i, 'video'],
+  ['meitu', 'Meitu', /meitu/i, 'design'],
+  ['wink', 'Wink', /\bwink\b/i, 'video'],
 ];
 export function normalize(row, approvals = {}, brands = {}, inventory = {}) {
   if (!row.ProductID || !row.Name) throw new Error('Missing required identity');
@@ -137,17 +141,28 @@ export function normalize(row, approvals = {}, brands = {}, inventory = {}) {
   const review = approvals[id] || {};
   const name = clean(row.Name);
   if (!name || name.includes('\uFFFD')) throw new Error('Invalid UTF-8 name');
-  const match = brandRules.find((r) => r[2].test(`${name} ${row.Category}`));
-  const brand =
-    match?.[1] ??
-    clean(
-      row.Category === 'none'
-        ? 'Digital tools'
-        : row.Category.replace(/_/g, ' ')
-    );
-  const brandSlug = match?.[0] ?? slug(brand);
-  let category = match?.[3] ?? 'software';
-  if (/vpn|antivirus|kaspersky|proton|proxy/i.test(name)) category = 'security';
+  /* Parent fix (2026-12-30): the canonical parent registry decides the
+   * parent from the whole supplier name — plan words, credit amounts,
+   * durations, countries and seller noise never mint a fragment parent,
+   * and the generic VPN bucket splits by provider. brandRules remain
+   * only as a fallback for brands not yet in the registry; a name with
+   * no recognizable brand parks in the digital-tools review bucket
+   * instead of becoming a parent named after generic words. */
+  const canonical = detectCanonicalParent(name);
+  const match = canonical
+    ? null
+    : brandRules.find((r) => r[2].test(`${name} ${row.Category}`));
+  const brand = canonical
+    ? CANONICAL_PARENTS[canonical].name
+    : (match?.[1] ?? 'Digital tools');
+  const brandSlug = canonical ?? match?.[0] ?? 'digital-tools';
+  let category = canonical
+    ? CANONICAL_PARENTS[canonical].category
+    : (match?.[3] ?? 'software');
+  if (canonical) {
+    /* canonical category stands */
+  } else if (/vpn|antivirus|kaspersky|proton|proxy/i.test(name))
+    category = 'security';
   else if (
     /youtube|netflix|spotify|prime video|xbox|roblox|tv360|iqiyi|fpt|galaxy play|youku|vieon/i.test(
       name

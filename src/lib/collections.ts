@@ -1,9 +1,13 @@
 import type { Product } from './types';
-import { homeSelection, orderCatalog } from './catalog-order';
+import { orderCatalog } from './catalog-order';
 import { brandDisplayName, collectionSlug } from './catalog-identity.mjs';
 import { durationBand } from './duration-band';
 import { heroSkus, type HeroSku } from './hero-skus';
-import { isIndexableCollection } from './indexable-allowlist.mjs';
+import {
+  PRIORITY_COLLECTIONS,
+  isIndexableCollection,
+} from './indexable-allowlist.mjs';
+import { CANONICAL_PARENTS } from './catalog-parents.mjs';
 export { collectionSlug } from './catalog-identity.mjs';
 
 /** Cheapest and middle listed quote inside one normalized duration band. */
@@ -53,6 +57,12 @@ export type PlanCollection = {
   bandsComparable: boolean;
   categories: string[];
   isApi: boolean;
+  /**
+   * Link override for parents whose rows all route to the API collection
+   * (DeepSeek, Qwen): the card links to the API collection filtered to
+   * that brand instead of a /plans/<slug>/ page that does not exist.
+   */
+  href?: string;
   /** Most buyable standard plan; titles/cards lead with its price. */
   hero: HeroSku | null;
 };
@@ -63,10 +73,7 @@ export function collectionProducts(input: Product[], slug: string): Product[] {
   );
 }
 
-function summarizeBand(
-  prices?: number[],
-  floor?: Product
-): BandSummary | null {
+function summarizeBand(prices?: number[], floor?: Product): BandSummary | null {
   if (!prices?.length) return null;
   const sorted = [...prices].sort((a, b) => a - b);
   const middle = Math.floor((sorted.length - 1) / 2);
@@ -144,10 +151,8 @@ export function groupCollections(
     } else {
       groups.set(slug, {
         slug,
-        title:
-          slug === 'api' ? 'API plans' : `${brandDisplayName(p)} plans`,
-        brand:
-          slug === 'api' ? 'APIs & developer tools' : brandDisplayName(p),
+        title: slug === 'api' ? 'API plans' : `${brandDisplayName(p)} plans`,
+        brand: slug === 'api' ? 'APIs & developer tools' : brandDisplayName(p),
         logo: slug === 'api' ? null : p.logo,
         count: 1,
         approvedCount: p.approval === 'approved' ? 1 : 0,
@@ -176,9 +181,7 @@ export function groupCollections(
       year: summarizeBand(totals?.year, floors?.year),
     };
     group.bandsComparable = Boolean(
-      floors?.month &&
-        floors?.year &&
-        sameFamily(floors.month, floors.year)
+      floors?.month && floors?.year && sameFamily(floors.month, floors.year)
     );
     group.hero = pickHero(group.slug, basisProducts.get(group.slug) ?? []);
   }
@@ -189,7 +192,6 @@ export function groupCollections(
     ...collections.filter((g) => g.isApi),
   ];
 }
-
 
 /**
  * Hero plan for a collection: the most buyable standard offer, so titles,
@@ -255,7 +257,9 @@ export function heroPeriodMonths(duration: string): number | null {
   const d = duration.toLowerCase();
   if (/not specified|one-time|permanent/.test(d)) return null;
   let months: number | null = null;
-  for (const match of d.matchAll(/(\d+(?:\.\d+)?)\s*(years?|months?|days?|hours?)/g)) {
+  for (const match of d.matchAll(
+    /(\d+(?:\.\d+)?)\s*(years?|months?|days?|hours?)/g
+  )) {
     const value = Number(match[1]);
     const unit = match[2];
     const asMonths = unit.startsWith('year')
@@ -326,24 +330,57 @@ export function cardPrice(c: PlanCollection): number {
 }
 
 const FAMILY_STOPWORDS = new Set([
-  'official','package','full','warranty','month','months','year','years',
-  'day','days','plan','plans','premium','version','access','account',
-  'subscription','the','and','for','with','without','no','slot','code',
-  'credit','credits','redeem','link','gift','one','time','per','in','on',
+  'official',
+  'package',
+  'full',
+  'warranty',
+  'month',
+  'months',
+  'year',
+  'years',
+  'day',
+  'days',
+  'plan',
+  'plans',
+  'premium',
+  'version',
+  'access',
+  'account',
+  'subscription',
+  'the',
+  'and',
+  'for',
+  'with',
+  'without',
+  'no',
+  'slot',
+  'code',
+  'credit',
+  'credits',
+  'redeem',
+  'link',
+  'gift',
+  'one',
+  'time',
+  'per',
+  'in',
+  'on',
 ]);
 
 /** Distinguishing product tokens: name minus brand, terms and seller noise. */
 function familyStem(p: Product): Set<string> {
   const brandTokens = new Set(
-    p.brand.toLowerCase().split(/[^a-z]+/).filter(Boolean)
+    p.brand
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter(Boolean)
   );
   return new Set(
     p.name
       .toLowerCase()
       .split(/[^a-z]+/)
       .filter(
-        (t) =>
-          t.length > 2 && !brandTokens.has(t) && !FAMILY_STOPWORDS.has(t)
+        (t) => t.length > 2 && !brandTokens.has(t) && !FAMILY_STOPWORDS.has(t)
       )
   );
 }
@@ -355,12 +392,58 @@ function sameFamily(a: Product, b: Product): boolean {
   return [...stemA].some((t) => stemB.has(t));
 }
 
+/**
+ * Every canonical parent, one card per tool (parent fix, 2026-12-30).
+ * Priority/money tools first (PRIORITY_COLLECTIONS order), then the rest
+ * by variant count, name as tie-break; the API bucket stays last.
+ * Homepage visibility is not indexability: INDEXABLE_COLLECTIONS still
+ * gates which /plans/ pages Google is asked to index.
+ *
+ * Parents whose rows are all API rows (DeepSeek, Qwen) have no collection
+ * page of their own; they still get a homepage card, synthesized from
+ * their rows and linking into the API collection filtered to the brand,
+ * so "all parents" is literally all of them.
+ */
 export function homeCollections(input: Product[]): PlanCollection[] {
-  const featured = new Set(homeSelection(input).map(collectionSlug));
-  return groupCollections(input).filter(
-    (g) =>
-      (featured.has(g.slug) || g.isApi) && isIndexableCollection(g.slug)
-  );
+  const collections = groupCollections(input);
+  const represented = new Set(collections.map((g) => g.slug));
+  const eligible = input.filter((p) => p.approval !== 'excluded');
+  for (const slug of Object.keys(CANONICAL_PARENTS)) {
+    if (represented.has(slug)) continue;
+    const rows = eligible.filter((p) => p.brandSlug === slug);
+    if (!rows.length) continue;
+    const prices = rows.map((p) => p.price).sort((a, b) => a - b);
+    const middle = Math.floor((prices.length - 1) / 2);
+    collections.push({
+      slug,
+      title: `${CANONICAL_PARENTS[slug].name} plans`,
+      brand: CANONICAL_PARENTS[slug].name,
+      logo: rows.find((p) => p.logo)?.logo ?? null,
+      count: rows.length,
+      approvedCount: rows.filter((p) => p.approval === 'approved').length,
+      minPrice: prices[0],
+      maxPrice: prices[prices.length - 1],
+      medianPrice:
+        prices.length % 2 === 0
+          ? Math.round((prices[middle] + prices[middle + 1]) / 2)
+          : prices[middle],
+      bands: { month: null, year: null },
+      bandsComparable: false,
+      categories: [CANONICAL_PARENTS[slug].category],
+      isApi: false,
+      hero: null,
+      href: `/plans/api/?brand=${encodeURIComponent(CANONICAL_PARENTS[slug].name)}`,
+    });
+  }
+  const priority = new Map(PRIORITY_COLLECTIONS.map((slug, i) => [slug, i]));
+  return collections.sort((a, b) => {
+    if (a.isApi !== b.isApi) return a.isApi ? 1 : -1;
+    const pa = priority.get(a.slug);
+    const pb = priority.get(b.slug);
+    if (pa !== undefined || pb !== undefined)
+      return (pa ?? Number.MAX_SAFE_INTEGER) - (pb ?? Number.MAX_SAFE_INTEGER);
+    return b.count - a.count || a.brand.localeCompare(b.brand);
+  });
 }
 
 /**

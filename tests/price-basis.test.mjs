@@ -41,14 +41,15 @@ test('price basis is approved rows, falling back to listed rows', () => {
 });
 
 test('microsoft headline figures come from the migrated catalog rows', () => {
-  // Migration 2026-12-29: 19 Microsoft rows, all approved; the old
-  // PKR 7 pending account is gone with the old catalog.
+  // Migration 2026-12-29 + parent fix 2026-12-30: 23 Microsoft rows
+  // (19 + 3 Windows + 1 Admin MS365 fragments merged in), all approved;
+  // the old PKR 7 pending account is gone with the old catalog.
   const basis = priceBasis(rowsFor('microsoft'));
   const prices = basis.map((p) => p.price);
-  assert.equal(prices.length, 19);
+  assert.equal(prices.length, 23);
   assert.equal(Math.min(...prices), 460);
-  assert.equal(median(prices), 1460);
-  assert.equal(Math.max(...prices), 5050);
+  assert.equal(median(prices), 1480);
+  assert.equal(Math.max(...prices), 5350);
 });
 
 test('groupCollections feeds prices and bands from the approved basis', () => {

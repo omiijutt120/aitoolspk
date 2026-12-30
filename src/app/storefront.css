@@ -443,6 +443,96 @@ body {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 26px;
 }
+/* All-parents homepage grid (parent fix): compact cards so 135 tools stay
+   scannable, plus the search/category filter above them. */
+.home-parent-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 0 22px;
+}
+.home-parent-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 280px;
+  max-width: 460px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid #dedfdb;
+  border-radius: 999px;
+}
+.home-parent-search input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border: 0 !important;
+  background: transparent !important;
+  outline: none;
+  font: inherit;
+}
+.home-parent-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.home-parent-categories button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #dedfdb;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.home-parent-categories button.selected {
+  background: #17191d;
+  border-color: #17191d;
+  color: #fff;
+}
+.home-parent-count {
+  margin: 0;
+  font-size: 13.5px;
+  color: #62666d;
+}
+.home-parent-empty {
+  padding: 28px 0 8px;
+  color: #62666d;
+}
+.home-collection-grid .collection-card-top {
+  min-height: 118px;
+}
+.home-collection-grid .collection-logo {
+  width: 76px;
+  height: 76px;
+  padding: 12px;
+}
+.home-collection-grid .collection-card-copy {
+  padding: 16px 20px 12px;
+}
+.home-collection-grid .collection-card h3 {
+  font-size: 20px;
+}
+@media (max-width: 560px) {
+  .home-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .home-collection-grid .collection-card-top {
+    min-height: 96px;
+  }
+  .home-collection-grid .collection-card-copy {
+    padding: 12px 14px 10px;
+  }
+  .home-collection-grid .collection-card h3 {
+    font-size: 16.5px;
+  }
+  .home-collection-grid .collection-card-bottom {
+    margin-inline: 14px;
+  }
+}
 .collection-card {
   display: flex;
   flex-direction: column;

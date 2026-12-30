@@ -2066,8 +2066,8 @@ input {
   summary { min-height: 44px; display: flex; align-items: center; }
 }
 @media (max-width: 768px) {
-  /* Shorten the 24k-px mobile homepage: full grids stay on desktop and
-     in the HTML; mobile shows the first rows plus View-all links. */
-  .home-collection-grid > *:nth-child(n+9) { display: none; }
+  /* Shorten the mobile homepage product rail; the all-tools parent grid
+     is never hidden — every tool stays reachable on phones, with the
+     search/filter above it doing the shortening instead. */
   .reference-product-grid > *:nth-child(n+7) { display: none; }
 }

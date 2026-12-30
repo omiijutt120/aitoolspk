@@ -413,7 +413,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     ],
     related: [
       { label: 'Coding tools', href: '/category/coding/' },
-      { label: 'n8n plans', href: '/plans/n8n-starter/' },
+      { label: 'n8n plans', href: '/plans/n8n/' },
       {
         label: 'Credits guide',
         href: '/guides/understanding-credits-and-plan-duration/',
@@ -490,7 +490,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     ],
     related: [
       { label: 'ChatGPT plans', href: '/plans/chatgpt/' },
-      { label: 'n8n plans', href: '/plans/n8n-starter/' },
+      { label: 'n8n plans', href: '/plans/n8n/' },
       {
         label: 'Credits and usage guide',
         href: '/guides/understanding-credits-and-plan-duration/',
@@ -629,7 +629,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
       },
     ],
     related: [
-      { label: 'Google AI listings', href: '/plans/google-ai/' },
+      { label: 'Google AI listings', href: '/plans/gemini/' },
       { label: 'Entertainment listings', href: '/category/entertainment/' },
       {
         label: 'Seller warranty vs vendor warranty',

@@ -52,7 +52,7 @@ export const metadata = makeMetadata(
   // Lead with most-buyable hero prices, not outlier floors (ChatGPT PKR 112,
   // Canva/CapCut PKR 14 gift rows) — the bait-floor pattern the SEO reset
   // removed from collections (master mission 2026-12-23).
-  `Compare ${stats.tools} AI tools in PKR: ${heroSkus.chatgpt.label} ${heroPrice(heroSkus.chatgpt)}, ${heroSkus.canva.label} ${heroPrice(heroSkus.canva)}, ${heroSkus.netflix.label} ${heroPrice(heroSkus.netflix)}. ${stats.offers} quotes — confirm before paying.`,
+  `Compare ${stats.tools} AI tools in PKR: ${heroSkus.chatgpt.label} ${heroPrice(heroSkus.chatgpt)}, ${heroSkus.canva.label} ${heroPrice(heroSkus.canva)}, ${heroSkus.netflix.label} ${heroPrice(heroSkus.netflix)}. Confirm before paying.`,
   '/price-index/'
 );
 

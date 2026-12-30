@@ -34,7 +34,7 @@ export function CollectionCard({
 }) {
   return (
     <Link
-      href={`/plans/${c.slug}/${query ? `?${query}` : ''}`}
+      href={c.href ?? `/plans/${c.slug}/${query ? `?${query}` : ''}`}
       className={`collection-card${c.isApi ? ' api-collection-card' : ''}`}
       prefetch={false}
       data-collection={c.slug}

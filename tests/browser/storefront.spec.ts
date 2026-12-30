@@ -23,9 +23,9 @@ const api = collectionProducts(products, 'api');
 
 test('parents partition every offer once; API plans stay separate from subscriptions', () => {
   const ordered = orderCatalog(products);
-  expect(ordered.slice(0, selection.featuredProductIds.length).map((p) => p.id)).toEqual(
-    selection.featuredProductIds
-  );
+  expect(
+    ordered.slice(0, selection.featuredProductIds.length).map((p) => p.id)
+  ).toEqual(selection.featuredProductIds);
   expect(
     ordered.slice(ordered.findIndex(isApiProduct)).every(isApiProduct)
   ).toBe(true);
@@ -97,36 +97,41 @@ test('homepage has one parent per tool, exact counts, starting prices and workin
         `PKR ${g.medianPrice.toLocaleString('en-PK')}`
       );
     }
-    expect((await request.get(`/plans/${g.slug}/`)).status()).toBe(200);
+    expect(
+      (
+        await request.get((g.href ?? `/plans/${g.slug}/`).split('?')[0])
+      ).status()
+    ).toBe(200);
   }
   await expect(cards.last()).toHaveAttribute('data-collection', 'api');
   expect(requests).toEqual([]);
 });
 
-test('both discovery links work; plan search opens its matching parent with the query preserved', async ({
+test('homepage parent search/filter narrows to one card per tool; browse-all opens the catalogue', async ({
   page,
 }) => {
   await page.goto('/');
   await expect(page.locator('.featured-catalog-heading')).toContainText(
     `${products.filter((p) => p.approval === 'approved').length} approved plans`
   );
+  const cards = page.locator('.home-collection-grid .collection-card');
+  await expect(cards).toHaveCount(home.length);
+  await page.getByLabel('Search tools').fill('higgsfield');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAttribute('data-collection', 'higgfield');
+  await page.getByLabel('Search tools').fill('nordvpn');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAttribute('data-collection', 'nordvpn');
+  await page.getByLabel('Search tools').fill('');
   await page
-    .getByRole('link', { name: 'Find your next tool', exact: true })
+    .locator('.home-parent-categories')
+    .getByRole('button', { name: 'Security', exact: true })
     .click();
-  await expect(page.locator('#catalog-search')).toBeFocused();
-  await page.locator('#catalog-search').fill('Microsoft Copilot');
-  await expect(page.locator('.collection-card').first()).toContainText(
-    /Microsoft/i
-  );
-  await page.locator('#catalog-search').press('Escape');
-  await page.locator('.collection-card').first().click();
-  await expect(page.locator('.product-card').first()).toContainText(
-    /Microsoft Copilot/i
-  );
-  await page.goto('/');
+  await expect(cards.first()).toHaveAttribute('data-collection', 'express');
+  expect(await cards.count()).toBeLessThan(home.length);
   await page
     .locator('.featured-catalog-heading')
-    .getByRole('link', { name: /Show all tools/ })
+    .getByRole('link', { name: /Browse all plans/ })
     .click();
   await expect(page.locator('.result-count strong')).toHaveText(
     String(products.length)

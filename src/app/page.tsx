@@ -7,7 +7,7 @@ import { CategoryIcon } from '@/components/icon';
 import { Steps } from '@/components/steps';
 import { FaqList } from '@/components/faq';
 import { BlogCard } from '@/components/blog-card';
-import { CollectionCard } from '@/components/collection-card';
+import { HomeParentGrid } from '@/components/home-parent-grid';
 import { groupCollections, homeCollections } from '@/lib/collections';
 import { heroSkus, heroPrice } from '@/lib/hero-skus';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
@@ -35,7 +35,6 @@ export default function Home() {
   const picks = featured.slice(0, 6);
   const selected = homeCollections(products);
   const allCollections = groupCollections(products);
-  const collectionCount = allCollections.length;
   return (
     <div className="reference-home">
       <section className="reference-hero">
@@ -157,14 +156,10 @@ export default function Home() {
 
       <section className="reference-catalog" aria-labelledby="featured-heading">
         <div className="reference-section-heading featured-catalog-heading">
-          <div><span className="reference-overline">✦ EXPLORE THE CATALOGUE</span><h2 id="featured-heading">Featured tools</h2><p className="featured-catalog-count">{selected.length} featured collections · <strong>{approvedCount} approved plans</strong> across {collectionCount} collections</p></div>
-          <span className="reference-catalog-actions"><Link className="reference-secondary" href="/tools/?focus=search">Find your next tool</Link><Link className="reference-view-all" href="/tools/">Show all tools <ArrowRight size={16}/></Link></span>
+          <div><span className="reference-overline">✦ EXPLORE THE CATALOGUE</span><h2 id="featured-heading">All tools, one card each</h2><p className="featured-catalog-count">{selected.length} tools · <strong>{approvedCount} approved plans</strong> — every plan for a tool lives on its one card, from ChatGPT Plus to NordVPN</p></div>
+          <span className="reference-catalog-actions"><Link className="reference-view-all" href="/tools/">Browse all plans <ArrowRight size={16}/></Link></span>
         </div>
-        <div className="collection-grid home-collection-grid">
-          {selected.map((collection) => (
-            <CollectionCard key={collection.slug} collection={collection} />
-          ))}
-        </div>
+        <HomeParentGrid collections={selected} />
       </section>
 
       <section className="reference-how" id="ordering"><div><span className="reference-overline">SIMPLE & STRAIGHTFORWARD</span><h2>Find it. Confirm it. Get started.</h2></div><Steps/></section>

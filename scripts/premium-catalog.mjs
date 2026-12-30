@@ -1,5 +1,9 @@
 import { createHash } from 'node:crypto';
 import { unspecified } from '../src/lib/seo-publication.mjs';
+import {
+  CANONICAL_PARENTS,
+  canonicalParentSlug,
+} from '../src/lib/catalog-parents.mjs';
 
 const publicText = (value) =>
   String(value)
@@ -27,6 +31,16 @@ export function premiumProducts(
       'Premium catalog requires its actual price confirmation date'
     );
   return document.products.flatMap((entry) => {
+    /* Parent fix: premium offers join the one canonical parent per tool. */
+    entry = {
+      ...entry,
+      brandSlug: canonicalParentSlug(entry),
+    };
+    const parent = CANONICAL_PARENTS[entry.brandSlug];
+    if (parent) {
+      entry.brand = parent.name;
+      entry.category = parent.category;
+    }
     const asset = brands[entry.brandSlug];
     if (!asset?.source_verified && asset?.license_review_status !== 'approved')
       throw new Error(`Official logo provenance required for ${entry.key}`);

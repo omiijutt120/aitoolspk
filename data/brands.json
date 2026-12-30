@@ -706,5 +706,565 @@
     "verified_date": "2026-10-23",
     "guidelines": "https://docs.midjourney.com/hc/en-us/articles/32084281102349-Midjourney-Trademark-Policy",
     "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "gamma": {
+    "official_domain": "gamma.app",
+    "logo_source": "https://gamma.app/favicon.ico",
+    "asset_path": "/logos/gamma.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://gamma.app/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "express": {
+    "official_domain": "expressvpn.com",
+    "logo_source": "https://www.expressvpn.com/favicon.ico",
+    "asset_path": "/logos/express.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://expressvpn.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "tele": {
+    "official_domain": "telegram.org",
+    "logo_source": "https://telegram.org/favicon.ico",
+    "asset_path": "/logos/tele.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://telegram.org/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "gpm-login": {
+    "official_domain": "gpmloginapp.com",
+    "logo_source": "https://gpmloginapp.com/favicon.ico",
+    "asset_path": "/logos/gpm-login.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://gpmloginapp.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "amazon-prime": {
+    "official_domain": "primevideo.com",
+    "logo_source": "https://www.primevideo.com/favicon.ico",
+    "asset_path": "/logos/amazon-prime.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://primevideo.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "fpt-play": {
+    "official_domain": "fptplay.vn",
+    "logo_source": "https://fptplay.vn/favicon.ico",
+    "asset_path": "/logos/fpt-play.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://fptplay.vn/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "meshy-ai": {
+    "official_domain": "meshy.ai",
+    "logo_source": "https://www.meshy.ai/favicon.ico",
+    "asset_path": "/logos/meshy-ai.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://meshy.ai/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "pia-vpn": {
+    "official_domain": "privateinternetaccess.com",
+    "logo_source": "https://assets-cms.privateinternetaccess.com/img/frontend/pia-favicon_32x32.png?v=30158",
+    "asset_path": "/logos/pia-vpn.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://privateinternetaccess.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "hma-vpn": {
+    "official_domain": "hidemyass.com",
+    "logo_source": "https://www.hidemyass.com/favicon.ico",
+    "asset_path": "/logos/hma-vpn.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://hidemyass.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "dreamina": {
+    "official_domain": "dreamina.capcut.com",
+    "logo_source": "https://p16-seeyou-useast5.capcutcdn-us.com/tos-useast5-i-2zwwjm3azk-tx/40fed40e0bd1411292155e446a0f3a30~tplv-2zwwjm3azk-compress:q90.image",
+    "asset_path": "/logos/dreamina.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://dreamina.capcut.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "seedance-ai": {
+    "official_domain": "seed.bytedance.com",
+    "logo_source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/favicon_1/favicon.ico",
+    "asset_path": "/logos/seedance-ai.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://seed.bytedance.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "picsart": {
+    "official_domain": "picsart.com",
+    "logo_source": "https://cdn-cms-uploads.picsart.com/cms-uploads/485d487b-b26e-4cd5-a87d-caaeb0f00f17.ico",
+    "asset_path": "/logos/picsart.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://picsart.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "venice-ai": {
+    "official_domain": "venice.ai",
+    "logo_source": "https://venice.ai/favicon.ico",
+    "asset_path": "/logos/venice-ai.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://venice.ai/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "wink": {
+    "official_domain": "wink.meitu.com",
+    "logo_source": "https://wink.cn/favicon.ico",
+    "asset_path": "/logos/wink.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://wink.meitu.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "akool": {
+    "official_domain": "akool.com",
+    "logo_source": "https://akool.com/favicon.ico",
+    "asset_path": "/logos/akool.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://akool.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "lartai": {
+    "official_domain": "lartai.com",
+    "logo_source": "https://www.lartai.com/favicon.ico",
+    "asset_path": "/logos/lartai.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://lartai.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "xingtu": {
+    "official_domain": "xingtu.cn",
+    "logo_source": "https://www.xingtu.cn/favicon.ico",
+    "asset_path": "/logos/xingtu.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://xingtu.cn/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "galaxy-play": {
+    "official_domain": "galaxyplay.vn",
+    "logo_source": "https://assets.glxplay.io/web/images/fav_icon.ico",
+    "asset_path": "/logos/galaxy-play.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://galaxyplay.vn/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "meitu": {
+    "official_domain": "meitu.com",
+    "logo_source": "https://js.app.meitudata.com/corp-new/favicon.svg",
+    "asset_path": "/logos/meitu.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://meitu.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "github": {
+    "official_domain": "github.com",
+    "logo_source": "https://github.com/favicon.ico",
+    "asset_path": "/logos/github.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://github.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "elevenreader": {
+    "official_domain": "elevenreader.io",
+    "logo_source": "https://elevenreader.io/favicon.ico",
+    "asset_path": "/logos/elevenreader.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://elevenreader.io/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "cuty-ai": {
+    "official_domain": "cuty.ai",
+    "logo_source": "https://www.cuty.ai/favicon.ico",
+    "asset_path": "/logos/cuty-ai.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://cuty.ai/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "magic-patterns": {
+    "official_domain": "magicpatterns.com",
+    "logo_source": "https://www.magicpatterns.com/favicon.ico",
+    "asset_path": "/logos/magic-patterns.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://magicpatterns.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "vieon": {
+    "official_domain": "vieon.vn",
+    "logo_source": "https://vieon.vn/favicon.ico",
+    "asset_path": "/logos/vieon.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://vieon.vn/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "buzzy-ai": {
+    "official_domain": "buzzy.ai",
+    "logo_source": "https://buzzy.ai/favicon.ico",
+    "asset_path": "/logos/buzzy-ai.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://buzzy.ai/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "kimi": {
+    "official_domain": "kimi.com",
+    "logo_source": "https://www.kimi.com/favicon.ico",
+    "asset_path": "/logos/kimi.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://kimi.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "youku": {
+    "official_domain": "youku.com",
+    "logo_source": "https://youku.com/favicon.ico",
+    "asset_path": "/logos/youku.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://youku.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "tv360": {
+    "official_domain": "tv360.vn",
+    "logo_source": "https://tv360.vn/favicon.ico",
+    "asset_path": "/logos/tv360.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://tv360.vn/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "chatprd": {
+    "official_domain": "chatprd.ai",
+    "logo_source": "https://www.chatprd.ai/favicon.ico",
+    "asset_path": "/logos/chatprd.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://chatprd.ai/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "framer": {
+    "official_domain": "framer.com",
+    "logo_source": "https://framerusercontent.com/images/Io89FonxEaWg4nxvQQllVLwPUUI.png",
+    "asset_path": "/logos/framer.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://framer.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "dazn": {
+    "official_domain": "dazn.com",
+    "logo_source": "https://www.dazn.com/favicon.ico",
+    "asset_path": "/logos/dazn.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://dazn.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "flora-ai": {
+    "official_domain": "flora.ai",
+    "logo_source": "https://flora.ai/favicon.ico",
+    "asset_path": "/logos/flora-ai.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://flora.ai/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "alight-motion": {
+    "official_domain": "alightmotion.com",
+    "logo_source": "https://alightmotion.com/favicon/light/favicon.ico",
+    "asset_path": "/logos/alight-motion.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://alightmotion.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "linear": {
+    "official_domain": "linear.app",
+    "logo_source": "https://linear.app/favicon.ico",
+    "asset_path": "/logos/linear.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://linear.app/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "locket": {
+    "official_domain": "locket.camera",
+    "logo_source": "https://locket.camera/favicon.ico",
+    "asset_path": "/logos/locket.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://locket.camera/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "hotspot-shield": {
+    "official_domain": "hotspotshield.com",
+    "logo_source": "https://www.hotspotshield.com/favicon.ico",
+    "asset_path": "/logos/hotspot-shield.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://hotspotshield.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "granola": {
+    "official_domain": "granola.ai",
+    "logo_source": "https://www.granola.ai/favicon/favicon.ico",
+    "asset_path": "/logos/granola.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://granola.ai/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "mobbin": {
+    "official_domain": "mobbin.com",
+    "logo_source": "https://mobbin.com/favicon.ico",
+    "asset_path": "/logos/mobbin.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://mobbin.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "jam": {
+    "official_domain": "jam.dev",
+    "logo_source": "https://framerusercontent.com/images/3zAY5a6TukbdTWkNAkTDO1Yqpc.svg",
+    "asset_path": "/logos/jam.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://jam.dev/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "domoai": {
+    "official_domain": "domoai.app",
+    "logo_source": "https://www.domoai.app/favicon.ico",
+    "asset_path": "/logos/domoai.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://domoai.app/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "pangram": {
+    "official_domain": "pangram.com",
+    "logo_source": "https://www.pangram.com/favicon.ico",
+    "asset_path": "/logos/pangram.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://pangram.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "pollo-ai": {
+    "official_domain": "pollo.ai",
+    "logo_source": "https://pollo.ai/favicon.ico",
+    "asset_path": "/logos/pollo-ai.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://pollo.ai/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "proxyscrape": {
+    "official_domain": "proxyscrape.com",
+    "logo_source": "https://proxyscrape.com/favicon.ico",
+    "asset_path": "/logos/proxyscrape.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://proxyscrape.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "resend": {
+    "official_domain": "resend.com",
+    "logo_source": "https://resend.com/favicon.ico",
+    "asset_path": "/logos/resend.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://resend.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "paysafecard": {
+    "official_domain": "paysafecard.com",
+    "logo_source": "https://www.paysafecard.com/favicon.ico",
+    "asset_path": "/logos/paysafecard.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://paysafecard.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "stock-x": {
+    "official_domain": "stockx.com",
+    "logo_source": "https://stockx.com/favicon.ico",
+    "asset_path": "/logos/stock-x.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://stockx.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "posthog": {
+    "official_domain": "posthog.com",
+    "logo_source": "https://posthog.com/favicon-32x32.png?v=b269535480be66be70f82b8086587ec6",
+    "asset_path": "/logos/posthog.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://posthog.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "tryclico": {
+    "official_domain": "tryclico.com",
+    "logo_source": "https://tryclico.com/favicon.ico",
+    "asset_path": "/logos/tryclico.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://tryclico.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "supercut": {
+    "official_domain": "supercut.ai",
+    "logo_source": "https://supercut.ai/favicon.ico",
+    "asset_path": "/logos/supercut.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://supercut.ai/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "supabase": {
+    "official_domain": "supabase.com",
+    "logo_source": "https://supabase.com/favicon/favicon.ico",
+    "asset_path": "/logos/supabase.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://supabase.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "norton-vpn": {
+    "official_domain": "norton.com",
+    "logo_source": "https://us.norton.com/content/dam/norton/cb/nlok.ico",
+    "asset_path": "/logos/norton-vpn.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://norton.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "iqiyi": {
+    "official_domain": "iqiyi.com",
+    "logo_source": "https://www.iqiyi.com/favicon.ico",
+    "asset_path": "/logos/iqiyi.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://iqiyi.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "turnitin": {
+    "official_domain": "turnitin.com",
+    "logo_source": "https://www.turnitin.com/favicon.ico",
+    "asset_path": "/logos/turnitin.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://turnitin.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "warp": {
+    "official_domain": "warp.dev",
+    "logo_source": "https://www.warp.dev/favicon-16x16.png",
+    "asset_path": "/logos/warp.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://warp.dev/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "quizlet": {
+    "official_domain": "quizlet.com",
+    "logo_source": "https://quizlet.com/ (32x32 icon embedded in official homepage)",
+    "asset_path": "/logos/quizlet.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://quizlet.com/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
+  },
+  "brain-fm": {
+    "official_domain": "brain.fm",
+    "logo_source": "https://www.brain.fm/favicon.png",
+    "asset_path": "/logos/brain-fm.webp",
+    "license_review_status": "official-identification",
+    "source_verified": true,
+    "verified_date": "2026-12-30",
+    "guidelines": "https://www.brain.fm/",
+    "usage_notes": "Vendor-owned identity asset used only to identify the named product. No partnership, endorsement or permission to resell is claimed."
   }
 }

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { categories } from '@/lib/categories';
+/* Only categories with rows render as filters; empty ones are dead ends. */
 import { orderCatalog } from '@/lib/catalog-order';
 import {
   cardPrice,
@@ -323,13 +324,17 @@ export function CatalogBrowser({
     return result;
   }, [source, fuse, debounced, params]);
   const grouped = !collection;
+  const presentCategories = categories.filter((c) =>
+    initialCollections.some((g) => g.categories.includes(c.slug))
+  );
   const collections = useMemo(() => {
     const result = all
       ? groupCollections(filtered, {
           preserveOrder: Boolean(debounced.trim()),
         })
       : [...initialCollections];
-    if (params.get('sort') === 'price-asc') result.sort((a, b) => cardPrice(a) - cardPrice(b));
+    if (params.get('sort') === 'price-asc')
+      result.sort((a, b) => cardPrice(a) - cardPrice(b));
     else if (params.get('sort') === 'price-desc')
       result.sort((a, b) => cardPrice(b) - cardPrice(a));
     else if (params.get('sort') === 'name')
@@ -403,9 +408,12 @@ export function CatalogBrowser({
   );
   const suggestions =
     q.trim().length > 1 && q === debounced && fuse
-      ? groupCollections(fuse.search(q).map((r) => r.item), {
-          preserveOrder: true,
-        }).slice(0, 4)
+      ? groupCollections(
+          fuse.search(q).map((r) => r.item),
+          {
+            preserveOrder: true,
+          }
+        ).slice(0, 4)
       : [];
   const shortcuts = [
     'chatgpt',
@@ -444,7 +452,7 @@ export function CatalogBrowser({
             <span>All tools</span>
             <small>{total}</small>
           </button>
-          {categories.map((c) => (
+          {presentCategories.map((c) => (
             <button
               key={c.slug}
               className={params.get('category') === c.slug ? 'selected' : ''}
@@ -651,7 +659,7 @@ export function CatalogBrowser({
             <LayoutGrid size={15} />
             All tools
           </button>
-          {categories.map((c) => (
+          {presentCategories.map((c) => (
             <button
               key={c.slug}
               className={params.get('category') === c.slug ? 'active' : ''}

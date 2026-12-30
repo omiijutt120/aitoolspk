@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-for (const slug of ['netflix', 'adobe', 'buzzy-infinite']) {
+for (const slug of ['netflix', 'adobe', 'buzzy-ai']) {
   test(`${slug} warranty summary distinguishes labels from verified periods`, async ({ page }) => {
     await page.goto(`/plans/${slug}/`);
     const summary = page.getByRole('heading', {

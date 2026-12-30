@@ -30,6 +30,11 @@
  *    dated 2026-12-30; demoted heroes keep their reviews but the
  *    allowlist gate keeps them noindex.
  *
+ * Parent fix (2026-12-30) merged the 281 fragment parents into 135
+ * canonical parents; the indexable set is NOT widened by that fix. The
+ * only substitution is the generic `vpn` bucket -> `nordvpn` (its hero
+ * row is a NordVPN plan; the other 11 providers stay live/noindex).
+ *
  * scripts/seo/select-indexable-heroes.mjs generated the round-1 list;
  * do NOT rerun it — it would restore 76 heroes and drop the collection
  * allowlist. Edit this file (and the shrink test) instead.
@@ -76,7 +81,7 @@ export const INDEXABLE_COLLECTIONS = [
   "kling",
   "youtube",
   "microsoft",
-  "vpn",
+  "nordvpn",
   "suno",
   "runway",
   "manus",
@@ -136,7 +141,7 @@ export const HEROES_BY_COLLECTION = {
   "kling": ["PK-825E63AD2D98"],
   "youtube": ["PK-0DDE67135A33"],
   "microsoft": ["PK-206F182B00BB"],
-  "vpn": ["PK-91EEFE76403C"],
+  "nordvpn": ["PK-91EEFE76403C"],
   "suno": ["PK-AC8B3372CBDF"],
   "runway": ["PK-35B84FC5A6CA"],
   "manus": ["PK-0AD266FFB0DF"],

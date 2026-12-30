@@ -204,3 +204,22 @@ test('parent fix: homepage shows all parents, priority first, no mobile hiding',
   const globals = readFileSync('src/app/globals.css', 'utf8');
   assert.doesNotMatch(globals, /\.home-collection-grid > \*:nth-child/);
 });
+
+test('parent fix: editorial /plans/ links use canonical parents only', () => {
+  // check:export failed CI on related/guide links to eliminated fragment
+  // parents (n8n-starter, google-ai, akool-pro, tv360-standard). Every
+  // hard-coded /plans/<slug>/ href in editorial sources must be canonical.
+  for (const file of [
+    'src/lib/collection-guides.ts',
+    'src/lib/guides.ts',
+    'data/seo/collection-content.json',
+    'data/seo/additional-guides.json',
+  ]) {
+    const text = readFileSync(file, 'utf8');
+    for (const [, slug] of text.matchAll(/\/plans\/([a-z0-9-]+)\//g))
+      assert.ok(
+        isCanonicalParent(slug),
+        `${file} links to non-canonical parent ${slug}`
+      );
+  }
+});

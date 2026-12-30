@@ -103,7 +103,8 @@ test('image compressor target-KB mode and blob CSP are wired', () => {
   const widget = readFileSync('src/components/free-tool-image.tsx', 'utf8');
   assert.ok(widget.includes('compressToTarget'));
   assert.ok(widget.includes('[20, 50, 100, 200]'));
-  assert.ok(registry.includes('Compress to 50KB, 100KB or Any Target Size'));
+  assert.ok(registry.includes('Free Image Compressor — 50KB, 100KB, Any Size'));
+  assert.ok(registry.includes('target-size mode'));
   for (const file of ['src/app/layout.tsx', 'public/_headers'])
     assert.ok(
       readFileSync(file, 'utf8').includes("img-src 'self' data: blob:"),

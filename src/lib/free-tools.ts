@@ -28,7 +28,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'background-remover',
     name: 'Background Remover',
-    title: 'Free Background Remover — Remove a Solid Background Online',
+    title: 'Free Background Remover — Solid Backgrounds',
     description:
       'Remove a solid-colour background from a photo in your browser and download a transparent PNG. Free, no sign-up, and your image never leaves your device.',
     intro:
@@ -57,7 +57,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'image-compressor',
     name: 'Image Compressor',
-    title: 'Free Image Compressor — Compress to 50KB, 100KB or Any Target Size',
+    title: 'Free Image Compressor — 50KB, 100KB, Any Size',
     description:
       'Compress an image to under 20KB, 50KB, 100KB or any target size for form uploads, or set quality yourself. Free, private, no upload and no sign-up.',
     intro:
@@ -91,7 +91,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'image-resizer',
     name: 'Image Resizer',
-    title: 'Free Image Resizer — Resize Photos to Exact Dimensions',
+    title: 'Free Image Resizer — Exact Dimensions',
     description:
       'Resize an image to exact pixel dimensions or a percentage in your browser, keeping the aspect ratio if you want. Free download, no upload.',
     intro:
@@ -114,7 +114,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'image-converter',
     name: 'Image Converter',
-    title: 'Free Image Converter — PNG, JPG and WebP Converter Online',
+    title: 'Free Image Converter — PNG, JPG, WebP',
     description:
       'Convert images between PNG, JPG and WebP in your browser. Free, private and instant — your files are never uploaded.',
     intro:
@@ -137,7 +137,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'image-to-pdf',
     name: 'Image to PDF',
-    title: 'Free Image to PDF Converter — JPG and PNG to PDF Online',
+    title: 'Free Image to PDF — JPG & PNG to PDF',
     description:
       'Turn one or more images into a single PDF in your browser — handy for documents, receipts and assignments. Free, no upload, no watermark.',
     intro:
@@ -160,7 +160,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'color-palette-generator',
     name: 'Color Palette Generator',
-    title: 'Free Color Palette Generator — Extract Colors From an Image',
+    title: 'Free Color Palette Generator From Image',
     description:
       'Extract a colour palette from any image, or generate harmonious palettes, and copy HEX codes with one click. Free and fully in-browser.',
     intro:
@@ -184,7 +184,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'word-counter',
     name: 'Word Counter',
-    title: 'Free Word Counter — Count Words, Characters and Reading Time',
+    title: 'Free Word Counter — Words & Reading Time',
     description:
       'Count words, characters, sentences and paragraphs as you type, with reading time and keyword density. Free online word counter for essays and posts.',
     intro:
@@ -201,13 +201,23 @@ export const freeTools: FreeTool[] = [
         answer:
           'At roughly 200 words per minute for silent reading and 130 words per minute for speaking aloud — averages, so treat them as planning guides.',
       },
+      {
+        question: 'Do headings and captions count toward my word limit?',
+        answer:
+          'That depends on your teacher, client or platform. Count the body on its own first, then paste headings and captions in as well so you know both numbers before you submit.',
+      },
+      {
+        question: 'Is my text stored or sent anywhere?',
+        answer:
+          'No. Counting happens in your browser as you type, so essays, scripts and client drafts never leave your device.',
+      },
     ],
     restored: FREE_TOOLS_RESTORED,
   },
   {
     slug: 'text-case-converter',
     name: 'Text Case Converter',
-    title: 'Free Text Case Converter — Uppercase, Lowercase, Title Case',
+    title: 'Free Text Case Converter — Upper & Lower',
     description:
       'Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more. Free, instant, in your browser.',
     intro:
@@ -225,13 +235,23 @@ export const freeTools: FreeTool[] = [
         answer:
           'Title Case capitalises every main word (good for headings). Sentence case capitalises only the first word of each sentence (normal writing).',
       },
+      {
+        question: 'Which case should I use for a product or video title?',
+        answer:
+          'Title Case reads well for headings and listings, while Sentence case suits descriptions and social captions. Avoid ALL CAPS for long titles: it is harder to read and can look like shouting in search results and feeds.',
+      },
+      {
+        question: 'What are camelCase and snake_case used for?',
+        answer:
+          'They are naming styles in code: camelCase joins words with capital letters (myVariableName) and snake_case joins them with underscores (my_variable_name). Converting here is faster than retyping identifiers by hand.',
+      },
     ],
     restored: FREE_TOOLS_RESTORED,
   },
   {
     slug: 'whatsapp-link-generator',
     name: 'WhatsApp Link Generator',
-    title: 'Free WhatsApp Link Generator — wa.me Link With Pre-filled Message',
+    title: 'Free WhatsApp Link Generator — wa.me Links',
     description:
       'Create a WhatsApp click-to-chat link with a pre-filled message for your shop or profile. Free wa.me link generator for Pakistani numbers.',
     intro:
@@ -287,7 +307,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'qr-code-generator',
     name: 'QR Code Generator',
-    title: 'Free QR Code Generator — Create QR Codes for Links and Text',
+    title: 'Free QR Code Generator for Links & Text',
     description:
       'Generate a QR code for a link, WhatsApp chat or any text and download it as a PNG. Free, no sign-up, created entirely in your browser.',
     intro:
@@ -338,7 +358,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'json-formatter',
     name: 'JSON Formatter',
-    title: 'Free JSON Formatter and Validator — Beautify or Minify JSON',
+    title: 'Free JSON Formatter & Validator Online',
     description:
       'Format, validate and minify JSON in your browser with clear error messages. Free online JSON formatter for developers.',
     intro:
@@ -354,6 +374,16 @@ export const freeTools: FreeTool[] = [
         question: 'Is my JSON uploaded?',
         answer:
           'No. Parsing and formatting happen in your browser tab, so tokens and private payloads stay on your machine.',
+      },
+      {
+        question: 'Why does my JSON fail validation?',
+        answer:
+          'The usual causes are trailing commas, single quotes instead of double quotes, unquoted keys, or comments, none of which JSON allows. The error position points at the first place the parser got stuck, so fix that spot and validate again.',
+      },
+      {
+        question: 'When should I minify instead of format?',
+        answer:
+          'Minify when the JSON will be sent over a network or stored in a config value, where whitespace only adds size. Format when a human has to read, diff or debug it.',
       },
     ],
     restored: FREE_TOOLS_RESTORED,
@@ -377,6 +407,16 @@ export const freeTools: FreeTool[] = [
         question: 'Is Base64 encryption?',
         answer:
           'No. Base64 is an encoding anyone can reverse instantly. Never use it to protect passwords or secrets.',
+      },
+      {
+        question: 'Why does Base64 output end with = signs?',
+        answer:
+          'The equals signs are padding: they round the encoded length up to a multiple of four characters so decoders know where the data ends. Some systems strip them, and most decoders accept the value either way.',
+      },
+      {
+        question: 'Can I encode Urdu text or emoji?',
+        answer:
+          'Yes. Text is encoded as UTF-8 first, so Urdu script and emoji survive the round trip, unlike older encoders that only handled plain English letters.',
       },
     ],
     restored: FREE_TOOLS_RESTORED,
@@ -407,7 +447,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'seo-analyzer',
     name: 'SEO Analyzer',
-    title: 'Free SEO Analyzer — Check Title, Meta Description and Content',
+    title: 'Free SEO Analyzer — Title, Meta & Content',
     description:
       'Check your page title and meta description length, heading structure, word count and keyword use before publishing. Free on-page SEO checker.',
     intro:
@@ -459,7 +499,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'youtube-downloader',
     name: 'YouTube Downloader',
-    title: 'YouTube Downloader — Official Ways to Save Videos Offline',
+    title: 'YouTube Downloader — Official Offline Ways',
     description:
       'Why we do not offer a YouTube downloader, and how to save videos offline officially with YouTube Premium or your own uploads.',
     intro:
@@ -484,7 +524,7 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'facebook-downloader',
     name: 'Facebook Downloader',
-    title: 'Facebook Downloader — Official Ways to Save Your Videos',
+    title: 'Facebook Downloader — Official Ways to Save',
     description:
       'Why we do not offer a Facebook video downloader, and how to download your own Facebook videos and photos officially.',
     intro:

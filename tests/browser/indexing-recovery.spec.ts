@@ -37,35 +37,36 @@ test('category navigation uses clean URLs when the category cannot narrow the co
   );
 });
 
-test('removing redundant categories preserves price limits and meaningful mixed-category filters', async ({
+test('removing redundant categories preserves price limits; canonical parents have one category', async ({
   page,
 }) => {
+  // Parent fix 2026-12-30: every canonical parent has exactly one category
+  // (Gemini = ai-chat for all 112 rows), so Gemini no longer appears under
+  // Video and no collection link needs a category parameter to narrow it.
   await page.goto('/category/video/?max=50000');
   const kling = page.locator('[data-collection="kling"]');
   await expect(kling).toHaveAttribute('href', '/plans/kling/?max=50000');
+  await expect(page.locator('[data-collection="gemini"]')).toHaveCount(0);
+
+  await page.goto('/category/ai-chat/?max=50000');
   const gemini = page.locator('[data-collection="gemini"]');
   await expect(gemini).toBeVisible();
   const href = new URL(
     (await gemini.getAttribute('href'))!,
     'https://aitoolspk.tech'
   );
-  expect(href.searchParams.get('category')).toBe('video');
+  expect(href.searchParams.get('category')).toBeNull();
   expect(href.searchParams.get('max')).toBe('50000');
   await gemini.click();
   await expect(page).toHaveURL(/\/plans\/gemini\/\?/);
   await expect(page.locator('h1')).toHaveText(
     'Gemini plans & prices in Pakistan'
   );
-  // Navigation and the filtered catalog commit asynchronously. Assert the
-  // settled result instead of taking a one-off snapshot during hydration.
-  // Gemini spans ai-chat, productivity and video; the video filter must
-  // keep only its video rows.
-  const videoRows = catalog.filter(
-    (p) => collectionSlug(p) === 'gemini' && p.category === 'video'
+  const geminiRows = catalog.filter((p) => collectionSlug(p) === 'gemini');
+  expect(new Set(geminiRows.map((p) => p.category))).toEqual(
+    new Set(['ai-chat'])
   );
-  await expect(page.locator('.product-card .category-mini')).toHaveText(
-    Array(Math.min(videoRows.length, 24)).fill('Video & Audio')
-  );
+  await expect(page.locator('.product-card').first()).toBeVisible();
   await expect(page.getByRole('status').first()).toContainText('matching');
 });
 

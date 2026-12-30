@@ -300,7 +300,10 @@ hr { border-color: #e8e4db; }
   .hero-facts { flex-wrap: wrap; gap: 11px 15px; }
   .tool-wall { padding: 22px 18px; }
   .tool-wall-icons a { min-height: 98px; }
-  .home-collection-grid { grid-template-columns: 1fr; }
+  /* All-parents grid stays 2-up on phones so 135 tools remain scannable
+     with the search/filter; nothing is hidden on mobile. */
+  .home-collection-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .home-collection-grid .collection-card-top { min-height: 96px; }
   .collection-card-top { min-height: 180px; }
   .catalog-entry-actions { flex-direction: column; }
   .catalog-entry-actions .button { width: 100%; }

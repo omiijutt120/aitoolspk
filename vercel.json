@@ -5,12 +5,18 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
         },
-        { "key": "X-Frame-Options", "value": "DENY" },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=()"
@@ -33,6 +39,1098 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/plans/100m-credit/",
+      "destination": "/plans/chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/10m-credit/",
+      "destination": "/plans/chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/1b-credit/",
+      "destination": "/plans/chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/200m-credit/",
+      "destination": "/plans/chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/20m-credit/",
+      "destination": "/plans/chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/2tb-icloud/",
+      "destination": "/plans/icloud/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/500m-credit/",
+      "destination": "/plans/chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/50m-credit/",
+      "destination": "/plans/chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/admin-autodesk/",
+      "destination": "/plans/autodesk/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/admin-cavan/",
+      "destination": "/plans/canva/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/admin-ms365/",
+      "destination": "/plans/microsoft/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/admin-ultra/",
+      "destination": "/plans/gemini/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/akool-pro/",
+      "destination": "/plans/akool/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/akool-starter/",
+      "destination": "/plans/akool/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/antigravity-ultra/",
+      "destination": "/plans/gemini/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/api-qwen/",
+      "destination": "/plans/qwen/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/apple-gift/",
+      "destination": "/plans/apple/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/auto-spam/",
+      "destination": "/plans/tele/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/autocad/",
+      "destination": "/plans/autodesk/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/autodesk-1/",
+      "destination": "/plans/autodesk/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/autodesk-3y/",
+      "destination": "/plans/autodesk/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/autodesk-admin/",
+      "destination": "/plans/autodesk/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/autodesk-full/",
+      "destination": "/plans/autodesk/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/aws-cloud/",
+      "destination": "/plans/aws/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/beautiful-account/",
+      "destination": "/plans/mb/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/brain-fm-1/",
+      "destination": "/plans/brain-fm/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/brain-fm-14/",
+      "destination": "/plans/brain-fm/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/brainfm-30d/",
+      "destination": "/plans/brain-fm/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/brainfm-60d/",
+      "destination": "/plans/brain-fm/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/brainfm-90d/",
+      "destination": "/plans/brain-fm/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/buzzy-infinite/",
+      "destination": "/plans/buzzy-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/chat-gpt/",
+      "destination": "/plans/chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/chatprd-account/",
+      "destination": "/plans/chatprd/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/clearance/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/code-redeem/",
+      "destination": "/plans/aws/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/crunchyroll-1/",
+      "destination": "/plans/crunchyroll/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/crunchyroll-1m/",
+      "destination": "/plans/crunchyroll/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/crunchyroll-fan/",
+      "destination": "/plans/crunchyroll/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/crunchyroll-premium/",
+      "destination": "/plans/crunchyroll/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/cuty-1000/",
+      "destination": "/plans/cuty-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/dame/",
+      "destination": "/plans/facebook/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/dazn-premium/",
+      "destination": "/plans/dazn/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/discount-code/",
+      "destination": "/plans/highlands-coffee/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/domo-stand/",
+      "destination": "/plans/domoai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/dreamina-22k900/",
+      "destination": "/plans/dreamina/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/dreamina-64k/",
+      "destination": "/plans/dreamina/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/dreamina-advan/",
+      "destination": "/plans/dreamina/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/dreamina-advanced/",
+      "destination": "/plans/dreamina/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/dreamina-basic/",
+      "destination": "/plans/dreamina/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/dreamina-standard/",
+      "destination": "/plans/dreamina/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/dreamina-ultra/",
+      "destination": "/plans/dreamina/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/duolingo-12/",
+      "destination": "/plans/duolingo/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/eleven-reader/",
+      "destination": "/plans/elevenreader/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/elevenlab-creator/",
+      "destination": "/plans/elevenlabs/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/elevenlab-redeem/",
+      "destination": "/plans/elevenlabs/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/facebook-has/",
+      "destination": "/plans/facebook/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/facebook-turns/",
+      "destination": "/plans/facebook/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/family-duolingo/",
+      "destination": "/plans/duolingo/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/famlily-duolingo/",
+      "destination": "/plans/duolingo/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/farm-icloud/",
+      "destination": "/plans/icloud/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/gamma-10k/",
+      "destination": "/plans/gamma/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/gamma-20k/",
+      "destination": "/plans/gamma/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/gamma-40k/",
+      "destination": "/plans/gamma/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/gamma-plus/",
+      "destination": "/plans/gamma/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/genuine-gpm/",
+      "destination": "/plans/gpm-login/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/genuine-package/",
+      "destination": "/plans/elevenlabs/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/genuine/",
+      "destination": "/plans/elevenlabs/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/get-official/",
+      "destination": "/plans/facebook/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/google-ai/",
+      "destination": "/plans/gemini/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/grammrly-1/",
+      "destination": "/plans/grammarly/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/granola-business/",
+      "destination": "/plans/granola/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higg-3k/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higg-pro/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgfield-60cre/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgfield-starter/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgmax-2k/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-100cre/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-2/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-3/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-60/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-80/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-9k/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-genjutsu/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-isekai/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-lite/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-plus/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-pro/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-start/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-starter/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/higgsfield-ultra/",
+      "destination": "/plans/higgfield/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/hot-loveable/",
+      "destination": "/plans/lovable/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/hot-video/",
+      "destination": "/plans/google/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/hot/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/icloud-2tb/",
+      "destination": "/plans/icloud/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/icloud-fam/",
+      "destination": "/plans/icloud/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/icloud-slot/",
+      "destination": "/plans/icloud/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/ilovepdf-premium/",
+      "destination": "/plans/ilovepdf/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/increase-1000/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/increase-10k/",
+      "destination": "/plans/facebook/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/increase-1k/",
+      "destination": "/plans/facebook/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/iqiyi-premium/",
+      "destination": "/plans/iqiyi/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/jam-team/",
+      "destination": "/plans/jam/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/jetbrain-edu/",
+      "destination": "/plans/jetbrains/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/kahoot-bronze/",
+      "destination": "/plans/kahoot/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/kahoot-gold/",
+      "destination": "/plans/kahoot/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/kahoot-one/",
+      "destination": "/plans/kahoot/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/kahoot-silver/",
+      "destination": "/plans/kahoot/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/kaspersky-premium/",
+      "destination": "/plans/kaspersky/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/key-gpm/",
+      "destination": "/plans/gpm-login/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/key-hma/",
+      "destination": "/plans/hma-vpn/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/kimi-20-dollar/",
+      "destination": "/plans/kimi/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/kimi-40-dollar/",
+      "destination": "/plans/kimi/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/kiro-pro/",
+      "destination": "/plans/kiro/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/krea-ai/",
+      "destination": "/plans/krea/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/krea-basic/",
+      "destination": "/plans/krea/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/krea-max/",
+      "destination": "/plans/krea/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/lartai-1k8/",
+      "destination": "/plans/lartai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/lartai-2k7/",
+      "destination": "/plans/lartai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/lartai-930/",
+      "destination": "/plans/lartai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/linear-business/",
+      "destination": "/plans/linear/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/link-duolingo/",
+      "destination": "/plans/duolingo/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/link-gift/",
+      "destination": "/plans/elevenreader/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/link-to/",
+      "destination": "/plans/duolingo/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/meitu-svip/",
+      "destination": "/plans/meitu/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/meitu-vip/",
+      "destination": "/plans/meitu/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/mobbin-10x/",
+      "destination": "/plans/mobbin/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/muse-1b/",
+      "destination": "/plans/muse-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/n8n-redeem/",
+      "destination": "/plans/n8n/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/n8n-starter/",
+      "destination": "/plans/n8n/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/new-telegram/",
+      "destination": "/plans/tele/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/new/",
+      "destination": "/plans/google/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/no-limit/",
+      "destination": "/plans/kiro/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/official-gpm/",
+      "destination": "/plans/gpm-login/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/official-key/",
+      "destination": "/plans/gpm-login/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/official-package/",
+      "destination": "/plans/elevenlabs/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/only-android/",
+      "destination": "/plans/meitu/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/only/",
+      "destination": "/plans/wink/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/onlyfan-account/",
+      "destination": "/plans/onlyfans/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/open-art/",
+      "destination": "/plans/openart/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/openart-4k/",
+      "destination": "/plans/openart/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/openart-essential/",
+      "destination": "/plans/openart/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/openart-plus/",
+      "destination": "/plans/openart/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/openart-pro/",
+      "destination": "/plans/openart/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/openart-starter/",
+      "destination": "/plans/openart/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/pangram-pro/",
+      "destination": "/plans/pangram/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/paysafecard-uk/",
+      "destination": "/plans/paysafecard/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/photoroom-max/",
+      "destination": "/plans/photoroom/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/picsart-pro/",
+      "destination": "/plans/picsart/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/pipit-pro/",
+      "destination": "/plans/pipit/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/pixverse-pro/",
+      "destination": "/plans/pixverse/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/pixverse-standard/",
+      "destination": "/plans/pixverse/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/posthog-scale/",
+      "destination": "/plans/posthog/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/prime-video/",
+      "destination": "/plans/amazon-prime/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/proton-unlimited/",
+      "destination": "/plans/proton/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/proxyscrape-residential/",
+      "destination": "/plans/proxyscrape/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/quizlet-plus/",
+      "destination": "/plans/quizlet/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/qwen-api/",
+      "destination": "/plans/qwen/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/railway-hobby/",
+      "destination": "/plans/railway/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/raiway-hobby/",
+      "destination": "/plans/railway/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/redeem-apple/",
+      "destination": "/plans/apple/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/resend-pro/",
+      "destination": "/plans/resend/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/scribd-premium/",
+      "destination": "/plans/scribd/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/seedance-1200-1700/",
+      "destination": "/plans/seedance-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/seedance-2-5/",
+      "destination": "/plans/seedance-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/seedance-400-600/",
+      "destination": "/plans/seedance-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/seedance-650/",
+      "destination": "/plans/seedance-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/seedance-700-1k/",
+      "destination": "/plans/seedance-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/skillshare-30/",
+      "destination": "/plans/skillshare/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/slot-antigravity/",
+      "destination": "/plans/gemini/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/slot-chat/",
+      "destination": "/plans/chatgpt/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/slot-ultra/",
+      "destination": "/plans/gemini/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/supabase-pro/",
+      "destination": "/plans/supabase/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/super/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/supercut-pro/",
+      "destination": "/plans/supercut/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/telebot-1/",
+      "destination": "/plans/tele/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/telegram-500/",
+      "destination": "/plans/tele/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/telegram-account/",
+      "destination": "/plans/tele/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/telegram-automatic/",
+      "destination": "/plans/tele/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/telegram-pretium/",
+      "destination": "/plans/tele/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/test-api/",
+      "destination": "/plans/api/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/the-facebook/",
+      "destination": "/plans/facebook/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-germany/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-japan/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-korea/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-south/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-turkey/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-united/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-us/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-usa/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-vietnam/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-vietnamese/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktok-vn/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktokvn-livestudio/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tiktokvn-no/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tryclico-2k/",
+      "destination": "/plans/tryclico/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/turnitin-file/",
+      "destination": "/plans/turnitin/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/tv360-standard/",
+      "destination": "/plans/tv360/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/udemy-personal/",
+      "destination": "/plans/udemy/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/ultra-family/",
+      "destination": "/plans/gemini/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/upgrade-official/",
+      "destination": "/plans/vieon/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/upgrade-to/",
+      "destination": "/plans/tele/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/video/",
+      "destination": "/plans/google/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/vidiq-boost/",
+      "destination": "/plans/vidiq/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/vidiq-max/",
+      "destination": "/plans/vidiq/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/vieon-vip/",
+      "destination": "/plans/vieon/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/vietnamese-tiktok/",
+      "destination": "/plans/tiktok/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/vip-gamma-10k/",
+      "destination": "/plans/gamma/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/vip-pro/",
+      "destination": "/plans/muse-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/vpn/",
+      "destination": "/plans/nordvpn/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/warp-build/",
+      "destination": "/plans/warp/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/windows/",
+      "destination": "/plans/microsoft/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/wink-vip/",
+      "destination": "/plans/wink/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/xingtu-svip/",
+      "destination": "/plans/xingtu/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/xingtu-vip/",
+      "destination": "/plans/xingtu/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/xingtu-vipp/",
+      "destination": "/plans/xingtu/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/xingtu-vippp/",
+      "destination": "/plans/xingtu/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/youku-vip/",
+      "destination": "/plans/youku/",
+      "permanent": true
+    },
+    {
+      "source": "/plans/ytb-premium/",
+      "destination": "/plans/youtube/",
+      "permanent": true
     }
   ]
 }

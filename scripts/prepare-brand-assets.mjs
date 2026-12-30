@@ -1,5 +1,5 @@
 import sharp from 'sharp';
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 
 // Brand binaries are generated from the text SVG master at build time so the
 // repository never depends on binary uploads through text-only tooling.
@@ -67,4 +67,24 @@ for (const [slug, initial, bg] of [
   );
   await sharp(tile).webp({ quality: 90 }).toFile(`public/logos/${slug}.webp`);
 }
-console.log('Generated brand logo, favicon set and social card from logo.svg.');
+// Parent-fix logos (2026-12-30) ship as base64 text because the GitHub
+// connector cannot push binaries; decode them to real WebP here, in
+// predev/prebuild, before optimize-assets and validate-public run.
+let decodedLogos = 0;
+for (const name of readdirSync('public/logos')) {
+  if (!name.endsWith('.webp.b64')) continue;
+  const target = `public/logos/${name.slice(0, -4)}`;
+  const bytes = Buffer.from(
+    readFileSync(`public/logos/${name}`, 'utf8').replace(/\s+/g, ''),
+    'base64'
+  );
+  if (bytes.subarray(0, 4).toString('latin1') !== 'RIFF')
+    throw new Error(`Decoded logo ${name} is not WebP`);
+  if (!existsSync(target) || !readFileSync(target).equals(bytes)) {
+    writeFileSync(target, bytes);
+    decodedLogos++;
+  }
+}
+console.log(
+  `Generated brand logo, favicon set and social card from logo.svg. Decoded ${decodedLogos} parent logos.`
+);

@@ -399,7 +399,8 @@
     "name": "Brain.fm",
     "domain": "brain.fm",
     "urls": [
-      "https://www.brain.fm/favicon.ico"
+      "https://www.brain.fm/favicon.png",
+      "https://brain.fm/favicon.png"
     ]
   },
   "wispr-flow": {
@@ -542,6 +543,398 @@
     "urls": [
       "https://vidiq.com/favicons/android-icon-192x192.png",
       "https://vidiq.com/favicons/apple-icon-180x180.png"
+    ]
+  },
+  "muse-ai": {
+    "name": "Muse AI",
+    "domain": "muse.ai",
+    "urls": [
+      "https://muse.ai/favicon.ico"
+    ]
+  },
+  "seedance-ai": {
+    "name": "Seedance",
+    "domain": "seed.bytedance.com",
+    "urls": [
+      "https://seed.bytedance.com/favicon.ico"
+    ]
+  },
+  "dreamina": {
+    "name": "Dreamina",
+    "domain": "dreamina.capcut.com",
+    "urls": [
+      "https://dreamina.capcut.com/favicon.ico"
+    ]
+  },
+  "meitu": {
+    "name": "Meitu",
+    "domain": "meitu.com",
+    "urls": [
+      "https://meitu.com/favicon.ico"
+    ]
+  },
+  "gpm-login": {
+    "name": "GPM Login",
+    "domain": "gpmloginapp.com",
+    "urls": [
+      "https://gpmloginapp.com/favicon.ico"
+    ]
+  },
+  "amazon-prime": {
+    "name": "Amazon Prime",
+    "domain": "primevideo.com",
+    "urls": [
+      "https://primevideo.com/favicon.ico"
+    ]
+  },
+  "fpt-play": {
+    "name": "FPT Play",
+    "domain": "fptplay.vn",
+    "urls": [
+      "https://fptplay.vn/favicon.ico"
+    ]
+  },
+  "hma-vpn": {
+    "name": "HMA VPN",
+    "domain": "hidemyass.com",
+    "urls": [
+      "https://hidemyass.com/favicon.ico"
+    ]
+  },
+  "meshy-ai": {
+    "name": "Meshy AI",
+    "domain": "meshy.ai",
+    "urls": [
+      "https://meshy.ai/favicon.ico"
+    ]
+  },
+  "wink": {
+    "name": "Wink",
+    "domain": "wink.meitu.com",
+    "urls": [
+      "https://wink.meitu.com/favicon.ico"
+    ]
+  },
+  "xingtu": {
+    "name": "Xingtu",
+    "domain": "xingtu.cn",
+    "urls": [
+      "https://xingtu.cn/favicon.ico"
+    ]
+  },
+  "lartai": {
+    "name": "LartAI",
+    "domain": "lartai.com",
+    "urls": [
+      "https://lartai.com/favicon.ico"
+    ]
+  },
+  "akool": {
+    "name": "AKOOL",
+    "domain": "akool.com",
+    "urls": [
+      "https://akool.com/favicon.ico"
+    ]
+  },
+  "galaxy-play": {
+    "name": "Galaxy Play",
+    "domain": "galaxyplay.vn",
+    "urls": [
+      "https://galaxyplay.vn/favicon.ico"
+    ]
+  },
+  "picsart": {
+    "name": "Picsart",
+    "domain": "picsart.com",
+    "urls": [
+      "https://picsart.com/favicon.ico"
+    ]
+  },
+  "venice-ai": {
+    "name": "Venice AI",
+    "domain": "venice.ai",
+    "urls": [
+      "https://venice.ai/favicon.ico"
+    ]
+  },
+  "alight-motion": {
+    "name": "Alight Motion",
+    "domain": "alightmotion.com",
+    "urls": [
+      "https://alightmotion.com/favicon.ico"
+    ]
+  },
+  "cuty-ai": {
+    "name": "Cuty AI",
+    "domain": "cuty.ai",
+    "urls": [
+      "https://cuty.ai/favicon.ico"
+    ]
+  },
+  "elevenreader": {
+    "name": "ElevenReader",
+    "domain": "elevenreader.io",
+    "urls": [
+      "https://elevenreader.io/favicon.ico"
+    ]
+  },
+  "framer": {
+    "name": "Framer",
+    "domain": "framer.com",
+    "urls": [
+      "https://framer.com/favicon.ico"
+    ]
+  },
+  "github": {
+    "name": "GitHub",
+    "domain": "github.com",
+    "urls": [
+      "https://github.com/favicon.ico"
+    ]
+  },
+  "iqiyi": {
+    "name": "iQIYI",
+    "domain": "iqiyi.com",
+    "urls": [
+      "https://iqiyi.com/favicon.ico"
+    ]
+  },
+  "kimi": {
+    "name": "Kimi",
+    "domain": "kimi.com",
+    "urls": [
+      "https://kimi.com/favicon.ico"
+    ]
+  },
+  "magic-patterns": {
+    "name": "Magic Patterns",
+    "domain": "magicpatterns.com",
+    "urls": [
+      "https://magicpatterns.com/favicon.ico"
+    ]
+  },
+  "tv360": {
+    "name": "TV360",
+    "domain": "tv360.vn",
+    "urls": [
+      "https://tv360.vn/favicon.ico"
+    ]
+  },
+  "vieon": {
+    "name": "VieON",
+    "domain": "vieon.vn",
+    "urls": [
+      "https://vieon.vn/favicon.ico"
+    ]
+  },
+  "youku": {
+    "name": "Youku",
+    "domain": "youku.com",
+    "urls": [
+      "https://youku.com/favicon.ico"
+    ]
+  },
+  "buzzy-ai": {
+    "name": "Buzzy AI",
+    "domain": "buzzy.ai",
+    "urls": [
+      "https://buzzy.ai/favicon.ico"
+    ]
+  },
+  "chatprd": {
+    "name": "ChatPRD",
+    "domain": "chatprd.ai",
+    "urls": [
+      "https://chatprd.ai/favicon.ico"
+    ]
+  },
+  "dazn": {
+    "name": "DAZN",
+    "domain": "dazn.com",
+    "urls": [
+      "https://dazn.com/favicon.ico"
+    ]
+  },
+  "domoai": {
+    "name": "DomoAI",
+    "domain": "domoai.app",
+    "urls": [
+      "https://domoai.app/favicon.ico"
+    ]
+  },
+  "flora-ai": {
+    "name": "Flora AI",
+    "domain": "flora.ai",
+    "urls": [
+      "https://flora.ai/favicon.ico"
+    ]
+  },
+  "granola": {
+    "name": "Granola",
+    "domain": "granola.ai",
+    "urls": [
+      "https://granola.ai/favicon.ico"
+    ]
+  },
+  "highlands-coffee": {
+    "name": "Highlands Coffee",
+    "domain": "highlandscoffee.com.vn",
+    "urls": [
+      "https://highlandscoffee.com.vn/favicon.ico"
+    ]
+  },
+  "hotspot-shield": {
+    "name": "Hotspot Shield",
+    "domain": "hotspotshield.com",
+    "urls": [
+      "https://hotspotshield.com/favicon.ico"
+    ]
+  },
+  "jam": {
+    "name": "Jam",
+    "domain": "jam.dev",
+    "urls": [
+      "https://jam.dev/favicon.ico"
+    ]
+  },
+  "linear": {
+    "name": "Linear",
+    "domain": "linear.app",
+    "urls": [
+      "https://linear.app/favicon.ico"
+    ]
+  },
+  "locket": {
+    "name": "Locket",
+    "domain": "locket.camera",
+    "urls": [
+      "https://locket.camera/favicon.ico"
+    ]
+  },
+  "mb": {
+    "name": "MB Bank",
+    "domain": "mbbank.com.vn",
+    "urls": [
+      "https://mbbank.com.vn/favicon.ico"
+    ]
+  },
+  "mobbin": {
+    "name": "Mobbin",
+    "domain": "mobbin.com",
+    "urls": [
+      "https://mobbin.com/favicon.ico"
+    ]
+  },
+  "motion-array": {
+    "name": "Motion Array",
+    "domain": "motionarray.com",
+    "urls": [
+      "https://motionarray.com/favicon.ico"
+    ]
+  },
+  "norton-vpn": {
+    "name": "Norton VPN",
+    "domain": "norton.com",
+    "urls": [
+      "https://norton.com/favicon.ico"
+    ]
+  },
+  "onlyfans": {
+    "name": "OnlyFans",
+    "domain": "onlyfans.com",
+    "urls": [
+      "https://onlyfans.com/favicon.ico"
+    ]
+  },
+  "pangram": {
+    "name": "Pangram",
+    "domain": "pangram.com",
+    "urls": [
+      "https://pangram.com/favicon.ico"
+    ]
+  },
+  "paysafecard": {
+    "name": "Paysafecard",
+    "domain": "paysafecard.com",
+    "urls": [
+      "https://paysafecard.com/favicon.ico"
+    ]
+  },
+  "pipit": {
+    "name": "Pipit",
+    "domain": "pipit.ai",
+    "urls": [
+      "https://pipit.ai/favicon.ico"
+    ]
+  },
+  "pollo-ai": {
+    "name": "Pollo AI",
+    "domain": "pollo.ai",
+    "urls": [
+      "https://pollo.ai/favicon.ico"
+    ]
+  },
+  "posthog": {
+    "name": "PostHog",
+    "domain": "posthog.com",
+    "urls": [
+      "https://posthog.com/favicon.ico"
+    ]
+  },
+  "proxyscrape": {
+    "name": "ProxyScrape",
+    "domain": "proxyscrape.com",
+    "urls": [
+      "https://proxyscrape.com/favicon.ico"
+    ]
+  },
+  "resend": {
+    "name": "Resend",
+    "domain": "resend.com",
+    "urls": [
+      "https://resend.com/favicon.ico"
+    ]
+  },
+  "stock-x": {
+    "name": "StockX",
+    "domain": "stockx.com",
+    "urls": [
+      "https://stockx.com/favicon.ico"
+    ]
+  },
+  "supabase": {
+    "name": "Supabase",
+    "domain": "supabase.com",
+    "urls": [
+      "https://supabase.com/favicon.ico"
+    ]
+  },
+  "supercut": {
+    "name": "Supercut",
+    "domain": "supercut.ai",
+    "urls": [
+      "https://supercut.ai/favicon.ico"
+    ]
+  },
+  "tryclico": {
+    "name": "TryClico",
+    "domain": "tryclico.com",
+    "urls": [
+      "https://tryclico.com/favicon.ico"
+    ]
+  },
+  "turnitin": {
+    "name": "Turnitin",
+    "domain": "turnitin.com",
+    "urls": [
+      "https://turnitin.com/favicon.ico"
+    ]
+  },
+  "warp": {
+    "name": "Warp",
+    "domain": "warp.dev",
+    "urls": [
+      "https://warp.dev/favicon.ico"
     ]
   }
 }

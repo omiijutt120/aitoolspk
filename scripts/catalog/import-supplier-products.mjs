@@ -10,6 +10,9 @@
  * - Only products whose normalized name is not already in data/catalog.json.
  * - Selling price = USD amount x rate (PKR per USDT) x markup, rounded to the
  *   nearest PKR 10 (floor PKR 50). Existing product prices are never touched.
+ * - Parent identity: canonical registry (one parent per tool); daily sync
+ *   cannot re-fragment parents. Run scripts/canonicalize-catalog.mjs after
+ *   any import that bypasses this script.
  * - The API has no image field: known brands reuse their existing logo asset,
  *   new brands get a generated initial tile (scripts/prepare-brand-assets.mjs),
  *   brands with no asset keep the wordmark fallback (logo: null).
@@ -26,6 +29,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { normalize } from '../import-catalog.mjs';
 import { contentFingerprint } from '../../src/lib/seo-publication.mjs';
+import {
+  CANONICAL_PARENTS,
+  detectCanonicalParent,
+} from '../../src/lib/catalog-parents.mjs';
 
 const args = process.argv.slice(2);
 const snapshotPath = args.find((a) => !a.startsWith('--'));
@@ -65,7 +72,9 @@ export function cleanSupplierName(raw) {
     .replace(/^[^\p{L}\p{N}]+/u, '')
     .replace(/^vip\b[\s🔥]*/iu, '')
     .replace(/^\(?([^()]{1,30})\)\s*/, (m, inner) =>
-      /no limit|auto add|only android/i.test(inner) ? `${inner.replace(/^\(/, '')} ` : m
+      /no limit|auto add|only android/i.test(inner)
+        ? `${inner.replace(/^\(/, '')} `
+        : m
     )
     .replace(/[^\p{L}\p{N}+#&/().,'’%~:$ -]/gu, ' ')
     .replace(/\s+/g, ' ')
@@ -73,34 +82,12 @@ export function cleanSupplierName(raw) {
     .trim();
 }
 
-/* Brand overrides for names the shared brandRules miss or misassign.
-   [pattern, brand, brandSlug, category] — first match wins. */
-const brandOverrides = [
-  [/gmail|googlemail/i, 'Google', 'google', 'productivity'],
-  [/pixverse/i, 'PixVerse', 'pixverse', 'video'],
-  [/crunchyroll/i, 'Crunchyroll', 'crunchyroll', 'entertainment'],
-  [/elevanlabs|elevenlabs/i, 'ElevenLabs', 'elevenlabs', 'video'],
-  [/vidiq/i, 'vidIQ', 'vidiq', 'youtube-seo'],
-  [/\bytb premium\b|youtube/i, 'YouTube', 'youtube', 'entertainment'],
-  [/veo\s?[34]|antigravity/i, 'Gemini', 'gemini', 'ai-chat'],
-  [/meitu/i, 'meitu', 'meitu', 'design'],
-  [/loveable|lovable/i, 'Lovable', 'lovable', 'coding'],
-  [/\bwink\b/i, 'wink', 'wink', 'video'],
-  [/codex/i, 'apigpt', 'apigpt', 'software'],
-  [/express\s*vpn/i, 'express', 'express', 'security'],
-  [/\bhma\b/i, 'hma vpn', 'hma-vpn', 'security'],
-  [/proton\s*vpn/i, 'proton', 'proton', 'security'],
-  [/\bhigg/i, 'Higgsfield', 'higgfield', 'video'],
-  [/seedance/i, 'seedance', 'seedance', 'video'],
-  [/stock x account|account x stock/i, 'x', 'x', 'software'],
-  [/gpm/i, 'GPM Login', 'gpm-login', 'software'],
-  [/nord\s*vpn/i, 'NordVPN', 'nordvpn', 'security'],
-  [/wispr flow/i, 'wispr flow', 'wispr-flow', 'productivity'],
-  [/\baws\b/i, 'aws', 'aws', 'software'],
-  [/\bkrea\b/i, 'krea', 'krea', 'design'],
-  [/open\s?art/i, 'openart', 'openart', 'design'],
-  [/\bmuse\b/i, 'Muse AI', 'muse-ai', 'video'],
-];
+/* Parent fix (2026-12-30): parent identity comes from the canonical
+   registry dictionary (src/lib/catalog-parents.mjs), not per-importer
+   overrides — one parent per tool, plan/credit/country suffixes never
+   fragment, VPN rows split by provider, unresolved names park in the
+   digital-tools review bucket (pending) instead of minting a parent
+   from generic supplier words. */
 
 /* Account-sale / credential signals that keep a listing pending, matching
    the existing pending set (Gmail/Hotmail/OTP/clone/stock accounts).
@@ -113,7 +100,11 @@ const STANDARD_ACCESS =
   'Access is confirmed on WhatsApp before payment; no passwords or security codes are requested';
 
 function parseWarranty(name, base) {
-  if (/without warranty|not under warranty|not guaranteed|does not have warranty/i.test(name))
+  if (
+    /without warranty|not under warranty|not guaranteed|does not have warranty/i.test(
+      name
+    )
+  )
     return 'no warranty';
   if (/full coverage/i.test(name)) return 'full warranty';
   const coverage = name.match(/(\d+)\s*D\s+coverage/i);
@@ -130,12 +121,18 @@ function parseDuration(name, base) {
   const limit = name.match(/(\d+)-(day|month) limit/i);
   if (limit) return `${limit[1]} ${limit[2]}${limit[1] === '1' ? '' : 's'}`;
   const dayRange = name.match(/(\d+)\s*-\s*(\d+)D\b/);
-  if (dayRange && !/warranty/i.test(name.slice(dayRange.index, dayRange.index + dayRange[0].length + 9)))
+  if (
+    dayRange &&
+    !/warranty/i.test(
+      name.slice(dayRange.index, dayRange.index + dayRange[0].length + 9)
+    )
+  )
     return `${dayRange[1]}–${dayRange[2]} days`;
   const toRange = name.match(/(\d+) to (\d+) months/i);
   if (toRange) return `${toRange[1]}–${toRange[2]} months`;
   const termWarranty = name.match(/(\d+)-(month|day) warranty \d/i);
-  if (termWarranty) return `${termWarranty[1]} ${termWarranty[2]}${termWarranty[1] === '1' ? '' : 's'}`;
+  if (termWarranty)
+    return `${termWarranty[1]} ${termWarranty[2]}${termWarranty[1] === '1' ? '' : 's'}`;
   const range = name.match(/(\d+)-(\d+) days warranty/i);
   if (range) return `${range[1]}–${range[2]} days`;
   if (/first month warranty/i.test(name)) return '1 month';
@@ -166,7 +163,9 @@ function parseAccess(name, productType, base) {
 const existingNames = new Set(catalog.map((p) => normName(p.name)));
 const existingIds = new Set(catalog.map((p) => p.id));
 const logoByBrand = new Map();
-for (const p of catalog) if (p.logo && !logoByBrand.has(p.brandSlug)) logoByBrand.set(p.brandSlug, p.logo);
+for (const p of catalog)
+  if (p.logo && !logoByBrand.has(p.brandSlug))
+    logoByBrand.set(p.brandSlug, p.logo);
 // New brands with a generated initial tile (prepare-brand-assets.mjs).
 const TILE_BRANDS = new Set(['pixverse', 'crunchyroll']);
 
@@ -187,7 +186,10 @@ for (const item of supplier) {
     continue;
   }
   const name = cleanSupplierName(item.name);
-  const price = Math.max(50, Math.round((item.price.amount * RATE * MARKUP) / 10) * 10);
+  const price = Math.max(
+    50,
+    Math.round((item.price.amount * RATE * MARKUP) / 10) * 10
+  );
   const available = item.availability?.available;
   const stock =
     available === null || available === undefined
@@ -197,7 +199,11 @@ for (const item of supplier) {
         : 'out-of-stock';
   const id =
     'PK-' +
-    createHash('sha256').update(`canboso:${item.productId}`).digest('hex').slice(0, 12).toUpperCase();
+    createHash('sha256')
+      .update(`canboso:${item.productId}`)
+      .digest('hex')
+      .slice(0, 12)
+      .toUpperCase();
   if (existingIds.has(id)) throw new Error(`Duplicate id ${id}`);
 
   const base = normalize(
@@ -216,26 +222,34 @@ for (const item of supplier) {
     {}
   );
 
-  const override = brandOverrides.find(([re]) => re.test(name));
-  const brand = override?.[1] ?? base.brand;
-  const brandSlug = override?.[2] ?? base.brandSlug;
-  const category = override?.[3] ?? base.category;
-  if (!catalog.some((p) => p.brandSlug === brandSlug)) report.newBrands.add(brandSlug);
+  const canonical = detectCanonicalParent(name);
+  const brand = canonical ? CANONICAL_PARENTS[canonical].name : base.brand;
+  const brandSlug = canonical ?? base.brandSlug;
+  const category = canonical
+    ? CANONICAL_PARENTS[canonical].category
+    : base.category;
+  if (!catalog.some((p) => p.brandSlug === brandSlug))
+    report.newBrands.add(brandSlug);
 
   const duration = parseDuration(name, base);
   let warranty = parseWarranty(name, base);
   // One-time credit redeem rows follow the existing approved convention:
   // no warranty is promised on the page (stated, not invented coverage).
   if (duration === 'One-time credit redeem' && warranty === 'Not specified')
-    warranty = 'No warranty promised on this page; coverage is confirmed on WhatsApp before payment';
+    warranty =
+      'No warranty promised on this page; coverage is confirmed on WhatsApp before payment';
   const access = parseAccess(name, item.productType, base);
   const risky = RISKY.test(name);
   const contradictory = /\(not available\)/i.test(name);
 
   const reasons = [];
-  if (stock !== 'in-stock') reasons.push(stock === 'out-of-stock' ? 'out-of-stock' : 'stock-unconfirmed');
+  if (stock !== 'in-stock')
+    reasons.push(
+      stock === 'out-of-stock' ? 'out-of-stock' : 'stock-unconfirmed'
+    );
   if (brandSlug === 'digital-tools') reasons.push('brand-unresolved');
-  if (duration === 'Not specified' || /unverified/i.test(duration)) reasons.push('duration-unresolved');
+  if (duration === 'Not specified' || /unverified/i.test(duration))
+    reasons.push('duration-unresolved');
   if (warranty === 'Not specified') reasons.push('warranty-unstated');
   if (risky) reasons.push('risky-account-or-credential');
   if (contradictory) reasons.push('supplier-says-not-available');
@@ -254,7 +268,12 @@ for (const item of supplier) {
 
   const product = {
     id,
-    slug: `${name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 100)}-${id.toLowerCase()}`,
+    slug: `${name
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 100)}-${id.toLowerCase()}`,
     name,
     brand,
     brandSlug,
@@ -287,7 +306,8 @@ for (const item of supplier) {
     };
   } else {
     report.addedPending++;
-    for (const r of reasons) report.pendingReasons[r] = (report.pendingReasons[r] || 0) + 1;
+    for (const r of reasons)
+      report.pendingReasons[r] = (report.pendingReasons[r] || 0) + 1;
   }
   inventory[id] = { stock: product.stock, checkedAt: DATE };
   if (report.examples.length < 8 && approved)
@@ -302,7 +322,12 @@ for (const p of additions) {
 
 console.log(
   JSON.stringify(
-    { ...report, newBrands: [...report.newBrands], catalogBefore: catalog.length, catalogAfter: catalog.length + additions.length },
+    {
+      ...report,
+      newBrands: [...report.newBrands],
+      catalogBefore: catalog.length,
+      catalogAfter: catalog.length + additions.length,
+    },
     null,
     2
   )
@@ -314,8 +339,14 @@ if (!DRY) {
     ...catalog.filter((p) => p.sourceType === 'seller-listed'),
   ];
   writeFileSync('data/catalog.json', JSON.stringify(next, null, 2) + '\n');
-  writeFileSync('data/seo/editorial.json', JSON.stringify(editorial, null, 2) + '\n');
-  writeFileSync('data/inventory.json', JSON.stringify(inventory, null, 2) + '\n');
+  writeFileSync(
+    'data/seo/editorial.json',
+    JSON.stringify(editorial, null, 2) + '\n'
+  );
+  writeFileSync(
+    'data/inventory.json',
+    JSON.stringify(inventory, null, 2) + '\n'
+  );
   writeFileSync(
     'public/catalog/index.json',
     JSON.stringify(next.filter((p) => p.approval !== 'excluded'))

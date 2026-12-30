@@ -1,4 +1,7 @@
 /** Shared by the storefront and offline SEO analysis; no catalog is bundled here. */
+import { CANONICAL_PARENTS, canonicalParentSlug } from './catalog-parents.mjs';
+
+export { canonicalParentSlug } from './catalog-parents.mjs';
 
 /*
  * Hand-curated hero rows that must live in their brand collection even though
@@ -24,71 +27,39 @@ export function isApiProduct(product) {
 }
 
 export const collectionSlug = (product) =>
-  isApiProduct(product) ? 'api' : product.brandSlug;
+  isApiProduct(product) ? 'api' : canonicalParentSlug(product);
 
 /*
- * Display names for brands whose catalog `brand` string is a raw lowercase
- * supplier label ("amazon prime", "mb", "tradingview"). Collection titles,
- * cards and llms.txt labels read this map so a money page never leads with a
- * lowercase brand. Slugs and catalog data are untouched — presentation only.
- * Brands whose real name is lowercase by design (n8n, iCloud, iLovePDF,
- * vidIQ) keep their correct form.
+ * Display names come from the canonical parent registry (one clean,
+ * emoji-free name per tool); legacy fragment slugs resolve through it, so
+ * a card can never lead with a raw supplier label again.
  */
 export const BRAND_DISPLAY_NAMES = {
-  chatgpt: 'ChatGPT',
-  capcut: 'CapCut',
-  elevenlabs: 'ElevenLabs',
-  deepseek: 'DeepSeek',
-  vpn: 'VPN',
-  youtube: 'YouTube',
-  linkedin: 'LinkedIn',
-  heygen: 'HeyGen',
-  minimax: 'MiniMax',
-  github: 'GitHub',
-  tiktok: 'TikTok',
+  ...Object.fromEntries(
+    Object.entries(CANONICAL_PARENTS).map(([slug, parent]) => [
+      slug,
+      parent.name,
+    ])
+  ),
+  /* Brands with assets but no current catalog rows. */
   apigpt: 'ApiGPT',
-  proton: 'Proton',
-  'hotspot-shield': 'Hotspot Shield',
-  'norton-vpn': 'Norton VPN',
-  purevpn: 'PureVPN',
-  'hma-vpn': 'HMA VPN',
   seedance: 'Seedance',
-  iqiyi: 'iQIYI',
-  skillshare: 'Skillshare',
-  proxyscrape: 'ProxyScrape',
-  express: 'Express VPN',
-  lartai: 'LartAI',
   davinci: 'DaVinci',
   tradingview: 'TradingView',
-  krea: 'Krea',
-  meitu: 'Meitu',
-  n8n: 'n8n',
-  openart: 'OpenArt',
-  scribd: 'Scribd',
-  wink: 'Wink',
   x: 'X',
-  'wispr-flow': 'Wispr Flow',
-  icloud: 'iCloud',
-  aws: 'AWS',
-  railway: 'Railway',
   beautycam: 'BeautyCam',
-  youku: 'Youku',
-  locket: 'Locket',
-  domoai: 'DomoAI',
-  ilovepdf: 'iLovePDF',
-  'amazon-prime': 'Amazon Prime',
-  'buzzy-ai': 'Buzzy AI',
-  tryclico: 'TryClico',
-  'brain-fm': 'Brain.fm',
   roblox: 'Roblox',
   artlist: 'Artlist',
-  mb: 'MB',
   xbox: 'Xbox',
   elser: 'Elser',
-  vidiq: 'vidIQ',
-  tele: 'Telegram',
+  quillbot: 'QuillBot',
+  'helium-10': 'Helium 10',
 };
 
 export function brandDisplayName(product) {
-  return BRAND_DISPLAY_NAMES[product.brandSlug] ?? product.brand;
+  return (
+    BRAND_DISPLAY_NAMES[canonicalParentSlug(product)] ??
+    BRAND_DISPLAY_NAMES[product.brandSlug] ??
+    product.brand
+  );
 }

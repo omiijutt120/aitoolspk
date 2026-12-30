@@ -72,6 +72,7 @@ test('parent fix: clean display names, one category and logo per parent', () => 
       if (p.logo)
         assert.ok(
           existsSync(`public${p.logo}`) ||
+            existsSync(`public${p.logo}.b64`) ||
             ['pixverse', 'crunchyroll'].includes(slug),
           `${p.id} logo file ${p.logo}`
         );

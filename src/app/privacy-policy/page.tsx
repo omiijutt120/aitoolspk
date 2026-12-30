@@ -2,7 +2,7 @@ import { Document } from '@/components/document';
 import { metadata as makeMetadata } from '@/lib/seo';
 export const metadata = makeMetadata(
   'Privacy policy and data handling',
-  'How AiToolsPk handles website visits, WhatsApp enquiries, technical logs and privacy requests. No customer accounts or on-site payment collection.',
+  'How Ai Tools PK handles website visits, Google Analytics, WhatsApp enquiries and privacy requests. No customer accounts or on-site payment collection.',
   '/privacy-policy/'
 );
 export default function Privacy() {
@@ -28,11 +28,17 @@ export default function Privacy() {
         or sensitive information in search.
       </p>
       <p>
-        The application does not set advertising cookies, install tracking
-        pixels or run third-party analytics. Your hosting or network provider
-        may process IP addresses, browser details, requested URLs and access
-        timestamps in technical logs to deliver and secure the website.
-        Retention depends on the hosting service configured for the site.
+        The site does not set advertising cookies or install advertising
+        pixels. It does use Google Analytics 4 (measurement ID
+        G-48EKXHMTTM) to understand aggregate visits — pages viewed, device
+        and browser type, and approximate region. Google Analytics sets its
+        own cookies and processes this data under Google&apos;s privacy
+        policy; we do not send it your name, phone number or order details.
+        You can block it with your browser&apos;s cookie controls or an
+        analytics opt-out extension without affecting ordering. Your hosting
+        or network provider may also process IP addresses, browser details,
+        requested URLs and access timestamps in technical logs to deliver
+        and secure the website.
       </p>
       <h2>WhatsApp conversations</h2>
       <p>
@@ -72,8 +78,8 @@ export default function Privacy() {
       </p>
       <h2>Third-party services and changes</h2>
       <p>
-        WhatsApp and any product vendor you choose have their own data
-        practices. Review their terms before using their services. Changes to
+        WhatsApp, Google Analytics and any product vendor you choose have
+        their own data practices. Review their terms before using their services. Changes to
         this policy will appear on this page with an updated effective date.
       </p>
     </Document>

@@ -512,13 +512,16 @@ export default async function PlansPage({
               : ''}
             Through Ai Tools PK you confirm the exact plan on WhatsApp and pay
             in PKR via Easypaisa or JazzCash — no international card needed.
-            International clients can pay via Binance. Prices above are dated
-            seller quotes, not live stock — confirm duration, access and
-            warranty for your product ID before paying.
+            International clients can pay via Binance. In-stock {c.brand}{' '}
+            plans get Instant Delivery as soon as payment is confirmed;
+            out-of-stock plans cannot be ordered until they return. Warranty
+            and refund both apply within each plan&apos;s given warranty
+            period (“no warranty” variants carry neither).
           </p>
           <p>
-            Payment Easypaisa/JazzCash se ho sakti hai — pehle WhatsApp par
-            exact plan aur final price confirm karein, phir payment karein.
+            Payment Easypaisa/JazzCash se ho sakti hai — WhatsApp par exact
+            plan confirm karein, payment karein, aur in-stock plan ki Instant
+            Delivery payment confirmation ke foran baad mil jati hai.
           </p>
         </section>
       )}
@@ -538,8 +541,9 @@ export default async function PlansPage({
             <summary>How do I pay without an international card?</summary>
             <p>
               Confirm the exact plan and product ID on WhatsApp, then pay in
-              PKR via Easypaisa or JazzCash. International clients can pay
-              via Binance. Read the{' '}
+              PKR via Easypaisa or JazzCash and share the proof — in-stock
+              plans are delivered instantly once payment is confirmed.
+              International clients can pay via Binance. Read the{' '}
               <Link href="/refund-policy/">refund policy</Link> before paying.
             </p>
           </details>

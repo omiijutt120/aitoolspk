@@ -1,15 +1,15 @@
 export const faqs = [
   [
     'How do I place an order?',
-    'Choose an exact plan and read its duration, access and warranty terms. Buy Now opens WhatsApp with the selected product, plan, warranty, PKR price and ID. For unverified or stale offers, the message asks for confirmation first. The seller confirms availability and exact terms before you decide to pay.',
+    'Choose an exact plan and read its duration, access and warranty terms. Buy Now opens WhatsApp with the selected product, plan, warranty, PKR price and ID. Once your payment is confirmed on WhatsApp, an in-stock plan is delivered instantly in the same conversation.',
   ],
   [
     'How do I pay?',
-    'After the seller confirms your exact plan and final PKR price on WhatsApp, you pay via Easypaisa or JazzCash in Pakistan, or Binance if you are outside Pakistan. No card details are collected on this website. Never share passwords, OTPs or recovery codes.',
+    'After the seller confirms your exact plan and final PKR price on WhatsApp, you pay via Easypaisa or JazzCash in Pakistan, or Binance if you are outside Pakistan. Share the payment proof in the chat — in-stock plans get Instant Delivery as soon as payment is confirmed. No card details are collected on this website. Never share passwords, OTPs or recovery codes.',
   ],
   [
     'What happens when a plan is unverified or out of stock?',
-    'The WhatsApp button stays usable. Unverified or stale plans open an availability enquiry; out-of-stock plans show Restock and ask about future availability. An enquiry does not reserve a plan, confirm eligibility or create a purchase.',
+    'If stock is unconfirmed, we confirm stock on WhatsApp first, then deliver instantly once payment is confirmed. Out-of-stock plans show Restock and cannot be ordered until they return — they carry no instant-delivery claim.',
   ],
   [
     'Are these official vendor subscriptions?',
@@ -17,7 +17,7 @@ export const faqs = [
   ],
   [
     'What does the warranty cover?',
-    'Warranty terms differ by offer. Offers explicitly marked Full Duration Warranty include AiToolsPk’s seller-provided warranty for the purchased duration, subject to the seller warranty terms and fair usage policy. Source warranty labels on other pending listings are unverified. Confirm coverage, exclusions, dates and the agreed remedy before payment.',
+    'Each product has its own given warranty period, shown on its listing — “full warranty” covers the purchased duration. Within that period, both warranty support and a refund apply if the agreed access stops working and cannot be restored. Variants marked “no warranty” carry neither. If a listing says warranty is to confirm on WhatsApp, the period is confirmed in writing before you pay.',
   ],
   [
     'Will you ask for my account password?',
@@ -25,7 +25,7 @@ export const faqs = [
   ],
   [
     'Can I get a refund?',
-    'If an accepted order cannot be delivered, you may cancel for a full refund of the amount paid for that undelivered order. Activated subscriptions and license keys have product-specific limits. Read the refund policy and confirm the exact terms before paying.',
+    'Yes — refund cover runs for your product’s given warranty period, alongside the warranty: if access stops working within that period and we cannot restore or replace it, you receive a refund. An order we cannot deliver at all is refunded in full. “No warranty” variants carry no refund cover. Read the refund policy for how to claim.',
   ],
 ];
 export function FaqList({

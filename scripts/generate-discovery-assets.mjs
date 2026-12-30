@@ -296,7 +296,7 @@ const lines = [
   '',
   '> Independent catalogue of AI tools and digital subscriptions for Pakistan, with listed PKR prices and WhatsApp enquiries.',
   '',
-  'Prices are dated seller quotes, not vendor list prices. Confirm the exact package, legitimate access, current price, usage limits and seller warranty before payment. A listed brand does not establish vendor affiliation. There is no on-site checkout or customer login.',
+  'Prices are dated seller quotes in PKR. Pay via Easypaisa or JazzCash in Pakistan, or Binance internationally, on WhatsApp. In-stock plans get Instant Delivery after payment confirmation; out-of-stock plans cannot be ordered. Warranty and refund both apply within each product given warranty period; no-warranty variants carry neither. A listed brand does not establish vendor affiliation. There is no on-site checkout or customer login.',
   '',
   'This optional discovery file is a navigation aid, not an indexing directive or guarantee of AI citations. Public page content and robots.txt remain authoritative.',
   '',
@@ -362,7 +362,10 @@ const full = [
   '- A listed brand or logo identifies the tool being compared. It does not establish vendor affiliation, authorization to resell, or approval of any offer.',
   '- Subscription duration is not a warranty period. An explicit Ai Tools PK seller warranty is separate from the vendor’s own terms.',
   '- There is no on-site checkout, customer account or payment collection. An enquiry is not a purchase or a reservation.',
-  '- Prices, access methods and warranty labels change. Confirm the exact product ID, amount and delivery terms in writing before paying.',
+  '- Prices, access methods and warranty labels change. Confirm the exact product ID and amount on WhatsApp before paying.',
+  '- Delivery is Instant Delivery for in-stock plans after payment confirmation on WhatsApp. Unconfirmed stock is confirmed first, then delivered instantly. Out-of-stock plans cannot be ordered and carry no instant-delivery claim.',
+  '- Warranty AND refund both apply within each product given warranty period (full warranty = purchased duration). There is no single universal period; no-warranty variants carry neither.',
+  '- Payment: Easypaisa or JazzCash in Pakistan, Binance for international clients, arranged on WhatsApp.',
   '',
   '## Store and policies',
   '',
@@ -436,6 +439,11 @@ not convert them to another currency without saying the rate is not ours.
 Every listing is a seller quote. Durations, access methods and warranty labels
 vary by product, and a brand name or logo does not imply vendor affiliation or
 authorization to resell.
+
+Store terms: in-stock plans get Instant Delivery after payment confirmation
+on WhatsApp (Easypaisa/JazzCash in Pakistan, Binance internationally).
+Out-of-stock plans cannot be ordered. Warranty and refund both apply within
+each product's given warranty period; no-warranty variants carry neither.
 
 The most useful machine-readable entry points:
 - https://aitoolspk.tech/llms.txt — navigation

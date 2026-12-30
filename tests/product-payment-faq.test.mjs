@@ -14,9 +14,11 @@ import {
  * Binance for international clients, confirmed 2026-12-13) must be
  * stated on every product page. The quota FAQ shards that once carried
  * stale "not stated" answers are retired; fact FAQs and the visible
- * "How to pay" section carry the verified answer. Account title, fees,
- * delivery and refund specifics were never provided and must not be
- * invented.
+ * "How to pay" section carry the verified answer. Account title and fees
+ * were never provided and must not be invented. Owner terms 2026-12-30:
+ * Instant Delivery on in-stock plans after payment confirmation, and
+ * warranty AND refund within each product's given warranty period
+ * (no-warranty variants carry neither) — asserted below.
  */
 const catalog = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
 const productPage = readFileSync('src/app/tool/[slug]/page.tsx', 'utf8');
@@ -60,6 +62,32 @@ test('fact FAQs never emit a not-stated payment answer', () => {
     const payment = productSpecificFaqs(p).find((f) => f.topic === 'payment');
     assert.equal(payment.a, VERIFIED_PAYMENT_ANSWER, p.id);
   }
+});
+
+test('owner terms: stock-aware delivery and warranty/refund FAQs', () => {
+  for (const p of catalog) {
+    const faqs = productSpecificFaqs(p);
+    const delivery = faqs.find((f) => f.topic === 'delivery');
+    assert.ok(delivery, `${p.id}: delivery FAQ present`);
+    if (p.stock === 'out-of-stock') {
+      assert.match(delivery.a, /out of stock/i, p.id);
+      assert.doesNotMatch(delivery.a, /Instant Delivery:/, p.id);
+    } else if (p.stock === 'unconfirmed') {
+      assert.match(delivery.a, /confirmed on WhatsApp first/i, p.id);
+    } else {
+      assert.match(delivery.a, /Instant Delivery/, p.id);
+    }
+    const warranty = faqs.find((f) => f.topic === 'warranty');
+    if (/no warranty/i.test(p.warranty)) {
+      assert.match(warranty.a, /neither warranty nor refund/i, p.id);
+    } else {
+      assert.match(warranty.a, /warranty.*refund/i, p.id);
+    }
+    for (const faq of faqs)
+      assert.doesNotMatch(faq.a, /No delivery time is guaranteed/i, p.id);
+  }
+  assert.doesNotMatch(productPage, /No delivery time is\s+guaranteed/);
+  assert.match(productPage, /Instant Delivery/);
 });
 
 test('every product page template states how to pay', () => {

@@ -34,5 +34,8 @@ test('generic warranty labels do not become verified periods in collection prose
   assert.doesNotMatch(source, /rows state a seller warranty period/);
   assert.doesNotMatch(source, /leaves' : 'leave'} the field blank/);
   assert.match(source, /rows carry a seller warranty label/);
-  assert.match(source, /A label alone does not establish a coverage period/);
+  // Owner terms 2026-12-30 replaced the old hedging sentence: warranty and
+  // refund run within each product's given period; no-warranty rows neither.
+  assert.match(source, /warranty and refund both run within it/);
+  assert.doesNotMatch(source, /A label alone does not establish/);
 });

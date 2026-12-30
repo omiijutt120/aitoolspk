@@ -4,7 +4,7 @@ import { Steps } from '@/components/steps';
 import { JsonLd, metadata as makeMetadata, origin } from '@/lib/seo';
 export const metadata = makeMetadata(
   'How to order digital tools',
-  'Learn how to compare exact plans and order approved, in-stock digital tools on WhatsApp. No signup, cart or payment collection on the website.',
+  'Order AI subscriptions in Pakistan on WhatsApp: Instant Delivery on in-stock plans after payment confirmation, warranty and refund within each product warranty period.',
   '/how-to-order/'
 );
 export default function HowToOrder() {
@@ -14,15 +14,16 @@ export default function HowToOrder() {
       path="/how-to-order/"
       eyebrow="A SIMPLE WAY TO ORDER"
       title="Clarity before commitment."
-      lead="Find an exact offer, understand its terms, and confirm your order with a person on WhatsApp."
+      lead="Pick an exact plan, pay on WhatsApp, and get Instant Delivery on in-stock plans."
     >
       <h2>How do you order an AI subscription in Pakistan?</h2>
       <p>
         Pick one exact listing, check its product ID, duration, access method and
         warranty, then tap Buy Now. WhatsApp opens with those details already
-        written out. The seller confirms availability, the current PKR amount and
-        the delivery method before any payment. An enquiry is not a purchase, and
-        this site takes no payment.
+        written out. The seller confirms the exact plan and current PKR amount,
+        you pay via Easypaisa or JazzCash (Binance internationally), and an
+        in-stock plan is delivered instantly once payment is confirmed. This
+        site itself takes no payment.
       </p>
       <h2>How ordering works</h2>
       <Steps />
@@ -37,16 +38,16 @@ export default function HowToOrder() {
           license. Confirm eligibility in your country.
         </li>
         <li>
-          Ask for written warranty coverage, exclusions, start date and what
-          remedy applies.
+          Check the product&apos;s given warranty period — warranty and refund
+          both apply within it. “No warranty” variants carry neither.
         </li>
         <li>
-          Confirm the final PKR price, current stock, safe delivery method,
-          delivery timing and renewal terms.
+          Confirm the final PKR price and current stock. In-stock plans get
+          Instant Delivery after payment confirmation; unconfirmed stock is
+          confirmed first, then delivered instantly.
         </li>
         <li>
-          Read the refund policy before payment. Do not assume an activated plan
-          can be refunded.
+          Read the refund policy so you know how a claim works before paying.
         </li>
       </ul>
       <h2 id="step-1">1. Find the right plan</h2>
@@ -66,16 +67,18 @@ export default function HowToOrder() {
       </p>
       <h2 id="step-3">3. Confirm, then decide</h2>
       <p>
-        Discuss availability and exact terms with the seller before paying.
-        Payment arrangements happen directly in WhatsApp; this website does not
-        take payments or record completed orders. An enquiry is not a purchase
-        or reservation.
+        Confirm the exact plan and final price with the seller, pay via
+        Easypaisa or JazzCash (Binance for international clients) and share the
+        transaction proof. As soon as payment is confirmed, an in-stock plan
+        is delivered instantly in the same WhatsApp conversation. This website
+        does not take payments itself.
       </p>
       <h2>When an offer is unavailable</h2>
       <p>
-        Out-of-stock offers cannot be purchased. Pending or custom listings
-        require licensing, safe delivery and stock checks. Use the enquiry link
-        to ask a question. No waiting time or future availability is promised.
+        Out-of-stock offers cannot be purchased and carry no instant-delivery
+        claim — use the Restock enquiry and we will tell you when the plan is
+        back. If stock is unconfirmed, we confirm it first and then deliver
+        instantly after payment confirmation.
       </p>
       <h2>Keep your account safe</h2>
       <p>
@@ -102,7 +105,7 @@ export default function HowToOrder() {
           '@id': `${origin}/how-to-order/#howto`,
           name: 'How to order an AI subscription in Pakistan',
           description:
-            'Choose one exact listing, open the prefilled WhatsApp enquiry, and confirm availability, price and delivery before paying.',
+            'Choose one exact listing, open the prefilled WhatsApp enquiry, pay via Easypaisa or JazzCash, and get Instant Delivery on in-stock plans after payment confirmation.',
           inLanguage: 'en-PK',
           mainEntityOfPage: `${origin}/how-to-order/`,
           step: [
@@ -124,7 +127,7 @@ export default function HowToOrder() {
               '@type': 'HowToStep',
               position: 3,
               name: 'Confirm, then decide',
-              text: 'Ask the seller to confirm availability, the current PKR amount, delivery method and warranty in writing before paying. The website takes no payment and records no order.',
+              text: 'Confirm the exact plan and PKR amount on WhatsApp, pay via Easypaisa or JazzCash (Binance internationally), and share the proof — in-stock plans are delivered instantly once payment is confirmed.',
               url: `${origin}/how-to-order/#step-3`,
             },
           ],

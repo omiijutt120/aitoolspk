@@ -3,7 +3,7 @@ import { homeSelection, orderCatalog } from './catalog-order';
 import { brandDisplayName, collectionSlug } from './catalog-identity.mjs';
 import { durationBand } from './duration-band';
 import { heroSkus, type HeroSku } from './hero-skus';
-import { NOINDEX_COLLECTIONS } from './indexable-allowlist.mjs';
+import { isIndexableCollection } from './indexable-allowlist.mjs';
 export { collectionSlug } from './catalog-identity.mjs';
 
 /** Cheapest and middle listed quote inside one normalized duration band. */
@@ -359,7 +359,7 @@ export function homeCollections(input: Product[]): PlanCollection[] {
   const featured = new Set(homeSelection(input).map(collectionSlug));
   return groupCollections(input).filter(
     (g) =>
-      (featured.has(g.slug) || g.isApi) && !NOINDEX_COLLECTIONS.includes(g.slug)
+      (featured.has(g.slug) || g.isApi) && isIndexableCollection(g.slug)
   );
 }
 
@@ -390,11 +390,12 @@ export function relatedCollections(
 ): RelatedCollection[] {
   const self = all.find((c) => c.slug === slug);
   if (!self) return [];
+  // Related rails link only curated indexable collections (shrink
+  // round 2): internal links should concentrate on pages we ask
+  // Google to index, not dilute into noindex fragments.
   const others = all.filter(
     (c) =>
-      c.slug !== slug &&
-      c.approvedCount > 0 &&
-      !NOINDEX_COLLECTIONS.includes(c.slug)
+      c.slug !== slug && c.approvedCount > 0 && isIndexableCollection(c.slug)
   );
 
   // Log ratio so a PKR 400 collection is not "close" to a PKR 40,000 one.

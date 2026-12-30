@@ -10,7 +10,7 @@ import collectionModified from '../../data/seo/collection-modified.json';
 import { blogDirectoryPaths, blogPosts, blogReviewed } from '@/lib/blog';
 import { freeTools } from '@/lib/free-tools';
 import { latest, modified } from '@/lib/content-freshness';
-import { NOINDEX_COLLECTIONS } from '@/lib/indexable-allowlist.mjs';
+import { isIndexableCollection } from '@/lib/indexable-allowlist.mjs';
 import editorial from '../../data/seo/editorial.json';
 
 export const dynamic = 'force-static';
@@ -105,12 +105,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${origin}/guides/${g.slug}/`,
       lastModified: latest(g.checked, modified('src/lib/guides.ts')),
     })),
-    // Collections with no approved product are noindex (see plans page),
-    // so they stay out of the sitemap until a product clears review.
+    // Shrink round 2 (2026-12-30): only curated INDEXABLE_COLLECTIONS
+    // are in the sitemap; other collections are noindex (see plans
+    // page) and stay out until curated in. Collections with no
+    // approved product stay out until a product clears review.
     ...groupCollections(products)
-      .filter(
-        (c) => c.approvedCount > 0 && !NOINDEX_COLLECTIONS.includes(c.slug)
-      )
+      .filter((c) => c.approvedCount > 0 && isIndexableCollection(c.slug))
       .map((c) => {
       return {
         url: `${origin}/plans/${c.slug}/`,

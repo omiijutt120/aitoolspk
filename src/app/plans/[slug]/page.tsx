@@ -34,7 +34,7 @@ import { blogPostsForCollection } from '@/lib/blog';
 import { heroPrice } from '@/lib/hero-skus';
 import {
   HEROES_BY_COLLECTION,
-  NOINDEX_COLLECTIONS,
+  isIndexableCollection,
 } from '@/lib/indexable-allowlist.mjs';
 import { productLinkRel } from '@/lib/product-link';
 
@@ -69,13 +69,16 @@ export async function generateMetadata({
   const collection = collections.find((c) => c.slug === slug);
   if (!collection) return {};
   /*
-   * A collection with no approved product has no verified offer
-   * to rank: its only rows are pending/noindex, so the collection page is
-   * noindex, follow until a product clears review (master mission
-   * 2026-12-23). It also leaves the sitemap (src/app/sitemap.ts).
+   * Indexable-set shrink round 2 (2026-12-30): only the curated
+   * INDEXABLE_COLLECTIONS stay indexable. Every other collection —
+   * fragment clusters, typo slugs, 1-variant long tail, risky
+   * leftovers — stays live and purchasable for buyers but is
+   * noindex, follow and out of the sitemap/llms files, the same
+   * treatment non-hero variants already get. A curated collection
+   * with no approved product is also noindex until a row clears.
    */
   const collectionRobots =
-    collection.approvedCount === 0 || NOINDEX_COLLECTIONS.includes(slug)
+    collection.approvedCount === 0 || !isIndexableCollection(slug)
       ? { index: false, follow: true }
       : pageRobots(page);
   const name = collection.isApi ? 'API' : collection.brand;

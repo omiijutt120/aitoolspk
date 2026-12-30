@@ -530,5 +530,61 @@
     "distinctIntent": true,
     "usefulContent": true,
     "publication": "ready"
+  },
+  "PK-63722A5121C7": {
+    "reviewedAt": "2026-12-30",
+    "contentFingerprint": "9a811d6a70ce479b0ee8b8d00c825aac05ae58946dd2f3c954334e54110162a1",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-C78789238733": {
+    "reviewedAt": "2026-12-30",
+    "contentFingerprint": "a85238e0302ff03bf8f61502e9fea4f6f2cdfc09da1e57bc731a24254425da1f",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-E3B6709BBA58": {
+    "reviewedAt": "2026-12-30",
+    "contentFingerprint": "56eb8153d1289bd7facd92ac16f25a8864ff2efee37c5a3cc6508431c7047a48",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-A94CE089AE81": {
+    "reviewedAt": "2026-12-30",
+    "contentFingerprint": "85f20be7d45631a013e0dd1ae34bb73a68e2991f1df91e2f813cc73d69393318",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-1D3F95D0514E": {
+    "reviewedAt": "2026-12-30",
+    "contentFingerprint": "3efe64d4b48261d6302f64da8b033cf04b4ecea3569f720e84ca6cba5dfb8874",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-AC8B3372CBDF": {
+    "reviewedAt": "2026-12-30",
+    "contentFingerprint": "417a05d29fe861d2db65ed0b26d640faaf546b92782f29fcf12c797fcced56bc",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-35B84FC5A6CA": {
+    "reviewedAt": "2026-12-30",
+    "contentFingerprint": "1895969467ccd9a059b9b33b45787155c6a6f33a97b93ba7bdbe88d69162f06e",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
+  },
+  "PK-0773772769AB": {
+    "reviewedAt": "2026-12-30",
+    "contentFingerprint": "efaa0893dfa2097cc5ce9e3683010b4bbcd6dc6daa6fec3ed9d2c90c7f41c7b6",
+    "distinctIntent": true,
+    "usefulContent": true,
+    "publication": "ready"
   }
 }

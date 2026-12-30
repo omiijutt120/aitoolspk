@@ -1,5 +1,10 @@
 #!/usr/bin/env node
 /*
+ * SUPERSEDED 2026-12-30 (shrink round 2): src/lib/indexable-allowlist.mjs
+ * is now hand-curated (34 indexable collections, 32 heroes, 1 per money
+ * cluster). Do NOT rerun this script — it would restore the 76-hero
+ * list and delete the collection allowlist. Kept for round-1 history.
+ *
  * Selects the hero product variants that stay indexable after the
  * 2026-12-27 indexable-set shrink (user decision: "150-250 best pages
  * pehle rank karo"). Regenerates src/lib/indexable-allowlist.mjs.

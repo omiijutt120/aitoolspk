@@ -398,6 +398,7 @@ export default function PriceIndex() {
             items={nonAiRows}
             caption="Non-AI offers listed separately from the AI price index"
             ariaLabel="Non-AI offers, scroll horizontally if needed"
+            anchorRows
           />
         </>
       )}

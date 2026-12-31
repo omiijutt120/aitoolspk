@@ -61,7 +61,8 @@ const money = (text) => Number(text.replace(/[^\d]/g, ''));
 function priceIndexRows() {
   const html = readFileSync('out/price-index/index.html', 'utf8');
   const start = html.indexOf('id="all-tools"');
-  const body = html.slice(start);
+  const nonAi = html.indexOf('id="non-ai"', start);
+  const body = html.slice(start, nonAi === -1 ? undefined : nonAi);
   const rows = [];
   for (const chunk of body.split('<tr id="tool-').slice(1)) {
     const row = chunk.slice(0, chunk.indexOf('</tr>'));

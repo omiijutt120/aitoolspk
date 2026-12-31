@@ -6,7 +6,7 @@
     "title": "ChatGPT for freelancers: brief to workflow",
     "description": "A practical ChatGPT project workflow for Pakistani freelancers: organize a brief, draft deliverables, review facts and compare the right subscription.",
     "published": "2026-10-30",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "Use a ChatGPT project to keep a client's approved reference files, instructions and related conversations together. Start with a clear deliverable, ask for a structured draft and review it against the original brief. Choose a plan around the tools and limits you actually need, rather than assuming every paid listing gives identical access.",
     "sections": [
       {
@@ -41,7 +41,7 @@
         "id": "price",
         "heading": "ChatGPT pricing in Pakistan, as listed",
         "paragraphs": [
-          "Sixty-two ChatGPT offers are in the catalog (read 30 December 2026), and the numbers need context. The typical quote is PKR 3,230, the lowest is PKR 99 and the highest is PKR 51,460. That is not one market: durations run from twenty-four hours to two years, and access types differ between the rows. OpenAI lists its own plans at [chatgpt.com/pricing](https://chatgpt.com/pricing/) (checked 9 November 2026), which is the list to compare against before treating any row here as that plan.",
+          "Sixty-two ChatGPT-branded offers are in the wider catalog (read 30 December 2026) — 52 sit in the ChatGPT collection on this site and 10 API-credit rows sit in the API collection — and the numbers need context. The typical quote across that wider 62-row set is PKR 3,230, the lowest is PKR 99 and the highest is PKR 51,460. That is not one market: durations run from twenty-four hours to two years, and access types differ between the rows. OpenAI lists its own plans at [chatgpt.com/pricing](https://chatgpt.com/pricing/) (checked 9 November 2026; vendor prices may have changed since — check the official page for the current price), which is the list to compare against before treating any row here as that plan.",
           "A twenty-four-hour row is a trial of the arrangement, not a cheap subscription, and a two-year row is a bulk commitment. Compare the total cost for the period you actually need, and confirm the renewal terms before you assume the monthly figure continues. Warranty wording is recorded as listed and unverified throughout."
         ]
       },
@@ -110,7 +110,7 @@
     "title": "Gemini Deep Research: source-checked brief",
     "description": "Learn a practical Gemini research workflow: define a question, choose sources, check citations and separate research features from Google AI plan claims.",
     "published": "2026-10-30",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "Use Gemini Deep Research for a defined research question, then inspect the underlying sources before making a decision. Google documents web sources, uploaded files and supported connected sources. Account access and feature availability vary, so confirm the specific Gemini capabilities included in your selected package.",
     "sections": [
       {
@@ -146,7 +146,7 @@
         "id": "price",
         "heading": "Gemini pricing in Pakistan is unusually wide",
         "paragraphs": [
-          "One hundred and twelve Gemini offers appear in the catalog (read 30 December 2026). The typical quote is PKR 2,920, but the range runs from PKR 290 to PKR 65,140, which is far too wide to describe one product. The listed rows include assistant access, bundled Google AI packages and video-related offers, so the median is a reference point, not the price of a single thing. Google lists its own Gemini and Google AI plans at [gemini.google/subscriptions](https://gemini.google/subscriptions/) (checked 9 November 2026), which is the product those rows are reselling.",
+          "One hundred and twelve Gemini-branded offers appear in the wider catalog (read 30 December 2026) — 70 sit in the Gemini collection on this site and 42 API-credit rows sit in the API collection. The typical quote across that wider 112-row set is PKR 2,920, but the range runs from PKR 290 to PKR 65,140, which is far too wide to describe one product. The listed rows include assistant access, bundled Google AI packages and video-related offers, so the median is a reference point, not the price of a single thing. Google lists its own Gemini and Google AI plans at [gemini.google/subscriptions](https://gemini.google/subscriptions/) (checked 9 November 2026; vendor prices may have changed since — check the official page for the current price), which is the product those rows are reselling.",
           "When a collection spans that much, the number on a card cannot decide anything. Open the plan, read what it includes, and compare it only against rows describing the same service. Durations in the collection run from a week to twelve months, and warranty wording varies as well."
         ]
       },
@@ -214,7 +214,7 @@
     "title": "Claude Artifacts: plan and review a prototype",
     "description": "Use Claude Artifacts for a clearly scoped prototype, with example inputs, review checks and guidance for comparing Claude access in Pakistan.",
     "published": "2026-10-30",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "Claude Artifacts can present work such as documents, dashboards and small interactive tools beside a conversation. For a useful prototype, define its inputs, expected output and limitations first. Review the result with known examples before sharing it, and confirm the account capabilities required by the specific artifact you want to create.",
     "sections": [
       {
@@ -250,7 +250,7 @@
         "id": "price",
         "heading": "Claude pricing in Pakistan, as listed",
         "paragraphs": [
-          "Ninety-four Claude offers are listed (read 30 December 2026), with a typical quote of PKR 3,630 against a range from PKR 370 to PKR 62,220. That is not a pricing mistake — it is a description of how the same brand is resold at wildly different durations and access levels. Durations in the catalog include one day, three days, seven days, fifteen days and thirty days, alongside longer terms. Anthropic lists its own Claude plans at [claude.com/pricing](https://claude.com/pricing) (checked 9 November 2026); the PKR rows here are seller packages rather than that list.",
+          "Ninety-four Claude-branded offers are listed in the wider catalog (read 30 December 2026) — 14 sit in the Claude collection on this site and 80 API-credit rows sit in the API collection — with a typical quote across that wider 94-row set of PKR 3,630 against a range from PKR 370 to PKR 62,220. That is not a pricing mistake — it is a description of how the same brand is resold at wildly different durations and access levels. Durations in the catalog include one day, three days, seven days, fifteen days and thirty days, alongside longer terms. Anthropic lists its own Claude plans at [claude.com/pricing](https://claude.com/pricing) (checked 9 November 2026; vendor prices may have changed since — check the official page for the current price); the PKR rows here are seller packages rather than that list.",
           "Read the duration before the number. A single-day row and a thirty-day row are not competing offers, and a hundred-month entry is a term to question rather than a discount. Warranty wording also ranges from none to full, recorded as listed and unverified, so the written terms matter more than the label on the card."
         ]
       },
@@ -422,7 +422,7 @@
     "title": "Figma handoff: a design developers can inspect",
     "description": "Prepare a Figma handoff with component states, layout notes and assets. Understand Dev Mode's role and compare the appropriate Figma seat and plan.",
     "published": "2026-10-30",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "A useful Figma handoff communicates layout rules, reusable components, states and assets, as well as the finished screen. Figma's Dev Mode supports design inspection and handoff. Confirm the seat and plan needed for your actual role; a general Pro label does not establish every developer or editing capability.",
     "sections": [
       {
@@ -458,7 +458,7 @@
         "id": "price",
         "heading": "What Figma access costs in Pakistan right now",
         "paragraphs": [
-          "The catalog currently lists eight Figma offers (read 30 December 2026): a typical (median) quote of PKR 3,005, with the lowest at PKR 1,890 and the highest at PKR 5,350. The spread is narrow because every listed offer runs for a year or longer. These are annual seats rather than monthly ones, so compare the quote against twelve months of official billing instead of against a single month. Figma publishes its own seat prices at [figma.com/pricing](https://www.figma.com/pricing/) (checked 9 November 2026), where a Professional Full seat and a Dev seat are listed separately, which is why the seat type matters more here than the plan name.",
+          "The catalog currently lists eight Figma offers (read 30 December 2026): a typical (median) quote of PKR 3,005, with the lowest at PKR 1,890 and the highest at PKR 5,350. The spread is narrow because every listed offer runs for a year or longer. These are annual seats rather than monthly ones, so compare the quote against twelve months of official billing instead of against a single month. Figma publishes its own seat prices at [figma.com/pricing](https://www.figma.com/pricing/) (checked 9 November 2026; vendor prices may have changed since — check the official page for the current price), where a Professional Full seat and a Dev seat are listed separately, which is why the seat type matters more here than the plan name.",
           "Warranty wording is not uniform. Some rows state a full warranty and others state a one-year term, and every label is recorded as listed and unverified until the seller confirms it in writing. A four-offer market also means the cheapest row can disappear, so ask for the current price before you budget around the lowest figure."
         ]
       },
@@ -529,7 +529,7 @@
     "title": "Notion for client projects: workspace setup",
     "description": "Organize a client project in Notion with tasks, decisions, deliverables and permissions. Compare workspace needs before selecting a subscription.",
     "published": "2026-10-30",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "Use a Notion project workspace to connect a brief, task list, decision log and deliverables. Choose views that help people understand ownership and progress. Start with a simple structure, verify sharing permissions and only select paid features when they solve an identified requirement.",
     "sections": [
       {
@@ -565,7 +565,7 @@
         "id": "price",
         "heading": "What Notion access costs in Pakistan",
         "paragraphs": [
-          "There are fifteen Notion offers in the catalog (read 30 December 2026), with a typical listed quote of PKR 1,460 and a range from PKR 580 to PKR 7,920. That range is wide enough that the number on a card tells you very little on its own: the cheapest rows are usually short durations or limited workspace arrangements, while the top of the range tends to describe longer terms or workspace-level access. Notion lists its own plans at [notion.com/pricing](https://www.notion.com/pricing) (checked 9 November 2026), where the workspace level and the seat decide what a plan includes.",
+          "There are fifteen Notion offers in the catalog (read 30 December 2026), with a typical listed quote of PKR 1,460 and a range from PKR 580 to PKR 7,920. That range is wide enough that the number on a card tells you very little on its own: the cheapest rows are usually short durations or limited workspace arrangements, while the top of the range tends to describe longer terms or workspace-level access. Notion lists its own plans at [notion.com/pricing](https://www.notion.com/pricing) (checked 9 November 2026; vendor prices may have changed since — check the official page for the current price), where the workspace level and the seat decide what a plan includes.",
           "Durations run from a single month to two years, and several rows leave the duration unspecified. Warranty labels vary from one day to a full year, all recorded as listed and unverified. When the duration is unclear, the price cannot be compared at all — ask for the start and end date before you treat a quote as monthly."
         ]
       },
@@ -738,7 +738,7 @@
     "title": "Cursor for coding: small-change review workflow",
     "description": "Use Cursor with scoped coding tasks, explicit acceptance checks and human review. Compare the relevant account access and plan before purchasing.",
     "published": "2026-10-30",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "Give Cursor one clearly scoped coding task, inspect the proposed changes and run checks that verify the intended behavior. Keep changes small enough to review. An AI-generated implementation or automated review is evidence to examine, not a substitute for testing or responsibility for what you deploy.",
     "sections": [
       {
@@ -774,7 +774,7 @@
         "id": "price",
         "heading": "What Cursor costs in Pakistan",
         "paragraphs": [
-          "Eighteen Cursor offers are listed (read 30 December 2026), with a typical quote of PKR 5,290 against a range from PKR 730 to PKR 44,010. Durations are one month or twelve months. The band is wide because monthly and annual terms sit side by side, and because usage allowances differ between the listed products. Cursor's own [pricing page](https://cursor.com/pricing) (checked 9 November 2026) sets out the paid tiers and what each includes, and states that subscriptions are sold only directly and that resellers are not authorised, so read both before comparing a package with the vendor's list price.",
+          "Eighteen Cursor-branded offers are listed in the wider catalog (read 30 December 2026) — 7 sit in the Cursor collection on this site and 11 API-credit rows sit in the API collection — with a typical quote across that wider 18-row set of PKR 5,290 against a range from PKR 730 to PKR 44,010. Durations in that wider set run from one day to twelve months. The band is wide because monthly and annual terms sit side by side, and because usage allowances differ between the listed products. Cursor's own [pricing page](https://cursor.com/pricing) (checked 9 November 2026; vendor prices may have changed since — check the official page for the current price) sets out the paid tiers and what each includes, and states that subscriptions are sold only directly and that resellers are not authorised, so read both before comparing a package with the vendor's list price.",
           "The lowest row is not automatically the cheapest way to work. A short term at a low number can cost more per month of actual use than an annual row, especially if you have to repurchase twice. Warranty labels run from twenty-four hours to a full term, recorded as listed and unverified."
         ]
       },
@@ -842,7 +842,7 @@
     "title": "ChatGPT vs Claude: plans for Pakistan",
     "description": "ChatGPT and Claude compared for Pakistani buyers: documented strengths, how plan limits differ and what to check in a PKR listing before paying.",
     "published": "2026-11-06",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "Both assistants draft, analyse and support coding, but they are sold in different shapes: OpenAI documents Projects for gathering related files, Anthropic documents Artifacts for rendering output beside the chat. Choose by the task you repeat most, then compare the exact PKR package, because the same brand appears at several durations and access types.",
     "sections": [
       {
@@ -887,7 +887,7 @@
         "id": "price-real",
         "heading": "What the two collections cost here",
         "paragraphs": [
-          "The catalog lists sixty-two ChatGPT offers with a typical quote of PKR 3,230, against ninety-four Claude offers with a typical quote of PKR 3,630 (read 30 December 2026). Both collections contain very short terms and very long ones, so the medians describe the shape of the listings rather than a monthly rate for either brand.",
+          "The wider catalog lists sixty-two ChatGPT-branded offers (52 in the ChatGPT collection, 10 API-credit rows in the API collection) with a typical quote of PKR 3,230, against ninety-four Claude-branded offers (14 in the Claude collection, 80 API-credit rows in the API collection) with a typical quote of PKR 3,630 (read 30 December 2026). Both wider sets contain very short terms and very long ones, so the medians describe the shape of the listings rather than a monthly rate for either brand.",
           "A lower median does not make Claude the cheaper choice for your work. Compare one row from each collection with the same duration and the same access type, then add the cost of the tasks each one fails at. That second number is usually the one that decides it."
         ]
       },
@@ -1058,7 +1058,7 @@
     "title": "Gemini vs ChatGPT for research work",
     "description": "Gemini and ChatGPT compared for research in Pakistan: how research modes work, document checks, plan limits and how to verify an answer before using it.",
     "published": "2026-11-06",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "Both can summarise, compare and draft from material you supply, and both can be wrong with confidence. The practical difference is the workflow around the model: how documents are attached, whether a research mode is included on your plan, and how easily a statement can be traced back to a source. Test that before choosing a brand.",
     "sections": [
       {
@@ -1107,7 +1107,7 @@
         "id": "price-gap",
         "heading": "The PKR gap between the two, in numbers",
         "paragraphs": [
-          "The catalog lists sixty-two ChatGPT offers with a typical quote of PKR 3,230, and one hundred and twelve Gemini offers with a typical quote of PKR 2,920 (read 30 December 2026). That contrast looks dramatic and is mostly not a quality signal: the Gemini collection includes bundled Google packages and video offers, while the ChatGPT rows are dominated by shorter app-level terms.",
+          "The wider catalog lists sixty-two ChatGPT-branded offers (52 in the ChatGPT collection, 10 API-credit rows in the API collection) with a typical quote of PKR 3,230, and one hundred and twelve Gemini-branded offers (70 in the Gemini collection, 42 API-credit rows in the API collection) with a typical quote of PKR 2,920 (read 30 December 2026). That contrast looks dramatic and is mostly not a quality signal: the wider Gemini set includes bundled Google packages and video offers, while the ChatGPT rows are dominated by shorter app-level terms.",
           "The practical conclusion is that brand-level price comparison is misleading here. Compare the one row you would actually buy from each collection, note the duration and what is included, and only then compare the totals. Anything else compares a month of one product with a year of another."
         ]
       },
@@ -1169,7 +1169,7 @@
     "title": "Streaming plans in Pakistan: what to compare",
     "description": "Netflix, Prime Video and Spotify plans for Pakistan compared: tiers, household rules, regional catalogues and how to check a PKR quote before paying.",
     "published": "2026-11-06",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "The three services are not interchangeable. Netflix and Prime Video sell video libraries; Spotify sells music. Within each one, the tier decides resolution, screens and downloads, while the household or family rule decides who can legally share it. Compare the tier and the sharing rule before you compare the price.",
     "sections": [
       {
@@ -1215,7 +1215,7 @@
         "id": "price-gap",
         "heading": "What the listed quotes actually show",
         "paragraphs": [
-          "Netflix appears with ten offers in the catalog (read 30 December 2026), a typical quote of PKR 2,275 and a range from PKR 450 to PKR 4,640. The durations are one, three or six months. The spread is explained by duration and tier rather than by generosity: a six-month row is not a discount on a one-month row until you divide it. Netflix lists its own tiers for Pakistan at [netflix.com/pk](https://www.netflix.com/pk/) (checked 9 November 2026), so compare the row you are buying with the tier it names.",
+          "Netflix appears with ten offers in the catalog (read 30 December 2026), a typical quote of PKR 2,275 and a range from PKR 450 to PKR 4,640. The durations are one, three or six months. The spread is explained by duration and tier rather than by generosity: a six-month row is not a discount on a one-month row until you divide it. Netflix lists its own tiers for Pakistan at [netflix.com/pk](https://www.netflix.com/pk/) (checked 9 November 2026; vendor prices may have changed since — check the official page for the current price), so compare the row you are buying with the tier it names.",
           "The same caution applies to the music and video services sold beside it. Compare monthly equivalents, then compare what the tier includes. A plan that costs less per month but restricts screens or resolution has not saved anyone money if two people cannot watch at once."
         ]
       },
@@ -1279,8 +1279,8 @@
     "title": "ChatGPT Plus kitne ka hai Pakistan mein?",
     "description": "ChatGPT Plus ki qeemat Pakistan mein: typical quote, range, duration aur warranty ka farq, aur pay karne se pehle kya confirm karein.",
     "published": "2026-11-08",
-    "checked": "2026-12-30",
-    "answer": "Do alag numbers hain aur inhe milana nahi chahiye. OpenAI khud ChatGPT Plus ko $20/month par list karta hai ([help.openai.com](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), checked 2026-11-09). Is catalog mein ChatGPT ke 62 plans listed hain (30 December 2026 ko parha gaya): typical (median) quote PKR 3,230, sab se kam PKR 99 aur sab se zyada PKR 51,460. OpenAI ka sasta official tier ChatGPT Go hai, Rs 1,400/month app mein, jabke Plus app mein Rs 4,900/month hai — dono December 2026 mein report hue; apni app mein current price confirm karein. Dollar wali vendor ki monthly list price hai; PKR wale local sellers ke quotes hain jo alag muddat aur access type bechte hain, is liye ek number ko doosre ka jawab na samjhein.",
+    "checked": "2026-12-31",
+    "answer": "Do alag numbers hain aur inhe milana nahi chahiye. OpenAI khud ChatGPT Plus ko $20/month par list karta hai ([help.openai.com](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), checked 2026-11-09; vendor prices may have changed since — official page par current price check karein). Is wider catalog mein ChatGPT-branded 62 plans listed hain (30 December 2026 ko parha gaya; in mein se 52 ChatGPT collection mein aur 10 API-credit rows API collection mein hain): typical (median) quote PKR 3,230, sab se kam PKR 99 aur sab se zyada PKR 51,460. OpenAI ka sasta official tier ChatGPT Go hai, Rs 1,400/month app mein, jabke Plus app mein Rs 4,900/month hai — dono December 2026 mein report hue; apni app mein current price confirm karein. Dollar wali vendor ki monthly list price hai; PKR wale local sellers ke quotes hain jo alag muddat aur access type bechte hain, is liye ek number ko doosre ka jawab na samjhein.",
     "sections": [
       {
         "id": "numbers",
@@ -1427,14 +1427,14 @@
     "title": "Pakistan mein sab se sasti AI subscription",
     "description": "Sab se kam PKR quote dhoondne ka tareeqa, aur kyun sab se sasta number hamesha sab se behtar deal nahi hota.",
     "published": "2026-11-08",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "Sab se kam number dhoondna aasan hai, lekin us se faisla karna mushkil. Har collection mein kuch rows sirf kuch din ki hoti hain, is liye PKR 14 ya PKR 29 jaisi quotes dekhi jati hain. Behtar tareeqa ye hai ke ek mahine ka barabar kharcha nikalein, phir features compare karein.",
     "sections": [
       {
         "id": "cheapest-row",
         "heading": "Sab se sasti row kya batati hai?",
         "paragraphs": [
-          "Catalog mein Canva ke 16 plans hain (30 December 2026 ko parha gaya), typical quote PKR 580 aur range PKR 190 se PKR 36,600 tak. Sab se kam quote monthly official plan nahi hota: bohat chhoti muddat ya mehdood arrangement hoti hai. Isi tarah ChatGPT ke 62 plans mein sab se kam quote PKR 99 hai, jo bohat chhoti muddat ka row hai. Canva apne plans khud [canva.com/pricing](https://www.canva.com/pricing/) par list karta hai (checked 9 November 2026); wahan current plans aur unke features dekh lein, kyunki seller ka PKR quote vendor ke kisi ek plan ke barabar nahi hota.",
+          "Catalog mein Canva ke 16 plans hain (30 December 2026 ko parha gaya), typical quote PKR 580 aur range PKR 190 se PKR 36,600 tak. Sab se kam quote monthly official plan nahi hota: bohat chhoti muddat ya mehdood arrangement hoti hai. Isi tarah wider catalog ke ChatGPT-branded 62 plans mein (52 ChatGPT collection mein, 10 API-credit rows API collection mein) sab se kam quote PKR 99 hai, jo bohat chhoti muddat ka row hai. Canva apne plans khud [canva.com/pricing](https://www.canva.com/pricing/) par list karta hai (checked 9 November 2026; vendor prices may have changed since — check the official page for the current price); wahan current plans aur unke features dekh lein, kyunki seller ka PKR quote vendor ke kisi ek plan ke barabar nahi hota.",
           "Is liye pehla sawal price nahi, muddat hai. Jab tak muddat maloom na ho, number ka koi matlab nahi."
         ]
       },
@@ -1640,8 +1640,8 @@
     "title": "Student AI plan: eligibility aur limits",
     "description": "Student AI plans kya hote hain, eligibility kaise check hoti hai, aur resold student access mein kya risk hai.",
     "published": "2026-11-08",
-    "checked": "2026-12-30",
-    "answer": "URGENT (30 December 2026): eligible higher-education students in Pakistan can claim 12 months of Google AI Plus free from Google itself, but the offer must be redeemed by 31 December 2026 at one.google.com/ai-student. You must be 18+, enrolled at a recognised university or degree college, verified through SheerID, on a personal Google account, with a payment method added because it auto-renews at about Rs 1,400/month after the free year unless cancelled. Claim it yourself — never share your password or OTP with anyone offering to claim it for you. Student plans vendor ki apni offer hoti hain, jis ki eligibility country, institute aur verification par depend karti hai. Agar koi reseller \"student plan\" bech raha hai to wo aksar kisi doosre ki verification istemal kar raha hota hai, aur wo account kabhi bhi band ho sakta hai. Eligibility khud vendor ki site par check karein.",
+    "checked": "2026-12-31",
+    "answer": "Date-bounded update: Google's student offer required redemption by 31 December 2026 — eligible higher-education students in Pakistan could claim 12 months of Google AI Plus free from Google itself at one.google.com/ai-student before that deadline. After 31 December 2026, check one.google.com/ai-student for any current student offer instead of assuming the free year is still open, and do not pay anyone to claim it for you. While it ran, eligibility required being 18+, enrolled at a recognised university or degree college, verified through SheerID, on a personal Google account, with a payment method added because it auto-renews at about Rs 1,400/month after the free year unless cancelled. Claim only on Google's own page yourself — never share your password or OTP with anyone offering to claim it for you. Student plans vendor ki apni offer hoti hain, jis ki eligibility country, institute aur verification par depend karti hai. Agar koi reseller \"student plan\" bech raha hai to wo aksar kisi doosre ki verification istemal kar raha hota hai, aur wo account kabhi bhi band ho sakta hai. Eligibility khud vendor ki site par check karein.",
     "sections": [
       {
         "id": "what-it-is",
@@ -1696,6 +1696,10 @@
       }
     ],
     "sources": [
+      {
+        "label": "Google AI student offer (Google One)",
+        "href": "https://one.google.com/ai-student"
+      },
       {
         "label": "Google Gemini plans",
         "href": "https://support.google.com/gemini/answer/15719111?hl=en"
@@ -1780,14 +1784,14 @@
     "title": "Freelancer ka monthly AI kharcha",
     "description": "Pakistan ke freelancer ke liye AI tools ka realistic monthly budget: kya zaroori hai, kya optional, aur kis cheez par paisa zaya hota hai.",
     "published": "2026-11-08",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "answer": "Aik shuru karta freelancer ke liye aik general assistant kaafi hota hai, aur baqi tools tab add karein jab koi kaam us tool ke baghair ruk raha ho. Do subscriptions se shuru karein, har mahine hisab dekhein, aur jo tool teen mahine mein koi kaam na kare usay band kar dein.",
     "sections": [
       {
         "id": "core",
         "heading": "Core aur optional",
         "paragraphs": [
-          "Core mein aam tor par do cheezein aati hain: writing ya research ke liye aik assistant, aur design ya video ke liye aik tool. Catalog mein ChatGPT ka typical quote PKR 3,230 aur Canva ka PKR 580 hai (30 December 2026 ko parha gaya), is liye core set chhote budget mein bhi mumkin hai. In dono ke apne plans [chatgpt.com/pricing](https://chatgpt.com/pricing/) aur [canva.com/pricing](https://www.canva.com/pricing/) par listed hain (checked 9 November 2026); ye PKR quotes un plans ke barabar nahi hote.",
+          "Core mein aam tor par do cheezein aati hain: writing ya research ke liye aik assistant, aur design ya video ke liye aik tool. Catalog mein ChatGPT ka typical quote PKR 3,230 aur Canva ka PKR 580 hai (30 December 2026 ko parha gaya), is liye core set chhote budget mein bhi mumkin hai. In dono ke apne plans [chatgpt.com/pricing](https://chatgpt.com/pricing/) aur [canva.com/pricing](https://www.canva.com/pricing/) par listed hain (checked 9 November 2026; vendor prices may have changed since — check the official page for the current price); ye PKR quotes un plans ke barabar nahi hote.",
           "Optional wo tools hain jo kisi khaas kaam ke liye hote hain: coding assistant, voiceover, ya video generation. In ki qeemat zyada hoti hai — Cursor ka typical quote PKR 5,290 hai (30 December 2026) — is liye ye tab lein jab us kaam ka paisa aa raha ho."
         ]
       },
@@ -1995,10 +1999,10 @@
     "collection": "netflix",
     "topic": "Streaming & prices",
     "title": "Netflix Price in Pakistan 2026: Official vs Store",
-    "description": "Netflix Pakistan official prices (Mobile PKR 250 to Premium 1,100), store slot quotes from PKR 758/month, and how to pay with Easypaisa or JazzCash.",
+    "description": "Netflix Pakistan official prices (Mobile PKR 250 to Premium 1,100), store slot quotes from PKR 740/month, and how to pay with Easypaisa or JazzCash.",
     "published": "2026-12-27",
-    "checked": "2026-12-27",
-    "answer": "Netflix's own Pakistan plans cost PKR 250/month (Mobile, 480p, phone/tablet), PKR 450 (Basic, 720p, 1 device), PKR 800 (Standard, 1080p, 2 devices) and PKR 1,100 (Premium, 4K, 4 devices), checked 27 December 2026 against Netflix's Pakistan plans page and December 2026 local-billing reporting. On Ai Tools PK, the most buyable store quote is a Netflix Premium 4K slot at PKR 758 for 1 month with full seller warranty (seller quote dated 4 December 2026) — cheaper than official Premium because it is a slot on a shared membership, not your own Netflix account. If you can pay Netflix directly by card, official Mobile at PKR 250 is the cheapest legal way to watch; if you want 4K and pay by Easypaisa or JazzCash without a card, a warrantied slot is the local route. Confirm the current quote on WhatsApp before paying, because seller quotes change.",
+    "checked": "2026-12-31",
+    "answer": "Netflix's own Pakistan plans cost PKR 250/month (Mobile, 480p, phone/tablet), PKR 450 (Basic, 720p, 1 device), PKR 800 (Standard, 1080p, 2 devices) and PKR 1,100 (Premium, 4K, 4 devices), checked 27 December 2026 against Netflix's Pakistan plans page and December 2026 local-billing reporting. On Ai Tools PK, the most buyable store quote is a Netflix Premium 4K slot at PKR 740 for 1 month with full seller warranty (seller quote dated 29 December 2026) — cheaper than official Premium because it is a slot on a shared membership, not your own Netflix account. If you can pay Netflix directly by card, official Mobile at PKR 250 is the cheapest legal way to watch; if you want 4K and pay by Easypaisa or JazzCash without a card, a warrantied slot is the local route. Confirm the current quote on WhatsApp before paying, because seller quotes change.",
     "sections": [
       {
         "id": "official-prices",
@@ -2017,10 +2021,10 @@
       },
       {
         "id": "store-quotes",
-        "heading": "Store quotes on Ai Tools PK — what PKR 758 actually buys",
+        "heading": "Store quotes on Ai Tools PK — what PKR 740 actually buys",
         "paragraphs": [
-          "The Netflix collection on Ai Tools PK lists seller quotes, not Netflix's own prices. The headline quote is a Premium 4K slot at PKR 758 for 1 month with full seller warranty (quote dated 4 December 2026). A 'slot' means one profile/screen on a Premium membership the seller manages — you get 4K viewing on your profile, but it is not your own Netflix account, you cannot change the account email or password, and the membership belongs to the seller. Other listed rows at the time of writing: a private Premium 4K slot at PKR 895/month (full warranty, quote 4 December 2026), 3 months at PKR 2,820 and 6 months at PKR 4,676 (both full warranty, 4 December 2026), and a PKR 400 one-month row with no warranty promised on its page — the cheapest row is cheap precisely because nothing is guaranteed if it stops working.",
-          "That spread is the whole lesson: compare duration, warranty and access type, not just the number. A PKR 400 row with no warranty and a PKR 758 row with full warranty are different products. Every quote here is dated, and quotes go stale — treat the date as part of the price and reconfirm on WhatsApp before paying."
+          "The Netflix collection on Ai Tools PK lists seller quotes, not Netflix's own prices. The headline quote is a Premium 4K slot at PKR 740 for 1 month with full seller warranty (quote dated 29 December 2026). A 'slot' means one profile/screen on a Premium membership the seller manages — you get 4K viewing on your profile, but it is not your own Netflix account, you cannot change the account email or password, and the membership belongs to the seller. Other listed rows in the 29 December 2026 quote set: a single-screen row at PKR 770/month (full warranty, in stock), a private Premium 4K slot at PKR 1,310/month (full warranty, out of stock when quoted), and admin/full-account rows from PKR 3,090. The cheapest row overall, PKR 450, was out of stock — which is why the headline quote is the cheapest in-stock warrantied slot rather than the lowest number on the page.",
+          "That spread is the whole lesson: compare duration, warranty and access type, not just the number. A PKR 450 out-of-stock row and a PKR 740 in-stock row with full warranty are different products. Every quote here is dated, and quotes go stale — treat the date as part of the price and reconfirm on WhatsApp before paying."
         ]
       },
       {
@@ -2049,7 +2053,7 @@
     "questions": [
       {
         "question": "What is the cheapest Netflix plan in Pakistan?",
-        "answer": "Officially, Mobile at PKR 250/month (480p, phone/tablet only). Store slot quotes for Premium 4K start higher than that but give 4K on a shared membership; the warrantied headline quote here is PKR 758/month (4 December 2026). Compare quality and access type, not only price."
+        "answer": "Officially, Mobile at PKR 250/month (480p, phone/tablet only). Store slot quotes for Premium 4K start higher than that but give 4K on a shared membership; the warrantied headline quote here is PKR 740/month (29 December 2026). Compare quality and access type, not only price."
       },
       {
         "question": "Can I pay Netflix directly with Easypaisa or JazzCash?",
@@ -2060,8 +2064,8 @@
         "answer": "No. A slot is a profile on a Premium membership managed by the seller. You watch in 4K on that profile, but the account, email and billing belong to the seller, and the seller warranty is your protection if access breaks."
       },
       {
-        "question": "Why do store prices differ so much (PKR 400 vs PKR 1,400)?",
-        "answer": "Duration, warranty and access type differ. The PKR 400 row promises no warranty; warrantied one-month slots are listed at PKR 758–1,400 depending on the seller and quote date. Always compare the same duration with the same warranty."
+        "question": "Why do store prices differ so much (PKR 450 vs PKR 1,460)?",
+        "answer": "Duration, warranty and access type differ. The PKR 450 row was out of stock; warrantied one-month slot rows are listed at PKR 450–1,460 depending on slot type, stock and quote date (29 December 2026 set). Always compare the same duration with the same warranty."
       }
     ],
     "sources": [

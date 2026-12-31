@@ -3,7 +3,7 @@ import { Document } from '@/components/document';
 import { metadata as makeMetadata } from '@/lib/seo';
 export const metadata = makeMetadata(
   'Terms of service and warranties',
-  'Ai Tools PK terms: Instant Delivery on in-stock plans after payment confirmation, warranty and refund within each product warranty period, PKR prices and WhatsApp ordering.',
+  'Ai Tools PK terms: Instant Delivery on in-stock plans after payment confirmation, warranty and refund within each warranty period, WhatsApp ordering.',
   '/terms/'
 );
 export default function Terms() {

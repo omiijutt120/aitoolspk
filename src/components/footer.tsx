@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { author, authorPath } from '@/lib/author';
+import { GENERIC_WHATSAPP_URL } from '@/lib/commerce.mjs';
 export function Footer() {
   return (
     <footer className="footer">
@@ -27,7 +28,7 @@ export function Footer() {
             </p>
             <a
               className="text-link"
-              href="https://wa.me/923714549245"
+              href={GENERIC_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
             >

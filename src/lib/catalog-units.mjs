@@ -31,6 +31,27 @@ const UNIT_WORD = {
   years: 'year',
 };
 
+/**
+ * A stated term beyond ten years ("100 years", "100Y") is a supplier
+ * marketing label, not a verified access period. It is never presented
+ * as fact: surfaces show this honest label instead, and it is excluded
+ * from duration filter facets.
+ */
+export const ABSURD_DURATION_LABEL = 'duration to confirm on WhatsApp';
+
+export function isAbsurdDuration(duration) {
+  const text = String(duration ?? '').trim().toLowerCase();
+  const years = text.match(/^(\d+(?:\.\d+)?)\s*(?:years?|y)$/);
+  if (years) return Number(years[1]) > 10;
+  const months = text.match(/^(\d+(?:\.\d+)?)\s*(?:months?|m)$/);
+  if (months) return Number(months[1]) > 120;
+  return false;
+}
+
+export function honestDurationLabel(duration) {
+  return isAbsurdDuration(duration) ? ABSURD_DURATION_LABEL : duration;
+}
+
 export function durationLabel(value, unit) {
   const word = UNIT_WORD[String(unit).toLowerCase()];
   if (!word || !Number.isFinite(value) || value <= 0) return null;
@@ -116,7 +137,11 @@ export function parseAccessDuration(name) {
   const explicit = text.match(
     /\b(\d+)\s*-?\s*(hours?|days?|months?|years?)\b/i
   );
-  if (explicit) return durationLabel(Number(explicit[1]), explicit[2]);
+  if (explicit) {
+    const label = durationLabel(Number(explicit[1]), explicit[2]);
+    // "100 years" in a supplier name is not a verified term.
+    return label && isAbsurdDuration(label) ? null : label;
+  }
   const shorthand = text.match(/\b(\d+)\s*([mdy])\b/i);
   if (shorthand) {
     const value = Number(shorthand[1]);
@@ -124,7 +149,9 @@ export function parseAccessDuration(name) {
     // A bare "100M" with no credit word and no plausible month count is
     // an allowance the name forgot to label, not 100 months.
     if (unit === 'm' && value > 36) return null;
-    return durationLabel(value, unit);
+    const label = durationLabel(value, unit);
+    // "100Y" is a supplier label, not a verified 100-year term.
+    return label && isAbsurdDuration(label) ? null : label;
   }
   // A lifetime claim is not a verified term; leave it unstated.
   return null;
@@ -189,7 +216,10 @@ export function repairCatalogRow(product) {
     duration = normalized;
     changed.push('duration-grammar');
   }
-  if (BROKEN_DURATION.test(String(duration).trim())) {
+  if (isAbsurdDuration(duration)) {
+    duration = ABSURD_DURATION_LABEL;
+    changed.push('duration-absurd');
+  } else if (BROKEN_DURATION.test(String(duration).trim())) {
     // "10 m" is either an allowance misread as a term or month
     // shorthand; the name itself decides which.
     duration = parseAccessDuration(product.name) ?? 'confirm on WhatsApp';

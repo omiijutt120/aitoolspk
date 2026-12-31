@@ -3,6 +3,10 @@ import { CatalogBrowser } from './catalog-browser';
 import { orderCatalog } from '@/lib/catalog-order';
 import { collectionProducts, groupCollections } from '@/lib/collections';
 import { PAGE_SIZE } from '@/lib/pagination';
+import {
+  ABSURD_DURATION_LABEL,
+  isAbsurdDuration,
+} from '@/lib/catalog-units.mjs';
 export function Catalog({
   category,
   continuous = false,
@@ -42,7 +46,11 @@ export function Catalog({
       total={subset.length}
       options={{
         brands: unique('brand'),
-        durations: unique('duration'),
+        // Absurd supplier terms (>10 years) and their honest label are
+        // not filter facets.
+        durations: unique('duration').filter(
+          (d) => !isAbsurdDuration(d) && d !== ABSURD_DURATION_LABEL
+        ),
         warranties: unique('warranty'),
         accesses: unique('access'),
       }}

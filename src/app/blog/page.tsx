@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { BlogCard } from '@/components/blog-card';
+import { Breadcrumbs } from '@/components/breadcrumbs';
 import { BlogLibrary } from '@/components/blog-library';
 import { blogPosts, blogCollections, blogPostForCollection } from '@/lib/blog';
 import { authorSchema } from '@/lib/author';
@@ -46,19 +47,15 @@ export default async function Blog({ params }: Props) {
   return (
     <div className="blog-page">
       <div className="container">
-        <nav className="blog-breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          {page > 1 ? (
-            <>
-              <Link href="/blog/">Blog</Link>
-              <span aria-hidden="true">/</span>
-              <span>Page {page}</span>
-            </>
-          ) : (
-            <span>Blog</span>
-          )}
-        </nav>
+        <Breadcrumbs
+          items={[
+            { name: 'Home', href: '/' },
+            { name: 'Blog', href: '/blog/' },
+            ...(page > 1
+              ? [{ name: `Page ${page}`, href: path }]
+              : []),
+          ]}
+        />
         <header className="blog-hero">
           <div>
             <p className="store-eyebrow">THE AITOOLSPK JOURNAL</p>

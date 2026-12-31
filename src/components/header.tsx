@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Search, Menu, X, ArrowUpRight, MessageCircle, ChevronDown } from 'lucide-react';
 import { useRef, useState, useEffect } from 'react';
+import { GENERIC_WHATSAPP_URL } from '@/lib/commerce.mjs';
 export function Header() {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -41,7 +42,7 @@ export function Header() {
           <button type="submit" aria-label="Search catalog"><ArrowUpRight size={16}/></button>
         </form>
         <div className="header-actions">
-          <a href="https://wa.me/923714549245" target="_blank" rel="noopener noreferrer" className="button small desktop-contact"><MessageCircle size={15}/> Get Started <ArrowUpRight size={14}/></a>
+          <a href={GENERIC_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="button small desktop-contact"><MessageCircle size={15}/> Get Started <ArrowUpRight size={14}/></a>
           <button ref={trigger} className="icon-button menu-toggle" aria-label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}><Menu size={22}/></button>
         </div>
       </div>
@@ -49,7 +50,7 @@ export function Header() {
         <div className="nav-panel">
           <div className="flex items-center justify-between"><span className="eyebrow">Ai Tools PK</span><button onClick={close} className="icon-button" aria-label="Close navigation"><X/></button></div>
           <nav aria-label="Mobile navigation">{links.map(([label,href]) => <Link onClick={close} key={href} href={href}>{label}<ArrowUpRight size={18}/></Link>)}</nav>
-          <a className="button" href="https://wa.me/923714549245" target="_blank" rel="noopener noreferrer">Get Started <ArrowUpRight size={16}/></a>
+          <a className="button" href={GENERIC_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Get Started <ArrowUpRight size={16}/></a>
         </div>
       </dialog>
     </header>

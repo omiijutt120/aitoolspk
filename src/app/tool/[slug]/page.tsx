@@ -23,7 +23,7 @@ import inventory from '../../../../data/inventory.json';
 import { productPublication } from '@/lib/seo-editorial';
 import { productSearchCopy } from '@/lib/seo-publication.mjs';
 import { productSpecificFaqs } from '@/lib/product-keywords-faq';
-import { productLinkRel } from '@/lib/product-link';
+import { productHref } from '@/lib/product-link';
 import { isHeroProduct } from '@/lib/indexable-allowlist.mjs';
 import { differentiationFor } from '@/lib/product-differentiation';
 export const dynamicParams = false;
@@ -185,20 +185,19 @@ export default async function ProductDetail({
                   : `${p.name} in Pakistan is listed at ${money(p.price)} for ${p.duration} (${p.warranty}), seller quote dated ${p.date}. ${p.access} Confirm the exact plan on WhatsApp, then pay via Easypaisa or JazzCash — no international card needed.`}
               </p>
               {!differentiation && (
-                  <p>
-                    {p.description.replace('Access: Access is', 'Access is')}
-                  </p>
-                )}
+                <p>{p.description.replace('Access: Access is', 'Access is')}</p>
+              )}
               {differentiation && groupSiblings.length > 1 && (
                 <>
-                  <h2>Compare the {groupSiblings.length} listings in this group</h2>
+                  <h2>
+                    Compare the {groupSiblings.length} listings in this group
+                  </h2>
                   <p>
                     Every listing below is the same 1-month ChatGPT Pro $500
                     offer name; what differs is the warranty length and the
-                    price. Where two listings share a warranty tier at
-                    different prices, the catalog states no access difference
-                    — ask the seller on WhatsApp what the premium buys before
-                    paying.
+                    price. Where two listings share a warranty tier at different
+                    prices, the catalog states no access difference — ask the
+                    seller on WhatsApp what the premium buys before paying.
                   </p>
                   <ul>
                     {groupSiblings.map((v) => (
@@ -208,7 +207,7 @@ export default async function ProductDetail({
                             This listing — {v.warranty}, {money(v.price)}
                           </strong>
                         ) : (
-                          <Link className="underline" href={`/tool/${v.slug}/`}>
+                          <Link className="underline" href={productHref(v)}>
                             {v.warranty} — {money(v.price)}
                           </Link>
                         )}
@@ -262,9 +261,8 @@ export default async function ProductDetail({
                   {p.sellerWarranty
                     ? 'Seller-listed price confirmed '
                     : 'Price snapshot dated '}
-                  {p.date}.{' '}
-Confirm the current price and availability on WhatsApp before
-                  payment.
+                  {p.date}. Confirm the current price and availability on
+                  WhatsApp before payment.
                 </li>
                 <li>
                   {stockCheck
@@ -299,8 +297,8 @@ Confirm the current price and availability on WhatsApp before
                     restored.
                   </p>
                   <p>
-                    This warranty is provided by AiToolsPk, independently of
-                    the original software company. Read the{' '}
+                    This warranty is provided by AiToolsPk, independently of the
+                    original software company. Read the{' '}
                     <Link className="underline" href="/terms/#seller-warranty">
                       seller warranty terms
                     </Link>
@@ -334,10 +332,12 @@ Confirm the current price and availability on WhatsApp before
               <h2>How to pay</h2>
               <p>
                 For accepted orders, payment in Pakistan is via Easypaisa or
-                JazzCash — no international card needed. International
-                clients can pay via Binance. Confirm the exact plan, price
-                and availability on WhatsApp before paying, then share the
-                payment proof in the chat.
+                JazzCash — no international card needed.{' '}
+                {'International clients can pay via Binance.'}{' '}
+                {
+                  'Confirm the exact plan, price and availability on WhatsApp before paying'
+                }
+                , then share the payment proof in the chat.
               </p>
               <h2>How delivery works</h2>
               <p>
@@ -464,7 +464,7 @@ Confirm the current price and availability on WhatsApp before
                 </p>
               )}
             </div>
-            {(
+            {
               <div className="detail-info">
                 {variants.length > 0 && (
                   <>
@@ -474,12 +474,7 @@ Confirm the current price and availability on WhatsApp before
                 )}
                 <div className="variant-links">
                   {variants.map((v) => (
-                    <Link
-                      href={`/tool/${v.slug}/`}
-                      prefetch={false}
-                      rel={productLinkRel(v)}
-                      key={v.id}
-                    >
+                    <Link href={productHref(v)} prefetch={false} key={v.id}>
                       <span>{v.name}</span>
                       <strong className="whitespace-nowrap">
                         {money(v.price)}
@@ -495,7 +490,7 @@ Confirm the current price and availability on WhatsApp before
                   →
                 </Link>
               </div>
-            )}
+            }
           </div>
         </div>
         {faqs.length > 0 && (
@@ -504,7 +499,7 @@ Confirm the current price and availability on WhatsApp before
             aria-label="Frequently asked questions"
           >
             <div className="section-heading">
-<h2>Frequently asked questions</h2>
+              <h2>Frequently asked questions</h2>
             </div>
             {faqs.map((faq, i) => (
               <details key={faq.q} open={i < 10}>
@@ -519,7 +514,7 @@ Confirm the current price and availability on WhatsApp before
             <div className="section-heading">
               <h2>Also in {categoryName(p.category)}</h2>
               <Link className="text-link" href={`/category/${p.category}/`}>
-                Explore category →
+                Explore {categoryName(p.category)} plans →
               </Link>
             </div>
             <div className="product-grid">
@@ -556,9 +551,7 @@ Confirm the current price and availability on WhatsApp before
               '@type': 'ListItem',
               position: 4,
               name:
-                collectionSlug(p) === 'api'
-                  ? 'API plans'
-                  : `${p.brand} plans`,
+                collectionSlug(p) === 'api' ? 'API plans' : `${p.brand} plans`,
               item: `${origin}/plans/${collectionSlug(p)}/`,
             },
             {

@@ -14,6 +14,7 @@ import {
 import { PAGE_SIZE } from '@/lib/pagination';
 import { CollectionSchema } from '@/components/collection-schema';
 import { freeTools } from '@/lib/free-tools';
+import { collectionHref } from '@/lib/product-link';
 type Props = { params: Promise<{ page?: string }> };
 export async function generateMetadata({ params }: Props) {
   const page = pageNumber((await params).page);
@@ -87,7 +88,8 @@ export default async function Tools({ params }: Props) {
         path={pagePath('/tools/', page)}
         items={groupCollections(products)
           .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
-          .map((item) => ({ name: item.title, path: `/plans/${item.slug}/` }))}
+          .filter((item) => collectionHref(item))
+          .map((item) => ({ name: item.title, path: collectionHref(item)! }))}
       />
     </div>
   );

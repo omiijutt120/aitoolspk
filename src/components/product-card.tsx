@@ -8,7 +8,9 @@ import { money, whatsappUrl } from '@/lib/commerce.mjs';
 import { categoryName } from '@/lib/categories';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
 import { displayName } from '@/lib/product-name';
-import { productLinkRel } from '@/lib/product-link';
+import { variantAnchorId } from '@/lib/product-link';
+import { isHeroProduct } from '@/lib/indexable-allowlist.mjs';
+import { collectionSlug } from '@/lib/catalog-identity.mjs';
 import { PriceSource } from './price-source';
 export function BrandLogo({
   product,
@@ -34,9 +36,20 @@ export function BrandLogo({
   );
 }
 export function ProductCard({ product }: { product: Product }) {
-  const rel = productLinkRel(product);
+  /*
+   * Internal-linking repair (2026-12-31): only the indexable hero variant
+   * links to its /tool/ detail page. Every other variant's full detail —
+   * price, duration, warranty, access, product ID and the WhatsApp CTA —
+   * lives on this card on the canonical collection page, anchored as
+   * #variant-<id> so blog/guide links land on the exact row instead of a
+   * noindex variant URL. The outline button compares prices in the index
+   * with a descriptive, brand-specific anchor (no generic "View Details").
+   */
+  const hero = isHeroProduct(product);
+  const collection = collectionSlug(product);
   return (
     <article
+      id={variantAnchorId(product)}
       className={`product-card${product.sellerWarranty ? ' premium-product' : ''}`}
     >
       <div className="product-card-top">
@@ -47,15 +60,18 @@ export function ProductCard({ product }: { product: Product }) {
         <span className="category-mini">{categoryName(product.category)}</span>
       </div>
       <h3>
-        <Link
-          href={`/tool/${product.slug}/`}
-          prefetch={false}
-          rel={rel}
-          data-catalog-event="product_open"
-          data-product-id={product.id}
-        >
-          {displayName(product.name, product.warranty, product.brand)}
-        </Link>
+        {hero ? (
+          <Link
+            href={`/tool/${product.slug}/`}
+            prefetch={false}
+            data-catalog-event="product_open"
+            data-product-id={product.id}
+          >
+            {displayName(product.name, product.warranty, product.brand)}
+          </Link>
+        ) : (
+          displayName(product.name, product.warranty, product.brand)
+        )}
       </h3>
       {product.summary && <p className="product-summary">{product.summary}</p>}
       <div className="product-terms">
@@ -89,17 +105,39 @@ export function ProductCard({ product }: { product: Product }) {
         <StockBadge product={product} />
         <PriceSource brand={product.brand} brandSlug={product.brandSlug} />
       </div>
+      <details className="product-more">
+        <summary>
+          {product.brand}{' '}
+          {product.duration === 'Not specified' ? 'plan' : product.duration}{' '}
+          terms &amp; quote date
+        </summary>
+        <p>{product.description}</p>
+        <p>
+          Access: {product.access}
+          {product.credits ? ` · Credits: ${product.credits}` : ''} · Quote
+          dated {product.date}. {product.renewal}
+        </p>
+      </details>
       <div className="product-buttons">
-        <Link
-          className="button outline"
-          href={`/tool/${product.slug}/`}
-          prefetch={false}
-          rel={rel}
-          data-catalog-event="product_open"
-          data-product-id={product.id}
-        >
-          View Details
-        </Link>
+        {hero ? (
+          <Link
+            className="button outline"
+            href={`/tool/${product.slug}/`}
+            prefetch={false}
+            data-catalog-event="product_open"
+            data-product-id={product.id}
+          >
+            {product.brand} plan details
+          </Link>
+        ) : (
+          <Link
+            className="button outline"
+            href={`/price-index/#tool-${collection}`}
+            prefetch={false}
+          >
+            {product.brand} prices
+          </Link>
+        )}
         <BuyButton product={product} />
       </div>
     </article>

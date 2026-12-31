@@ -6,10 +6,11 @@ import { ArrowUpRight, Search, Layers } from 'lucide-react';
 import type { PlanCollection } from '@/lib/collections';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
 import { PAGE_SIZE, pageCount, pagePath } from '@/lib/pagination';
+import { collectionHref, collectionWhatsAppUrl } from '@/lib/product-link';
 
 type LibraryCollection = Pick<
   PlanCollection,
-  'slug' | 'brand' | 'logo' | 'count'
+  'slug' | 'brand' | 'logo' | 'count' | 'medianPrice' | 'href'
 > & {
   category: string;
   article?: { slug: string; title: string };
@@ -28,9 +29,13 @@ export function BlogLibrary({
   const matches = collections.filter((c) =>
     `${c.brand} ${c.category}`.toLowerCase().includes(search)
   );
-  const shown = search
-    ? matches.slice(0, limit)
-    : collections.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  // Page 1 load-more instead of pagination links (2026-12-31): /blog/page/N/
+  // is noindex, so the indexable blog index must not link to it. Direct
+  // /page/N/ visits keep their slice + native pagination below.
+  const shown =
+    search || page === 1
+      ? matches.slice(0, limit)
+      : collections.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const pages = pageCount(collections.length);
   return (
     <>
@@ -66,7 +71,7 @@ export function BlogLibrary({
         )}
       </div>
       <p className="blog-library-count" role="status">
-        {search
+        {search || page === 1
           ? `${matches.length} matching tool collections`
           : `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, collections.length)} of ${collections.length} tool collections`}
       </p>
@@ -87,9 +92,13 @@ export function BlogLibrary({
               )}
               <div>
                 <h3>
-                  <Link href={`/plans/${collection.slug}/`} prefetch={false}>
-                    {collection.brand}
-                  </Link>
+                  {collectionHref(collection) ? (
+                    <Link href={collectionHref(collection)!} prefetch={false}>
+                      {collection.brand}
+                    </Link>
+                  ) : (
+                    collection.brand
+                  )}
                 </h3>
                 <span>{collection.category}</span>
               </div>
@@ -98,13 +107,26 @@ export function BlogLibrary({
               {collection.count} {collection.count === 1 ? 'plan' : 'plans'} ·
               Compare listed PKR prices
             </p>
-            <Link
-              className="text-link"
-              href={`/plans/${collection.slug}/`}
-              prefetch={false}
-            >
-              View plans & details <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
+            {collectionHref(collection) ? (
+              <Link
+                className="text-link"
+                href={collectionHref(collection)!}
+                prefetch={false}
+              >
+                {collection.brand} plans &amp; PKR prices{' '}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            ) : (
+              <a
+                className="text-link"
+                href={collectionWhatsAppUrl(collection)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ask {collection.brand} price on WhatsApp{' '}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
             {collection.article && (
               <Link
                 className="blog-library-article"
@@ -126,15 +148,15 @@ export function BlogLibrary({
           </button>
         </div>
       )}
-      {search && matches.length > limit && (
+      {(search || page === 1) && matches.length > limit && (
         <button
           className="button secondary blog-load-more"
           onClick={() => setLimit((value) => value + PAGE_SIZE)}
         >
-          Show more matching tools
+          Show more matching tools ({shown.length} of {matches.length})
         </button>
       )}
-      {!search && pages > 1 && (
+      {!search && page > 1 && pages > 1 && (
         <nav className="blog-pagination" aria-label="Product library pages">
           {page > 1 && (
             <Link

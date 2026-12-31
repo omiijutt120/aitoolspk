@@ -35,7 +35,7 @@ test('small logo slots use generated thumbnails that load on mobile and desktop'
       /\.small\.webp$/
     );
     await page
-      .getByRole('link', { name: 'View Details', exact: true })
+      .getByRole('link', { name: 'ChatGPT plan details', exact: true })
       .first()
       .click();
     const detailLogo = page.locator('.product-logo.large img');
@@ -227,7 +227,7 @@ test('new content fits phone, tablet and desktop with a keyboard-operable compar
   }
 });
 
-test('the price index lists every collection once with a starting price and a plans link', async ({
+test('the price index lists every collection once with a starting price and an indexable or WhatsApp link', async ({
   page,
 }) => {
   // A3: non-AI parents list separately below the AI index tables.
@@ -252,15 +252,24 @@ test('the price index lists every collection once with a starting price and a pl
     .locator('th a')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
   expect(new Set(hrefs).size).toBe(slugs.size);
+  // Indexable collections link to /plans/<slug>/; non-indexable parents
+  // carry a WhatsApp enquiry instead of a noindex link (2026-12-31).
+  let plansLinks = 0;
   for (const href of hrefs) {
-    expect(href).toMatch(/^\/plans\/[a-z0-9-]+\/$/);
-    expect(slugs.has(href!.split('/')[2])).toBe(true);
+    if (href!.startsWith('/plans/')) {
+      plansLinks++;
+      expect(href).toMatch(/^\/plans\/[a-z0-9-]+\/$/);
+      expect(slugs.has(href!.split('/')[2])).toBe(true);
+    } else {
+      expect(href).toMatch(/^https:\/\/wa\.me\/923714549245\?text=/);
+    }
   }
+  expect(plansLinks).toBeGreaterThan(0);
   const schema = (
     await page.locator('script[type="application/ld+json"]').allTextContents()
   )
     .map((text) => JSON.parse(text))
     .find((item) => item['@type'] === 'CollectionPage');
-  expect(schema.mainEntity.numberOfItems).toBe(slugs.size);
+  expect(schema.mainEntity.numberOfItems).toBe(plansLinks);
   expect(schema.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 });

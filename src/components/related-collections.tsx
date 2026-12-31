@@ -42,7 +42,9 @@ export function RelatedCollections({
         {items.map((item) => (
           <li key={item.slug}>
             <Link href={`/plans/${item.slug}/`} prefetch={false}>
-              {item.isApi ? 'API plans' : `${item.brand} plans`}
+              {item.isApi
+                ? 'API plans in Pakistan'
+                : `${item.brand} plans in Pakistan`}
             </Link>{' '}
             <span className="related-collections-meta">
               — typical {money(item.medianPrice)}, {item.count}{' '}

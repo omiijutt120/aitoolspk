@@ -4,46 +4,54 @@ import posts from '../../data/blog/posts.json';
 import catalog from '../../data/catalog.json';
 import { collectionSlug } from '../../src/lib/catalog-identity.mjs';
 import { PAGE_SIZE } from '../../src/lib/pagination';
+import { INDEXABLE_COLLECTIONS } from '../../src/lib/indexable-allowlist.mjs';
 
 const collections = new Set(
   catalog.filter((p) => p.approval !== 'excluded').map(collectionSlug)
 );
 const origin = 'https://aitoolspk.tech';
 
-test('product library covers every active collection through native pagination without JavaScript', async ({
-  browser,
-  baseURL,
+test('product library covers every collection via load-more, linking only indexable collections', async ({
+  page,
 }) => {
-  const context = await browser.newContext({
-    javaScriptEnabled: false,
-    baseURL,
-  });
-  const page = await context.newPage();
-  const found = new Set<string>();
-  const count = Math.ceil(collections.size / 24);
-  for (let number = 1; number <= count; number++) {
-    const path = number === 1 ? '/blog/' : `/blog/page/${number}/`;
-    await page.goto(path);
-    await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      'href',
-      `${origin}${path}`
-    );
-    const links = await page
-      .locator('.blog-library-card h3 a')
-      .evaluateAll((elements) =>
-        elements.map((element) => element.getAttribute('href')!)
-      );
-    expect(links.length).toBeLessThanOrEqual(24);
-    for (const href of links) {
-      const slug = href.split('/')[2];
-      expect(found.has(slug)).toBe(false);
-      found.add(slug);
-    }
-    if (number === count) expect(links.at(-1)).toBe('/plans/api/');
+  // Internal-linking repair (2026-12-31): page 1 must not link to noindex
+  // /blog/page/N/ or non-indexable /plans/ collections. Load-more reveals
+  // every collection card in place; indexable ones link, the rest carry a
+  // WhatsApp enquiry CTA.
+  await page.goto('/blog/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    `${origin}/blog/`
+  );
+  await expect(
+    page.getByRole('link', { name: /Product library page/ })
+  ).toHaveCount(0);
+  for (let clicks = 0; clicks < 10; clicks++) {
+    const more = page.getByRole('button', {
+      name: /Show more matching tools/,
+    });
+    if ((await more.count()) === 0) break;
+    await more.click();
   }
-  expect([...found].sort()).toEqual([...collections].sort());
-  await context.close();
+  await expect(page.locator('.blog-library-card')).toHaveCount(
+    collections.size
+  );
+  const links = await page
+    .locator('.blog-library-card h3 a')
+    .evaluateAll((elements) =>
+      elements.map((element) => element.getAttribute('href')!)
+    );
+  const linkedSlugs = links.map((href) => href.split('/')[2]);
+  expect(new Set(linkedSlugs).size).toBe(linkedSlugs.length);
+  for (const slug of linkedSlugs) {
+    expect(INDEXABLE_COLLECTIONS, slug).toContain(slug);
+  }
+  expect(linkedSlugs).toContain('api');
+  const whatsappCtas = await page
+    .locator('.blog-library-card a[href^="https://wa.me/"]')
+    .count();
+  expect(whatsappCtas).toBe(collections.size - linkedSlugs.length);
 });
 
 test('library search finds off-page products, has a useful empty state and resets', async ({
@@ -68,13 +76,9 @@ test('library search finds off-page products, has a useful empty state and reset
     .click();
   await expect(search).toHaveValue('');
   await expect(page.locator('.blog-library-card')).toHaveCount(PAGE_SIZE);
-  await page
-    .getByRole('link', { name: 'Product library page 2', exact: true })
-    .click();
-  await expect(page).toHaveURL(/\/blog\/page\/2\/#product-library$/);
-  await expect(
-    page.getByRole('link', { name: 'Product library page 2', exact: true })
-  ).toHaveAttribute('aria-current', 'page');
+  await page.getByRole('button', { name: /Show more matching tools/ }).click();
+  await expect(page.locator('.blog-library-card')).toHaveCount(PAGE_SIZE * 2);
+  await expect(page).toHaveURL(/\/blog\/$/);
 });
 
 test('articles are indexable, use truthful BlogPosting metadata and show exact catalog details', async ({
@@ -116,7 +120,13 @@ test('articles are indexable, use truthful BlogPosting metadata and show exact c
     for (let i = 0; i < (await links.count()); i++) {
       const card = links.nth(i);
       const href = await card.locator('h3 a').getAttribute('href');
-      const product = catalog.find((p) => `/tool/${p.slug}/` === href)!;
+      // Hero variants link to /tool/<slug>/; others anchor to their card
+      // on the collection page as #variant-<product-id> (2026-12-31).
+      const product = catalog.find(
+        (p) =>
+          `/tool/${p.slug}/` === href ||
+          href?.endsWith(`#variant-${p.id.toLowerCase()}`)
+      )!;
       expect(product.approval).not.toBe('excluded');
       await expect(card).toContainText(
         `Listed PKR ${product.price.toLocaleString('en-PK')}`

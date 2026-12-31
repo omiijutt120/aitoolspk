@@ -6,6 +6,7 @@ import { BlogLibrary } from '@/components/blog-library';
 import { blogPosts, blogCollections, blogPostForCollection } from '@/lib/blog';
 import { authorSchema } from '@/lib/author';
 import { categoryName } from '@/lib/categories';
+import { collectionHref } from '@/lib/product-link';
 import {
   PAGE_SIZE,
   pageCount,
@@ -148,6 +149,8 @@ export default async function Blog({ params }: Props) {
                 brand: c.brand,
                 logo: c.logo,
                 count: c.count,
+                medianPrice: c.medianPrice,
+                ...(c.href ? { href: c.href } : {}),
                 category: c.categories.map(categoryName).join(' · '),
                 ...(article
                   ? { article: { slug: article.slug, title: article.title } }
@@ -178,12 +181,14 @@ export default async function Blog({ params }: Props) {
           isPartOf: { '@id': `${origin}/#website` },
           mainEntity: {
             '@type': 'ItemList',
-            itemListElement: shown.map((c, i) => ({
-              '@type': 'ListItem',
-              position: (page - 1) * PAGE_SIZE + i + 1,
-              name: c.brand,
-              url: `${origin}/plans/${c.slug}/`,
-            })),
+            itemListElement: shown
+              .filter((c) => collectionHref(c))
+              .map((c, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: c.brand,
+                url: `${origin}${collectionHref(c)}`,
+              })),
           },
         }}
       />

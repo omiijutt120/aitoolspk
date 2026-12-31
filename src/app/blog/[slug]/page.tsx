@@ -13,7 +13,8 @@ import {
 import { products } from '@/lib/catalog';
 import { collectionProducts } from '@/lib/collections';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
-import { productLinkRel } from '@/lib/product-link';
+import { productHref } from '@/lib/product-link';
+import { categoryName } from '@/lib/categories';
 import { JsonLd, metadata as makeMetadata, origin } from '@/lib/seo';
 import { author, authorPath, authorSchema } from '@/lib/author';
 import { PriceSource } from '@/components/price-source';
@@ -101,7 +102,17 @@ export default async function BlogArticle({ params }: Props) {
           <span aria-hidden="true">/</span>
           <Link href="/blog/">Blog</Link>
           <span aria-hidden="true">/</span>
-          <span>{collection.brand}</span>
+          {collection.categories[0] && (
+            <>
+              <Link href={`/category/${collection.categories[0]}/`}>
+                {categoryName(collection.categories[0])}
+              </Link>
+              <span aria-hidden="true">/</span>
+            </>
+          )}
+          <Link href={`/plans/${post.collection}/`} prefetch={false}>
+            {collection.brand} plans
+          </Link>
         </nav>
         <article>
           <header className="blog-article-hero">
@@ -202,11 +213,7 @@ export default async function BlogArticle({ params }: Props) {
                   {samplePlans.map((plan) => (
                     <div className="blog-plan-sample" key={plan.id}>
                       <h3>
-                        <Link
-                          href={`/tool/${plan.slug}/`}
-                          prefetch={false}
-                          rel={productLinkRel(plan)}
-                        >
+                        <Link href={productHref(plan)} prefetch={false}>
                           {plan.name}
                         </Link>
                       </h3>
@@ -229,11 +236,11 @@ export default async function BlogArticle({ params }: Props) {
                       </dl>
                       <Link
                         className="text-link"
-                        href={`/tool/${plan.slug}/`}
+                        href={productHref(plan)}
                         prefetch={false}
-                        rel={productLinkRel(plan)}
                       >
-                        View exact details{' '}
+                        {plan.brand} {plan.duration} variant — PKR{' '}
+                        {plan.price.toLocaleString('en-PK')} &amp; terms{' '}
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </Link>
                     </div>
@@ -241,9 +248,9 @@ export default async function BlogArticle({ params }: Props) {
                 </div>
                 <p className="blog-plan-note">
                   Showing {samplePlans.length} sample listings. Warranty and
-                  refund both apply within each listing’s given warranty
-                  period; in-stock plans get Instant Delivery after payment
-                  confirmation on WhatsApp.
+                  refund both apply within each listing’s given warranty period;
+                  in-stock plans get Instant Delivery after payment confirmation
+                  on WhatsApp.
                 </p>
                 <Link
                   className="button"

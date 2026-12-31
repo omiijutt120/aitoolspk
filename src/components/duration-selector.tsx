@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import type { Product } from '@/lib/types';
 import { money } from '@/lib/commerce.mjs';
-import { productLinkRel } from '@/lib/product-link';
+import { productHref } from '@/lib/product-link';
 
 // Each option has a canonical page and its own product ID. Navigating atomically
 // updates price, terms, mobile CTA, metadata and WhatsApp intent together.
@@ -66,14 +66,11 @@ export function DurationSelector({
               : 'Compare the available subscription durations.'}
       </p>
       <noscript>
-        {/* No-JS fallback; see src/lib/product-link.ts for the rel rule. */}
+        {/* No-JS fallback: variants anchor to their card on the canonical
+            collection page instead of a noindex detail URL. */}
         <p>Choose your plan:</p>
         {variants.map((p) => (
-          <Link
-            key={p.id}
-            href={`/tool/${p.slug}/`}
-            rel={productLinkRel(p)}
-          >
+          <Link key={p.id} href={productHref(p)}>
             {p.duration}: {money(p.price)}{' '}
           </Link>
         ))}

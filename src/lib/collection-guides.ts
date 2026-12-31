@@ -137,7 +137,8 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     ],
     questions: [
       {
-        question: 'Does a Grok Super listing include the same access as Grok Ultra?',
+        question:
+          'Does a Grok Super listing include the same access as Grok Ultra?',
         answer:
           'Not necessarily. The listings use different package labels, and a shared brand label does not establish identical or different entitlements. Ask the seller to confirm the exact access, allowance and term for your product ID in writing before paying.',
       },
@@ -413,7 +414,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     ],
     related: [
       { label: 'Coding tools', href: '/category/coding/' },
-      { label: 'n8n plans', href: '/plans/n8n/' },
+      { label: 'API plans for automation workflows', href: '/plans/api/' },
       {
         label: 'Credits guide',
         href: '/guides/understanding-credits-and-plan-duration/',
@@ -490,7 +491,7 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     ],
     related: [
       { label: 'ChatGPT plans', href: '/plans/chatgpt/' },
-      { label: 'n8n plans', href: '/plans/n8n/' },
+      { label: 'API plans for automation workflows', href: '/plans/api/' },
       {
         label: 'Credits and usage guide',
         href: '/guides/understanding-credits-and-plan-duration/',
@@ -685,7 +686,8 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     checked: '2026-11-09',
   },
   cursor: {
-    heading: 'Cursor Pro API credits, Ultra monthly and Pro annual are different purchases',
+    heading:
+      'Cursor Pro API credits, Ultra monthly and Pro annual are different purchases',
     intro:
       'Cursor rows are not prices for one plan: the most buyable is Cursor Pro as API access with 400 credits/day for 1 month (full warranty), while Ultra listings, a Pro Redeem annual row and other tiers are different purchases at different prices. Other API-credit Cursor offers sit in the separate API collection. Compare the exact row, term and warranty before paying.',
     choose: [
@@ -732,7 +734,8 @@ const originalGuides: Record<string, CollectionGuideContent> = {
           'It depends on the model, duration and resolution you generate at; the listing title alone does not establish a video count. Ask the seller to confirm the credit cost per generation for your intended settings, or start with a small bundle and measure your own usage before buying a larger one.',
       },
       {
-        question: 'Is a Higgsfield Ultra listing the same as an official Ultra subscription?',
+        question:
+          'Is a Higgsfield Ultra listing the same as an official Ultra subscription?',
         answer:
           'Not necessarily. These are dated seller quotes with their own durations and warranty labels, including very short terms. Confirm who controls the account, the exact term and what the warranty covers before paying via Easypaisa, JazzCash or Binance.',
       },
@@ -754,7 +757,6 @@ const originalGuides: Record<string, CollectionGuideContent> = {
     checked: '2026-12-30',
   },
 };
-
 
 /*
  * Hand-written guides win over the imported JSON ones. The two sets overlap on

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { CategoryGuidance } from '@/components/category-guidance';
@@ -15,6 +16,9 @@ import {
 } from '@/lib/pagination';
 import { PAGE_SIZE } from '@/lib/pagination';
 import { CollectionSchema } from '@/components/collection-schema';
+import { collectionHref } from '@/lib/product-link';
+import { HEROES_BY_COLLECTION } from '@/lib/indexable-allowlist.mjs';
+import { money } from '@/lib/commerce.mjs';
 export const dynamicParams = false;
 export function generateStaticParams() {
   return categoriesWithProducts(products).map((c) => ({ slug: c.slug }));
@@ -61,6 +65,18 @@ export default async function Category({
       )
   )
     notFound();
+  /*
+   * Hub-and-spoke (2026-12-31): the category hub links its indexable
+   * collections with descriptive anchors and each collection's indexable
+   * hero variant page — the hero /tool/ pages for Autodesk, Grammarly,
+   * NordVPN and CapCut sat at one inlink in the before-audit. Collections
+   * link back here from their related-categories nav.
+   */
+  const hubCollections = groupCollections(
+    products.filter((p) => p.category === slug)
+  )
+    .filter((collection) => collectionHref(collection))
+    .slice(0, 8);
   return (
     <div className="container">
       <div className="page-intro">
@@ -90,6 +106,39 @@ export default async function Category({
         </p>
       </div>
       <Catalog category={slug} initialPage={page} />
+      {page === 1 && hubCollections.length > 0 && (
+        <section
+          className="page-intro"
+          aria-labelledby={`${slug}-popular-plans`}
+        >
+          <h2 id={`${slug}-popular-plans`}>
+            Popular {c.name} plans in Pakistan
+          </h2>
+          <ul>
+            {hubCollections.map((collection) => {
+              const heroId = HEROES_BY_COLLECTION[collection.slug]?.[0];
+              const hero = heroId
+                ? products.find((product) => product.id === heroId)
+                : undefined;
+              return (
+                <li key={collection.slug}>
+                  <Link href={collectionHref(collection)!} prefetch={false}>
+                    {collection.brand} plans in Pakistan
+                  </Link>
+                  {hero && (
+                    <>
+                      {' — most buyable: '}
+                      <Link href={`/tool/${hero.slug}/`} prefetch={false}>
+                        {hero.name} at {money(hero.price)}
+                      </Link>
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       {page === 1 && <CategoryGuidance slug={slug} />}
       <CollectionSchema
         name={`${c.name}${page > 1 ? ` — Page ${page}` : ''}`}
@@ -97,7 +146,8 @@ export default async function Category({
         path={pagePath(`/category/${slug}/`, page)}
         items={groupCollections(products.filter((p) => p.category === slug))
           .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
-          .map((item) => ({ name: item.title, path: `/plans/${item.slug}/` }))}
+          .filter((item) => collectionHref(item))
+          .map((item) => ({ name: item.title, path: collectionHref(item)! }))}
       />
     </div>
   );

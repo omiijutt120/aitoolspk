@@ -4,10 +4,22 @@ import { collectionGuides } from '@/lib/collection-guides';
 import { money } from '@/lib/commerce.mjs';
 import { author, authorPath } from '@/lib/author';
 import { displayName } from '@/lib/product-name';
-import { productLinkRel } from '@/lib/product-link';
+import { productHref } from '@/lib/product-link';
 import { collectionFacts, priceBasis } from '@/lib/collection-facts';
 import { PriceSource } from './price-source';
 import { isFreeOrTrial } from '@/lib/claims-registry.mjs';
+import { isIndexableCollection } from '@/lib/indexable-allowlist.mjs';
+
+/*
+ * Guide data may name a non-indexable collection as "related" (AKOOL,
+ * Apple, TV360 in collection-content.json). Render-time gate: only
+ * curated indexable /plans/ targets become internal links, so future
+ * data edits cannot re-open the noindex leak (2026-12-31).
+ */
+const isIndexableGuideLink = (href: string) => {
+  const match = href.match(/^\/plans\/([^/]+)\//);
+  return !match || isIndexableCollection(match[1]);
+};
 
 /** "listed as 1 month" / "with no stated term" — never "a not specified term". */
 const durationPhrase = (duration: string) => {
@@ -22,15 +34,12 @@ const durationPhrase = (duration: string) => {
  * A price in a sentence is only checkable if the reader can reach the record
  * that holds it, so the listing name is the link and the capture date sits
  * beside the amount. The linked page is the seller record itself - not an
- * endorsement, and deliberately not indexable.
+ * endorsement. Non-hero variants anchor to their card on this page
+ * instead of linking a noindex detail URL (2026-12-31).
  */
 function ListingRef({ plan, brand }: { plan: Product; brand: string }) {
   return (
-    <Link
-      href={`/tool/${plan.slug}/`}
-      prefetch={false}
-      rel={productLinkRel(plan)}
-    >
+    <Link href={productHref(plan)} prefetch={false}>
       {displayName(plan.name, plan.warranty, brand)}
     </Link>
   );
@@ -133,7 +142,7 @@ export function CollectionGuide({
 
   const orderQuestion = `How do I enquire about ${brand} plans?`;
   const orderAnswer =
-    'Open View Details for the exact plan, then use Buy Now to open WhatsApp with its product ID, duration, listed warranty and PKR quote. Ask the seller to confirm eligibility, access, final payment amount and delivery terms in writing. No account or payment details are collected on this website.';
+    'Find the exact plan card above, then use Buy Now to open WhatsApp with its product ID, duration, listed warranty and PKR quote. Ask the seller to confirm eligibility, access, final payment amount and delivery terms in writing. No account or payment details are collected on this website.';
 
   // Definition pair: the two terms buyers ask about most, phrased so an answer
   // engine can lift one sentence without the surrounding page.
@@ -237,8 +246,8 @@ export function CollectionGuide({
           facts.cheapestPaid &&
           facts.cheapestPaid.plan.id !== facts.cheapest.plan.id && (
             <>
-              That floor is a Free/trial-labelled access type, not the
-              paid plan;{' '}
+              That floor is a Free/trial-labelled access type, not the paid
+              plan;{' '}
               {listingSentence(
                 'the lowest paid-plan quote is',
                 facts.cheapestPaid.plan
@@ -271,12 +280,11 @@ export function CollectionGuide({
             cheapest row with a term of a year or more is{' '}
             <ListingRef plan={facts.yearly.plan} brand={brand} /> at{' '}
             {money(facts.yearly.plan.price)}, {quoted(facts.yearly.plan)}, about{' '}
-            {money(facts.yearly.perMonth as number)} per 30 days.
-            {' '}Those two rows can be different packages, so their
-            per-30-day figures are shown separately rather than as a saving
-            percentage.{' '}
-            When the monthly equivalent is close, the shorter term is usually
-            the safer first purchase.
+            {money(facts.yearly.perMonth as number)} per 30 days. Those two rows
+            can be different packages, so their per-30-day figures are shown
+            separately rather than as a saving percentage. When the monthly
+            equivalent is close, the shorter term is usually the safer first
+            purchase.
           </p>
         </>
       )}
@@ -294,11 +302,11 @@ export function CollectionGuide({
       )}
 
       <p className="policy-date">
-        Every figure above is counted from the {facts.count} listed rows on
-        this page, with headline prices taken from the {facts.basisCount}{' '}
-        {facts.approvedBasis ? 'approved rows' : 'listed rows'}. Each named amount links to the record that carries its product ID
-        and quote date. The same numbers, with the date of the cheapest quote,
-        sit in the{' '}
+        Every figure above is counted from the {facts.count} listed rows on this
+        page, with headline prices taken from the {facts.basisCount}{' '}
+        {facts.approvedBasis ? 'approved rows' : 'listed rows'}. Each named
+        amount links to the record that carries its product ID and quote date.
+        The same numbers, with the date of the cheapest quote, sit in the{' '}
         <Link href={`/price-index/#tool-${slug}`} prefetch={false}>
           {brand} row of the price index
         </Link>
@@ -357,8 +365,8 @@ export function CollectionGuide({
         <p lang="ur-Latn">{romanUrduPrice}</p>
         {disclaimers}
         <p className="policy-date">
-          Supplied-package entitlements still require verification for the
-          exact product ID before payment.
+          Supplied-package entitlements still require verification for the exact
+          product ID before payment.
         </p>
       </section>
     );
@@ -407,16 +415,19 @@ export function CollectionGuide({
       </p>
       {disclaimers}
       <div className="guide-links">
-        {guide.related.map((link) => (
-          <Link key={link.href} href={link.href} prefetch={false}>
-            {link.label} →
-          </Link>
-        ))}
+        {guide.related
+          .filter((link) => isIndexableGuideLink(link.href))
+          .map((link) => (
+            <Link key={link.href} href={link.href} prefetch={false}>
+              {link.label} →
+            </Link>
+          ))}
       </div>
       <p className="policy-date">
         {checked && (
           <>
-            Vendor context checked <time dateTime={checked}>{checked}</time>.{' '}
+            Vendor context checked <time dateTime={checked}>{checked}</time>
+            .{' '}
           </>
         )}
         These sources explain the tools; supplied-package entitlements still

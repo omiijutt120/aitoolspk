@@ -2,6 +2,7 @@ import type { BandSummary, PlanCollection } from '@/lib/collections';
 import { bandSpread } from '@/lib/duration-band';
 import Link from 'next/link';
 import { money } from '@/lib/commerce.mjs';
+import { variantAnchorId } from '@/lib/product-link';
 
 /**
  * The question a searcher arrives with is "how much does it cost in Pakistan?",
@@ -36,8 +37,8 @@ export function CollectionCostAnswer({
    */
   const inverted = Boolean(
     c.bands.month &&
-      c.bands.year &&
-      c.bands.year.minPrice < c.bands.month.minPrice
+    c.bands.year &&
+    c.bands.year.minPrice < c.bands.month.minPrice
   );
   const nameFloors = rows.length > 1 && (!c.bandsComparable || inverted);
   return (
@@ -67,13 +68,8 @@ export function CollectionCostAnswer({
                 <td>
                   {row.band.floor ? (
                     <Link
-                      href={`/tool/${row.band.floor.slug}/`}
+                      href={`/plans/${c.slug}/#${variantAnchorId(row.band.floor)}`}
                       prefetch={false}
-                      rel={
-                        row.band.floor.approval === 'approved'
-                          ? undefined
-                          : 'nofollow'
-                      }
                     >
                       {row.band.floor.name}
                     </Link>

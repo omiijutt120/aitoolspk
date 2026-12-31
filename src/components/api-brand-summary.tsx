@@ -3,6 +3,7 @@ import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import type { ApiBrandSummary } from '@/lib/collections';
 import { money } from '@/lib/commerce.mjs';
+import { variantAnchorId } from '@/lib/product-link';
 
 /**
  * A2: the API collection is one static page, but a ?brand=DeepSeek
@@ -45,23 +46,24 @@ export function ApiBrandSummaryBanner({
       <div className="collection-cost-answer" role="status">
         <h2>No {brand} API plans are listed</h2>
         <p>
-          That provider has no API offers in the current catalogue. The
-          neutral provider comparison below lists every API provider with
-          its own count and cheapest quote; clear the brand filter to see
-          all API plans.
+          That provider has no API offers in the current catalogue. The neutral
+          provider comparison below lists every API provider with its own count
+          and cheapest quote; clear the brand filter to see all API plans.
         </p>
       </div>
     );
   return (
     <div className="collection-cost-answer" role="status">
       <h2>
-        {selected.brand} API plans in Pakistan: from{' '}
-        {money(selected.fromPrice)}
+        {selected.brand} API plans in Pakistan: from {money(selected.fromPrice)}
       </h2>
       <p>
         {selected.count} {selected.brand} API{' '}
         {selected.count === 1 ? 'plan' : 'plans'} listed. Cheapest quote:{' '}
-        <Link href={`/tool/${selected.fromSlug}/`} prefetch={false}>
+        <Link
+          href={`/plans/api/#${variantAnchorId({ id: selected.fromId })}`}
+          prefetch={false}
+        >
           {selected.fromName}
         </Link>{' '}
         at {money(selected.fromPrice)} ({selected.fromDuration},{' '}

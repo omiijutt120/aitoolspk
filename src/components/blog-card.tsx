@@ -44,9 +44,8 @@ export function BlogCard({
           className="text-link"
           href={`/blog/${post.slug}/`}
           prefetch={false}
-          aria-label={`Read article: ${post.title}`}
         >
-          Read article <ArrowUpRight size={16} aria-hidden="true" />
+          Read: {post.title} <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </div>
     </article>

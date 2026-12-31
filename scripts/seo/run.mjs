@@ -250,9 +250,9 @@ if (['report', 'audit', 'validate'].includes(mode)) {
     throw new Error('Build the static export first: npm run build');
   const pages = await inspectExport('out', ORIGIN);
   const sitemapXml = readFileSync('out/sitemap.xml', 'utf8');
-  const sitemapBlocks = [
-    ...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g),
-  ].map((match) => match[1]);
+  const sitemapBlocks = [...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
+    (match) => match[1]
+  );
   const sitemap = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (m) => m[1]
   );
@@ -320,7 +320,15 @@ if (['report', 'audit', 'validate'].includes(mode)) {
       errors.push(`${page.url}: missing metadata or unique H1`);
     if (sitemapSet.has(page.url) !== page.indexable)
       errors.push(`${page.url}: indexability/sitemap disagreement`);
-    if (!incoming.get(page.url)?.size && page.url !== `${ORIGIN}/`)
+    // Orphan gate applies to indexable pages only (2026-12-31): noindex
+    // variant/pagination pages are deliberately unlinked from indexable
+    // pages so link equity stays on the sitemap set; they remain reachable
+    // by direct URL, WhatsApp enquiry and in-page variant anchors.
+    if (
+      page.indexable &&
+      !incoming.get(page.url)?.size &&
+      page.url !== `${ORIGIN}/`
+    )
       errors.push(`${page.url}: orphan page`);
     // Review / AggregateRating stay blocked: they would assert ratings this
     // site has never collected. FAQPage is deliberately NOT blocked: since
@@ -402,8 +410,17 @@ if (['report', 'audit', 'validate'].includes(mode)) {
     duplicateTitles,
     duplicateDescriptions,
     orphanPages: matrix
-      .filter((p) => !p.errorPage && !p.incomingLinks && p.url !== `${ORIGIN}/`)
+      .filter(
+        (p) =>
+          !p.errorPage &&
+          p.indexable &&
+          !p.incomingLinks &&
+          p.url !== `${ORIGIN}/`
+      )
       .map((p) => p.url),
+    unlinkedNoindexPages: matrix.filter(
+      (p) => !p.errorPage && !p.indexable && !p.incomingLinks
+    ).length,
     errors,
     passed: errors.length === 0,
   };

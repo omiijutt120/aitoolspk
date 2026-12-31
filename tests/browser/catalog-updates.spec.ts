@@ -11,8 +11,7 @@ test('Gemini duration filter shows only matching plans with exact WhatsApp detai
 }) => {
   const hero = catalog.find((p) => p.id === 'PK-8F188B26F1CE')!;
   const matching = catalog.filter(
-    (p) =>
-      collectionSlug(p) === 'gemini' && p.duration === hero.duration
+    (p) => collectionSlug(p) === 'gemini' && p.duration === hero.duration
   );
   await page.goto(
     `/plans/gemini/?duration=${encodeURIComponent(hero.duration)}`
@@ -30,7 +29,9 @@ test('Gemini duration filter shows only matching plans with exact WhatsApp detai
   expect(url.pathname).toBe('/923714549245');
   for (const text of [hero.id, '7,370', hero.duration, hero.warranty])
     expect(url.searchParams.get('text')).toContain(text);
-  await cards.getByRole('link', { name: 'View Details', exact: true }).click();
+  await cards
+    .getByRole('link', { name: 'Gemini plan details', exact: true })
+    .click();
   await expect(page).toHaveURL(new RegExp(`/tool/${hero.slug}/$`));
   await expect(page.locator('.detail-layout')).toContainText('PKR 7,370');
   await expect(page.locator('.detail-layout')).toContainText('full warranty');

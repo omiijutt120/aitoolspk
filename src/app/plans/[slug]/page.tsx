@@ -38,8 +38,7 @@ import {
   HEROES_BY_COLLECTION,
   isIndexableCollection,
 } from '@/lib/indexable-allowlist.mjs';
-import { productLinkRel } from '@/lib/product-link';
-
+import { productHref, productLinkRel } from '@/lib/product-link';
 
 /*
  * Official-price anchors for the top money collections (2026-12-30 audit).
@@ -52,7 +51,12 @@ import { productLinkRel } from '@/lib/product-link';
  */
 const OFFICIAL_ANCHORS: Record<
   string,
-  { heading: string; paragraphs: string[]; sourceLabel: string; sourceHref: string }
+  {
+    heading: string;
+    paragraphs: string[];
+    sourceLabel: string;
+    sourceHref: string;
+  }
 > = {
   chatgpt: {
     heading: 'ChatGPT Go vs Plus: what OpenAI itself charges in Pakistan',
@@ -64,7 +68,8 @@ const OFFICIAL_ANCHORS: Record<
     sourceHref: 'https://chatgpt.com/pricing/',
   },
   gemini: {
-    heading: 'Google AI Plus, Pro and the student free year — claim by 31 December 2026',
+    heading:
+      'Google AI Plus, Pro and the student free year — claim by 31 December 2026',
     paragraphs: [
       'Google sells Gemini in Pakistan through Google AI plans: AI Plus at about Rs 1,400/month and AI Pro at about Rs 5,600/month. Separately, eligible higher-education students in Pakistan can claim 12 months of Google AI Plus free — Plus, not Pro (the Pro free year is US-only) — but the offer must be redeemed by 31 December 2026. The free year runs 12 months from the day you claim, not to the deadline date.',
       'Eligibility is strict: 18 or older, enrolled at a recognised university or degree college in Pakistan (school, matric and intermediate students do not qualify), verified through SheerID, on a personal Google account rather than a school-managed one, with a payment method added at sign-up because the plan auto-renews at the normal price after the free year unless cancelled. Claim it yourself at one.google.com/ai-student — Ai Tools PK cannot claim it for you, and you should never share your password, OTP or recovery codes with anyone offering to. The Gemini listings below are dated seller quotes for app, package and video-credit variants; they are not the student offer, so compare the exact service, credits and duration before paying via Easypaisa, JazzCash or Binance.',
@@ -73,7 +78,8 @@ const OFFICIAL_ANCHORS: Record<
     sourceHref: 'https://one.google.com/ai-student',
   },
   canva: {
-    heading: 'What Canva itself charges — and why “lifetime” and “edu” need care',
+    heading:
+      'What Canva itself charges — and why “lifetime” and “edu” need care',
     paragraphs: [
       'On Canva’s own Pakistan pricing page, Pro for one person is Rs 1,150/month or Rs 9,200/year, paid by card or PayPal. Canva has never sold a lifetime Pro plan, so any “lifetime” listing anywhere is a seller’s arrangement — typically a seat on a team or education workspace the seller administers — not a Canva product. That seat can be removed by the workspace admin, and designs stored in a workspace you do not own are at risk if access ends.',
       'Canva for Education is free only for K-12 (school) teachers and the students they invite; university and college students are not eligible under Canva’s guidelines, so an “edu” seat sold to a university student or freelancer is not an official entitlement. The Canva listings below are dated seller quotes (the headline slot quote is far below the official yearly price for exactly these access reasons): confirm whether you are buying an invite, an education-labelled seat or an individually managed subscription, what role and permissions you get, and what happens to your designs when the term ends — then pay in PKR via Easypaisa or JazzCash, or Binance internationally.',
@@ -91,7 +97,8 @@ const OFFICIAL_ANCHORS: Record<
     sourceHref: 'https://www.capcut.com/pricing',
   },
   cursor: {
-    heading: 'Cursor pricing changed: legacy Pro, new tiers, and what is sold here',
+    heading:
+      'Cursor pricing changed: legacy Pro, new tiers, and what is sold here',
     paragraphs: [
       'Cursor’s old Pro plan at $20/month is now a legacy plan kept only for existing subscribers; new buyers are sold the renamed Grok Build tiers (Plus at $8/month without third-party models, Premium at $30/month as the first tier that includes them, with model usage billed on top). Anyone advertising a brand-new official “Cursor Pro $20” seat today is describing a plan Cursor no longer sells to new customers.',
       'The headline listing on this page is labelled honestly for that reason: it is API-credit access (400 credits/day), not an official Cursor Pro seat, and the other rows mix redeem, Ultra and credit packages. Compare the credit allowance, model access and duration you actually need, confirm the exact access method and warranty on WhatsApp, and only then pay in PKR via Easypaisa or JazzCash (Binance for international clients).',
@@ -100,7 +107,8 @@ const OFFICIAL_ANCHORS: Record<
     sourceHref: 'https://cursor.com/pricing',
   },
   claude: {
-    heading: 'Claude Pro vs Max: official prices, and what the headline quote is',
+    heading:
+      'Claude Pro vs Max: official prices, and what the headline quote is',
     paragraphs: [
       'Anthropic lists Claude Pro at $20/month (or $17/month billed annually), Max at $100/month for roughly five times the Pro usage, and Ultra at $200/month. Usage is limited in rolling windows on every tier — a longer subscription is not unlimited messages, and API usage is billed separately from the chat subscription unless a plan expressly includes credits.',
       'Read the headline quote on this page with that in mind: it is an X5-class listing, not Claude Pro, so its price cannot be compared with the $20 Pro tier or with “Claude Pro” quotes elsewhere. Rows below include different tiers, API-credit packages and durations at very different prices. Confirm the exact tier, usage allowance, access method and warranty for your product ID before paying via Easypaisa, JazzCash or Binance.',
@@ -135,6 +143,80 @@ const OFFICIAL_ANCHORS: Record<
     sourceLabel: 'Grammarly plans',
     sourceHref: 'https://www.grammarly.com/plans',
   },
+};
+
+/*
+ * Contextual free-tool links from money pages (2026-12-31): downloaders
+ * pair with CapCut/YouTube, the colour palette with design tools, and
+ * YouTube also links its SEO category hub. These rescue the near-orphan
+ * free tools/category the before-audit found at one inlink each.
+ */
+const FREE_TOOL_PAIRINGS: Record<string, { label: string; href: string }[]> = {
+  capcut: [
+    {
+      label: 'Free YouTube downloader guide',
+      href: '/tools/youtube-downloader/',
+    },
+    {
+      label: 'Free Facebook downloader guide',
+      href: '/tools/facebook-downloader/',
+    },
+    {
+      label: 'Free Instagram downloader guide',
+      href: '/tools/instagram-downloader/',
+    },
+  ],
+  youtube: [
+    {
+      label: 'Free YouTube downloader guide',
+      href: '/tools/youtube-downloader/',
+    },
+    {
+      label: 'YouTube SEO & creator tools in Pakistan',
+      href: '/category/youtube-seo/',
+    },
+    { label: 'Free SEO analyzer', href: '/tools/seo-analyzer/' },
+  ],
+  canva: [
+    {
+      label: 'Free colour palette generator',
+      href: '/tools/color-palette-generator/',
+    },
+    { label: 'Free background remover', href: '/tools/background-remover/' },
+    { label: 'Free image compressor', href: '/tools/image-compressor/' },
+  ],
+  figma: [
+    {
+      label: 'Free colour palette generator',
+      href: '/tools/color-palette-generator/',
+    },
+    { label: 'Free image resizer', href: '/tools/image-resizer/' },
+  ],
+  adobe: [
+    {
+      label: 'Free colour palette generator',
+      href: '/tools/color-palette-generator/',
+    },
+    { label: 'Free image-to-PDF converter', href: '/tools/image-to-pdf/' },
+  ],
+  grammarly: [
+    { label: 'Free word counter', href: '/tools/word-counter/' },
+    { label: 'Free text case converter', href: '/tools/text-case-converter/' },
+  ],
+  chatgpt: [
+    { label: 'Free word counter', href: '/tools/word-counter/' },
+    {
+      label: 'Free markdown-to-HTML converter',
+      href: '/tools/markdown-to-html/',
+    },
+  ],
+  nordvpn: [
+    { label: 'Free password generator', href: '/tools/password-generator/' },
+  ],
+  cursor: [
+    { label: 'Free JSON formatter', href: '/tools/json-formatter/' },
+    { label: 'Free Base64 encoder', href: '/tools/base64-encoder/' },
+  ],
 };
 
 const collections = groupCollections(products);
@@ -266,9 +348,10 @@ export async function generateMetadata({
   // as one plan whose year costs less than its month.
   const paired = collection.bandsComparable;
   const monthText =
-    monthBand && (paired || !yearBand) ? describeBand('1 month', monthBand) : null;
-  const yearFull =
-    yearBand && paired ? describeBand('1 year', yearBand) : null;
+    monthBand && (paired || !yearBand)
+      ? describeBand('1 month', monthBand)
+      : null;
+  const yearFull = yearBand && paired ? describeBand('1 year', yearBand) : null;
   const yearShort =
     yearBand && paired ? `1 year from ${money(yearBand.minPrice)}` : null;
   // Longest answer first. The 160-character budget stops a snippet being cut
@@ -370,9 +453,9 @@ export default async function PlansPage({
         <p>
           {c.isApi
             ? 'Every API offer, together. Search providers and compare credits, durations and access before choosing a plan.'
-            : (c.hero
-                ? `${c.hero.label} in Pakistan is listed at ${heroPrice(c.hero)} (${c.hero.duration}, ${c.hero.warranty}), seller quote dated ${c.hero.quoteDate}. Access: ${c.hero.access}. Confirm the exact plan on WhatsApp, then pay via Easypaisa or JazzCash — no international card needed. Other ${c.brand} variants are compared below.`
-                : `All ${c.brand} subscriptions and variants, together. Compare the exact duration, access and warranty before choosing your plan.`)}
+            : c.hero
+              ? `${c.hero.label} in Pakistan is listed at ${heroPrice(c.hero)} (${c.hero.duration}, ${c.hero.warranty}), seller quote dated ${c.hero.quoteDate}. Access: ${c.hero.access}. Confirm the exact plan on WhatsApp, then pay via Easypaisa or JazzCash — no international card needed. Other ${c.brand} variants are compared below.`
+              : `All ${c.brand} subscriptions and variants, together. Compare the exact duration, access and warranty before choosing your plan.`}
         </p>
         {page === 1 && c.hero && !c.isApi && (
           <div className="collection-cost-answer">
@@ -384,8 +467,7 @@ export default async function PlansPage({
                 <tr>
                   <th scope="row">Most buyable plan</th>
                   <td>
-                    {c.hero!.label} — {heroPrice(c.hero)} (
-                    {c.hero!.duration})
+                    {c.hero!.label} — {heroPrice(c.hero)} ({c.hero!.duration})
                   </td>
                 </tr>
                 <tr>
@@ -399,21 +481,18 @@ export default async function PlansPage({
                 <tr>
                   <th scope="row">How to order</th>
                   <td>
-                    Confirm the exact plan on WhatsApp (+92 371 4549245),
-                    then pay in PKR via Easypaisa or JazzCash — no
-                    international card needed. International clients can pay
-                    via Binance.
+                    Confirm the exact plan on WhatsApp (+92 371 4549245), then
+                    pay in PKR via Easypaisa or JazzCash — no international card
+                    needed. International clients can pay via Binance.
                   </td>
                 </tr>
               </tbody>
             </table>
             <p>
               Seller quote dated{' '}
-              <time dateTime={c.hero!.quoteDate}>
-                {c.hero!.quoteDate}
-              </time>
-              ; confirm the current price, access and warranty on WhatsApp
-              before paying.
+              <time dateTime={c.hero!.quoteDate}>{c.hero!.quoteDate}</time>;
+              confirm the current price, access and warranty on WhatsApp before
+              paying.
             </p>
           </div>
         )}
@@ -458,12 +537,11 @@ export default async function PlansPage({
                 </tbody>
               </table>
               <p>
-                Each row is that provider&rsquo;s own cheapest listed
-                quote — credit allowances and durations differ, so a
-                cheaper row is not the same balance for less. Pick a
-                provider to filter the plans below to it, then confirm
-                the exact allowance, duration and warranty on WhatsApp
-                before paying.
+                Each row is that provider&rsquo;s own cheapest listed quote —
+                credit allowances and durations differ, so a cheaper row is not
+                the same balance for less. Pick a provider to filter the plans
+                below to it, then confirm the exact allowance, duration and
+                warranty on WhatsApp before paying.
               </p>
             </div>
           </>
@@ -471,9 +549,9 @@ export default async function PlansPage({
         <p className="collection-price-context">
           {c.hero ? (
             <>
-              Other {c.brand} variants are listed below at different prices
-              for different durations, access types and warranties; these are
-              seller quotes, not vendor list
+              Other {c.brand} variants are listed below at different prices for
+              different durations, access types and warranties; these are seller
+              quotes, not vendor list
             </>
           ) : (
             <>
@@ -546,10 +624,7 @@ export default async function PlansPage({
         </section>
       )}
       {page === 1 && (
-        <section
-          className="page-intro"
-          aria-labelledby={`${slug}-how-to-pay`}
-        >
+        <section className="page-intro" aria-labelledby={`${slug}-how-to-pay`}>
           <h2 id={`${slug}-how-to-pay`}>
             How to pay for {c.brand} in Pakistan
           </h2>
@@ -559,15 +634,15 @@ export default async function PlansPage({
               : ''}
             Through Ai Tools PK you confirm the exact plan on WhatsApp and pay
             in PKR via Easypaisa or JazzCash — no international card needed.
-            International clients can pay via Binance. In-stock {c.brand}{' '}
-            plans get Instant Delivery as soon as payment is confirmed;
-            out-of-stock plans cannot be ordered until they return. Warranty
-            and refund both apply within each plan&apos;s given warranty
-            period (“no warranty” variants carry neither).
+            International clients can pay via Binance. In-stock {c.brand} plans
+            get Instant Delivery as soon as payment is confirmed; out-of-stock
+            plans cannot be ordered until they return. Warranty and refund both
+            apply within each plan&apos;s given warranty period (“no warranty”
+            variants carry neither).
           </p>
           <p>
-            Payment Easypaisa/JazzCash se ho sakti hai — WhatsApp par exact
-            plan confirm karein, payment karein, aur in-stock plan ki Instant
+            Payment Easypaisa/JazzCash se ho sakti hai — WhatsApp par exact plan
+            confirm karein, payment karein, aur in-stock plan ki Instant
             Delivery payment confirmation ke foran baad mil jati hai.
           </p>
         </section>
@@ -587,10 +662,10 @@ export default async function PlansPage({
           <details>
             <summary>How do I pay without an international card?</summary>
             <p>
-              Confirm the exact plan and product ID on WhatsApp, then pay in
-              PKR via Easypaisa or JazzCash and share the proof — in-stock
-              plans are delivered instantly once payment is confirmed.
-              International clients can pay via Binance. Read the{' '}
+              Confirm the exact plan and product ID on WhatsApp, then pay in PKR
+              via Easypaisa or JazzCash and share the proof — in-stock plans are
+              delivered instantly once payment is confirmed. International
+              clients can pay via Binance. Read the{' '}
               <Link href="/refund-policy/">refund policy</Link> before paying.
             </p>
           </details>
@@ -598,8 +673,8 @@ export default async function PlansPage({
             <summary>Which {c.brand} plan should I pick?</summary>
             <p>
               Compare duration, access type and warranty together — a lower
-              price usually means a shorter duration, shared/slot access or
-              a shorter warranty. Subscription duration is not the warranty
+              price usually means a shorter duration, shared/slot access or a
+              shorter warranty. Subscription duration is not the warranty
               period. Ask for the exact terms in writing on WhatsApp before
               paying.
             </p>
@@ -632,8 +707,8 @@ export default async function PlansPage({
               {OFFICIAL_ANCHORS[slug].sourceLabel}
             </a>
             . Vendor prices and eligibility rules change; recheck before
-            deciding. Store listings are dated seller quotes — confirm
-            duration, access and warranty on WhatsApp before paying.
+            deciding. Store listings are dated seller quotes — confirm duration,
+            access and warranty on WhatsApp before paying.
           </p>
         </section>
       )}
@@ -800,9 +875,9 @@ export default async function PlansPage({
             <section className="page-intro" aria-labelledby="hero-plans">
               <h2 id="hero-plans">Most buyable {c.brand} plans</h2>
               <p>
-                The standard {c.brand} options most buyers compare first,
-                with exact duration, warranty and dated seller quote. Every
-                other variant stays in the full list below.
+                The standard {c.brand} options most buyers compare first, with
+                exact duration, warranty and dated seller quote. Every other
+                variant stays in the full list below.
               </p>
               <ul>
                 {heroPlans.map((plan) => (
@@ -814,8 +889,8 @@ export default async function PlansPage({
                     >
                       {plan.name}
                     </Link>{' '}
-                    — {money(plan.price)} · {plan.duration} · {plan.warranty}{' '}
-                    · quote dated {plan.date}
+                    — {money(plan.price)} · {plan.duration} · {plan.warranty} ·
+                    quote dated {plan.date}
                   </li>
                 ))}
               </ul>
@@ -825,6 +900,24 @@ export default async function PlansPage({
       <Catalog collection={slug} initialPage={page} />
       <PlanComparison plans={pagePlans} brand={c.brand} page={page} />
       {page === 1 && <CollectionGuide slug={slug} plans={plans} />}
+      {page === 1 && FREE_TOOL_PAIRINGS[slug] && (
+        <section className="page-intro" aria-labelledby={`${slug}-free-tools`}>
+          <h2 id={`${slug}-free-tools`}>Free tools that pair with {c.brand}</h2>
+          <p>
+            Browser tools that run on your device, no sign-up — useful alongside
+            a {c.brand} plan before you pay for anything.
+          </p>
+          <ul>
+            {FREE_TOOL_PAIRINGS[slug].map((tool) => (
+              <li key={tool.href}>
+                <Link href={tool.href} prefetch={false}>
+                  {tool.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {page === 1 && (
         <RelatedCollections
           slug={slug}
@@ -846,7 +939,7 @@ export default async function PlansPage({
             href={`/blog/${article.slug}/`}
             prefetch={false}
           >
-            Read the article →
+            Read: {article.title} →
           </Link>
           {otherArticles.length > 0 && (
             <div className="blog-collection-more">
@@ -871,7 +964,7 @@ export default async function PlansPage({
         dateModified={quoteDates.at(-1)}
         items={pagePlans.map((p) => ({
           name: `${p.name} — ${p.duration}`,
-          path: `/tool/${p.slug}/`,
+          path: productHref(p),
         }))}
       />
       {/*

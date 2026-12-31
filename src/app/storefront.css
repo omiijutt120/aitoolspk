@@ -2316,6 +2316,26 @@ body {
   color: #626871;
   margin: -3px 0 16px;
 }
+/* Variant detail that used to live only on the noindex /tool/ page now
+   expands in place on the collection hero page (2026-12-31). */
+.product-more {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #626871;
+  margin: 0 0 14px;
+}
+.product-more summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #3f4652;
+}
+.product-more p {
+  margin: 8px 0 0;
+}
+.product-card:target {
+  outline: 2px solid #b9a86a;
+  outline-offset: 2px;
+}
 .premium-product .category-mini {
   max-width: 52%;
   white-space: normal;

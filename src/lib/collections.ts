@@ -22,7 +22,7 @@ export type BandSummary = {
    * one), the duration table names this product per row so the pair does
    * not read as one plan whose year costs less than its month.
    */
-  floor: { name: string; slug: string; approval: string } | null;
+  floor: { name: string; slug: string; approval: string; id: string } | null;
 };
 
 export type PlanCollection = {
@@ -86,7 +86,12 @@ function summarizeBand(prices?: number[], floor?: Product): BandSummary | null {
         ? Math.round((sorted[middle] + sorted[middle + 1]) / 2)
         : sorted[middle],
     floor: floor
-      ? { name: floor.name, slug: floor.slug, approval: floor.approval }
+      ? {
+          name: floor.name,
+          slug: floor.slug,
+          approval: floor.approval,
+          id: floor.id,
+        }
       : null,
   };
 }
@@ -535,6 +540,7 @@ export type ApiBrandSummary = {
   fromWarranty: string;
   fromName: string;
   fromSlug: string;
+  fromId: string;
 };
 
 export function apiBrandSummaries(input: Product[]): ApiBrandSummary[] {
@@ -558,6 +564,7 @@ export function apiBrandSummaries(input: Product[]): ApiBrandSummary[] {
         fromWarranty: cheapest.warranty,
         fromName: cheapest.name,
         fromSlug: cheapest.slug,
+        fromId: cheapest.id,
       };
     })
     .sort((a, b) => b.count - a.count || a.brand.localeCompare(b.brand));

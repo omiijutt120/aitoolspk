@@ -65,8 +65,10 @@ test('homepage, details and rendered UI produce no console errors', async ({
   );
   await expect(page.locator('.collection-card').first()).toBeVisible();
   await page.locator('.collection-card').first().click();
+  // Only the hero variant links to a detail page now; other variants
+  // anchor to their card on the collection page (2026-12-31).
   await page
-    .getByRole('link', { name: 'View Details', exact: true })
+    .getByRole('link', { name: /plan details$/, exact: false })
     .first()
     .click();
   await expect(page.locator('.detail-summary h1')).toBeVisible();
@@ -119,12 +121,13 @@ test('search, fuzzy matching, filters, pagination and URL persistence', async ({
   await expect(page.getByText('No tools found.')).toBeVisible();
   await page.getByRole('button', { name: 'Clear all filters' }).click();
   await expect(page.locator('.collection-card')).toHaveCount(PAGE_SIZE);
-  await page.getByRole('link', { name: 'Page 2', exact: true }).click();
-  await expect(page).toHaveURL(/\/page\/2\//);
-  await page.reload();
-  await expect(
-    page.getByRole('link', { name: 'Page 2', exact: true })
-  ).toHaveAttribute('aria-current', 'page');
+  // Page 1 load-more instead of pagination links to noindex /page/2/
+  // (2026-12-31): more collections load in place, URL stays canonical.
+  await page.getByRole('button', { name: /Show more tools/ }).click();
+  await expect
+    .poll(async () => page.locator('.collection-card').count())
+    .toBeGreaterThan(PAGE_SIZE);
+  await expect(page).toHaveURL(/\/tools\/$/);
 });
 test('navigation and mobile filter dialogs support keyboard close', async ({
   page,
@@ -153,10 +156,15 @@ test('navigation and mobile filter dialogs support keyboard close', async ({
   await expect(page.locator('.product-card').first()).not.toContainText(
     'Out of stock'
   );
-  await expect(page.locator('.product-card').first().locator('.buy-button'))
-    .toContainText('Buy Now');
+  await expect(
+    page.locator('.product-card').first().locator('.buy-button')
+  ).toContainText('Buy Now');
   const buyHref = new URL(
-    (await page.locator('.product-card').first().locator('.buy-button').getAttribute('href'))!
+    (await page
+      .locator('.product-card')
+      .first()
+      .locator('.buy-button')
+      .getAttribute('href'))!
   );
   expect(buyHref.searchParams.get('text')).toMatch(
     /I want to order|please confirm availability/
@@ -197,7 +205,7 @@ for (const width of [320, 375, 390, 600, 768, 820, 1024, 1280, 1440]) {
     await expect(page.locator('.product-card').first()).toBeVisible();
     const actions = page.locator('.product-card .product-buttons').first();
     const details = await actions
-      .getByRole('link', { name: 'View Details', exact: true })
+      .getByRole('link', { name: /ChatGPT (prices|plan details)/ })
       .boundingBox();
     expect(details?.height).toBeGreaterThanOrEqual(width <= 600 ? 44 : 38);
     expect(details?.width).toBeGreaterThanOrEqual(44);
@@ -232,7 +240,7 @@ test('homepage, catalog, policy and details pass automated WCAG AA checks', asyn
   }
   await page.goto('/plans/chatgpt/');
   const detailHref = await page
-    .getByRole('link', { name: 'View Details', exact: true })
+    .getByRole('link', { name: 'ChatGPT plan details', exact: true })
     .first()
     .getAttribute('href');
   // Cards show the tidied title; the detail H1 keeps the supplied name, so
@@ -243,7 +251,7 @@ test('homepage, catalog, policy and details pass automated WCAG AA checks', asyn
   )!;
   const productName = product.name;
   await page
-    .getByRole('link', { name: 'View Details', exact: true })
+    .getByRole('link', { name: 'ChatGPT plan details', exact: true })
     .first()
     .click();
   await expect(page).toHaveURL(/\/tool\/[^/]+\/$/);

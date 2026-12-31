@@ -88,7 +88,9 @@ results.push({
 });
 if (findings.length && !knownOnly)
   throw new Error(
-    'New or production dependency advisory requires review; see reports/launch-dependency-audit.json'
+    `New or production dependency advisory requires review (${findings
+      .map(([name]) => name)
+      .join(', ')}); see reports/launch-dependency-audit.json`
   );
 if (findings.length)
   console.warn(

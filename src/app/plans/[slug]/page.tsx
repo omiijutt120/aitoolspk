@@ -6,11 +6,13 @@ import { Catalog } from '@/components/catalog';
 import { products } from '@/lib/catalog';
 import { categoryName } from '@/lib/categories';
 import {
+  apiBrandSummaries,
   collectionProducts,
   groupCollections,
   relatedCollections,
   type BandSummary,
 } from '@/lib/collections';
+import { ApiBrandSummaryBanner } from '@/components/api-brand-summary';
 import { bandSpread } from '@/lib/duration-band';
 import {
   pageCount,
@@ -372,7 +374,7 @@ export default async function PlansPage({
                 ? `${c.hero.label} in Pakistan is listed at ${heroPrice(c.hero)} (${c.hero.duration}, ${c.hero.warranty}), seller quote dated ${c.hero.quoteDate}. Access: ${c.hero.access}. Confirm the exact plan on WhatsApp, then pay via Easypaisa or JazzCash — no international card needed. Other ${c.brand} variants are compared below.`
                 : `All ${c.brand} subscriptions and variants, together. Compare the exact duration, access and warranty before choosing your plan.`)}
         </p>
-        {page === 1 && c.hero && (
+        {page === 1 && c.hero && !c.isApi && (
           <div className="collection-cost-answer">
             <h2>
               {c.brand} price in Pakistan: {heroPrice(c.hero)}
@@ -415,11 +417,56 @@ export default async function PlansPage({
             </p>
           </div>
         )}
-        {page === 1 && (
+        {page === 1 && !c.isApi && (
           <CollectionCostAnswer
             collection={c}
             latestQuote={quoteDates.at(-1)!}
           />
+        )}
+        {page === 1 && c.isApi && (
+          <>
+            <ApiBrandSummaryBanner summaries={apiBrandSummaries(products)} />
+            <div className="collection-cost-answer">
+              <h2>API providers compared in Pakistan</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Provider</th>
+                    <th scope="col">Plans</th>
+                    <th scope="col">Cheapest quote</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Warranty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {apiBrandSummaries(products).map((summary) => (
+                    <tr key={summary.brand}>
+                      <th scope="row">
+                        <Link
+                          href={`/plans/api/?brand=${encodeURIComponent(summary.brand)}`}
+                          prefetch={false}
+                        >
+                          {summary.brand} API
+                        </Link>
+                      </th>
+                      <td>{summary.count}</td>
+                      <td>{money(summary.fromPrice)}</td>
+                      <td>{summary.fromDuration}</td>
+                      <td>{summary.fromWarranty}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p>
+                Each row is that provider&rsquo;s own cheapest listed
+                quote — credit allowances and durations differ, so a
+                cheaper row is not the same balance for less. Pick a
+                provider to filter the plans below to it, then confirm
+                the exact allowance, duration and warranty on WhatsApp
+                before paying.
+              </p>
+            </div>
+          </>
         )}
         <p className="collection-price-context">
           {c.hero ? (
@@ -531,7 +578,7 @@ export default async function PlansPage({
           <details>
             <summary>{c.brand} Pakistan mein kitne ka hai?</summary>
             <p>
-              {c.hero
+              {c.hero && !c.isApi
                 ? `${c.hero.label} ${heroPrice(c.hero)} (${c.hero.duration}, ${c.hero.warranty}) mein listed hai, seller quote ${c.hero.quoteDate} ka hai.`
                 : `${c.brand} plans ${money(c.minPrice)} se ${money(c.maxPrice)} tak listed hain; har plan ki duration, access aur warranty alag hai.`}{' '}
               Final price payment se pehle WhatsApp par confirm karein.

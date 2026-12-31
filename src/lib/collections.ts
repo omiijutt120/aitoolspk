@@ -8,6 +8,7 @@ import {
   isIndexableCollection,
 } from './indexable-allowlist.mjs';
 import { CANONICAL_PARENTS } from './catalog-parents.mjs';
+import { isFreeOrTrial } from './claims-registry.mjs';
 export { collectionSlug } from './catalog-identity.mjs';
 
 /** Cheapest and middle listed quote inside one normalized duration band. */
@@ -128,7 +129,11 @@ export function groupCollections(
       const bucket = prices.get(slug);
       if (bucket) bucket.push(p.price);
       else prices.set(slug, [p.price]);
-      const band = durationBand(p.duration);
+      // A4: a PKR 99 "Free"-labelled row is a different access type
+      // from the paid plan a duration band quotes; it stays listed but
+      // never sets the band floor/median (ChatGPT month band led with
+      // the Free row instead of a Plus quote).
+      const band = isFreeOrTrial(p) ? null : durationBand(p.duration);
       if (band) {
         const totals = bandTotals.get(slug) ?? {};
         (totals[band] ??= []).push(p.price);
@@ -513,4 +518,47 @@ export function relatedCollections(
   }
 
   return picked;
+}
+
+/**
+ * Per-provider summary inside the API collection (A2). The API page is
+ * one static collection, but a ?brand=DeepSeek visit must lead with
+ * DeepSeek's own count and cheapest quote — not the whole-collection
+ * hero (Claude). Summaries are computed from the same rows the filter
+ * shows, so summary, count and results cannot disagree.
+ */
+export type ApiBrandSummary = {
+  brand: string;
+  count: number;
+  fromPrice: number;
+  fromDuration: string;
+  fromWarranty: string;
+  fromName: string;
+  fromSlug: string;
+};
+
+export function apiBrandSummaries(input: Product[]): ApiBrandSummary[] {
+  const byBrand = new Map<string, Product[]>();
+  for (const p of input) {
+    if (p.approval === 'excluded' || collectionSlug(p) !== 'api') continue;
+    const rows = byBrand.get(p.brand);
+    if (rows) rows.push(p);
+    else byBrand.set(p.brand, [p]);
+  }
+  return [...byBrand.entries()]
+    .map(([brand, rows]) => {
+      const cheapest = [...rows].sort(
+        (a, b) => a.price - b.price || a.name.localeCompare(b.name)
+      )[0];
+      return {
+        brand,
+        count: rows.length,
+        fromPrice: cheapest.price,
+        fromDuration: cheapest.duration,
+        fromWarranty: cheapest.warranty,
+        fromName: cheapest.name,
+        fromSlug: cheapest.slug,
+      };
+    })
+    .sort((a, b) => b.count - a.count || a.brand.localeCompare(b.brand));
 }

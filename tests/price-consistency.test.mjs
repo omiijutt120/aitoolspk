@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { collectionSlug } from '../src/lib/catalog-identity.mjs';
+import { isNonAiProduct } from '../src/lib/claims-registry.mjs';
 
 /*
  * One catalogue, one set of figures.
@@ -16,8 +17,10 @@ import { collectionSlug } from '../src/lib/catalog-identity.mjs';
  */
 const BUILT = existsSync('out/price-index/index.html');
 
+// A3: the AI price index excludes non-AI parents (Highlands Coffee);
+// they are listed separately below the AI tables.
 const catalog = JSON.parse(readFileSync('data/catalog.json', 'utf8')).filter(
-  (p) => p.approval !== 'excluded'
+  (p) => p.approval !== 'excluded' && !isNonAiProduct(p)
 );
 
 const byCollection = new Map();
@@ -58,7 +61,8 @@ const money = (text) => Number(text.replace(/[^\d]/g, ''));
 function priceIndexRows() {
   const html = readFileSync('out/price-index/index.html', 'utf8');
   const start = html.indexOf('id="all-tools"');
-  const body = html.slice(start);
+  const nonAi = html.indexOf('id="non-ai"', start);
+  const body = html.slice(start, nonAi === -1 ? undefined : nonAi);
   const rows = [];
   for (const chunk of body.split('<tr id="tool-').slice(1)) {
     const row = chunk.slice(0, chunk.indexOf('</tr>'));
@@ -142,13 +146,13 @@ test(
     const under = [...floors.values()].filter((from) => from <= 1000).length;
 
     const intro = new RegExp(
-      `(\\d+) of the ${floors.size} tools have a starting quote at or below PKR 1,000`
+      `(\\d+) of the ${floors.size} collections have a starting quote at or below PKR 1,000`
     ).exec(text);
     assert.ok(intro, 'intro states the under-PKR-1,000 count');
     assert.equal(Number(intro[1]), under, 'intro count matches the table');
 
     const section = new RegExp(
-      `(\\d+) of the ${floors.size} tools have at least one listed quote at or below PKR 1,000`
+      `(\\d+) of the ${floors.size} collections have at least one listed quote at or below PKR 1,000`
     ).exec(text);
     assert.ok(section, 'section states the under-PKR-1,000 count');
     assert.equal(Number(section[1]), under, 'section count matches the table');

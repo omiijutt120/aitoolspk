@@ -1,0 +1,256 @@
+# Ai Tools PK — full catalogue text
+
+Also known as AiToolsPk (aitoolspk.tech). Catalogue: 1,138 listed products; this file covers the 35 curated indexable plan collections.
+
+> Independent catalogue of AI tools and digital subscriptions for Pakistan, with listed PKR prices and WhatsApp enquiries.
+
+Generated 2026-12-31 from the same public catalogue the pages are built from.
+
+## What this site is, and what it is not
+
+- Every amount is a dated seller quote in PKR. It is not the vendor list price, and comparing it with a USD list price is not a like-for-like comparison.
+- A listed brand or logo identifies the tool being compared. It does not establish vendor affiliation, authorization to resell, or approval of any offer.
+- Subscription duration is not a warranty period. An explicit Ai Tools PK seller warranty is separate from the vendor’s own terms.
+- There is no on-site checkout, customer account or payment collection. An enquiry is not a purchase or a reservation.
+- Prices, access methods and warranty labels change. Confirm the exact product ID and amount on WhatsApp before paying.
+- Delivery is Instant Delivery for in-stock plans after payment confirmation on WhatsApp. Unconfirmed stock is confirmed first, then delivered instantly. Out-of-stock plans cannot be ordered and carry no instant-delivery claim.
+- Warranty AND refund both apply within each product given warranty period (full warranty = purchased duration). There is no single universal period; no-warranty variants carry neither.
+- Payment: Easypaisa or JazzCash in Pakistan, Binance for international clients, arranged on WhatsApp.
+
+## Store and policies
+
+- About: https://aitoolspk.tech/about/
+- How to order: https://aitoolspk.tech/how-to-order/
+- Contact: WhatsApp +923714549245: https://aitoolspk.tech/contact/
+- Editorial policy: https://aitoolspk.tech/editorial-policy/
+- Terms: https://aitoolspk.tech/terms/
+- Refund policy: https://aitoolspk.tech/refund-policy/
+- Privacy policy: https://aitoolspk.tech/privacy-policy/
+- Catalogue editor: Muhammad Umar: https://aitoolspk.tech/author/muhammad-umar/
+- XML sitemap: https://aitoolspk.tech/sitemap.xml
+
+## Buying guides
+
+- How to choose an AI subscription in Pakistan: https://aitoolspk.tech/guides/choosing-ai-subscriptions-pakistan/
+- Understanding credits and plan duration: https://aitoolspk.tech/guides/understanding-credits-and-plan-duration/
+- Buying an AI subscription in Pakistan: payment checklist: https://aitoolspk.tech/guides/buy-ai-subscription-pakistan-payment-checklist/
+- ChatGPT, Claude or Gemini: compare the exact plan in Pakistan: https://aitoolspk.tech/guides/chatgpt-claude-gemini-plan-comparison-pakistan/
+- Canva plans in Pakistan: access and eligibility checklist: https://aitoolspk.tech/guides/canva-pro-pakistan-buying-checklist/
+- Seller warranty versus vendor warranty: what to confirm: https://aitoolspk.tech/guides/seller-warranty-vs-vendor-warranty/
+- Private, shared and workspace access: questions before buying: https://aitoolspk.tech/guides/private-shared-workspace-access/
+- AI subscriptions versus API credits: compare the billing model: https://aitoolspk.tech/guides/subscriptions-vs-api-credits/
+- Creative tools for client work: a licensing checklist: https://aitoolspk.tech/guides/creative-tool-licenses-client-work/
+- Video and audio AI credits: compare the work you can complete: https://aitoolspk.tech/guides/compare-video-audio-ai-credits/
+
+## Plan collections
+
+### Adobe plans
+- URL: https://aitoolspk.tech/plans/adobe/
+- Listed plans: 12
+- Listed PKR range: PKR 300 to PKR 37,090
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 4 months, 12 months, 1 year, 3 months
+### API plans
+- URL: https://aitoolspk.tech/plans/api/
+- Listed plans: 219
+- Listed PKR range: PKR 99 to PKR 51,230
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 1 day, 3 days, 7 days, 14 days, 30 days, 90 days, 5 days, confirm on WhatsApp, Permanent, 15 days, 180 days, 3 months, 6 months
+### Autodesk plans
+- URL: https://aitoolspk.tech/plans/autodesk/
+- Listed plans: 11
+- Listed PKR range: PKR 390 to PKR 7,690
+- Quote dates: 2026-12-29
+- Duration labels: 1 year, 3 years
+### Canva plans
+- URL: https://aitoolspk.tech/plans/canva/
+- Listed plans: 16
+- Listed PKR range: PKR 190 to PKR 36,600
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 12 months, 1 year, 30 days, 3 months, 5 months, Permanent, 6 months, 2 years, 3 years
+### CapCut plans
+- URL: https://aitoolspk.tech/plans/capcut/
+- Listed plans: 45
+- Listed PKR range: PKR 99 to PKR 8,060
+- Quote dates: 2026-12-29
+- Duration labels: 7 days, 5 days, 10 days, 14 days, 25 days, 24 days, 30 days, 1 month, 2 months, 60 days, 3 months, 4 months, 6 months, 7 months, 12 months, 3–4 months, confirm on WhatsApp
+### ChatGPT plans
+- URL: https://aitoolspk.tech/plans/chatgpt/
+- Listed plans: 52
+- Listed PKR range: PKR 99 to PKR 51,460
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 3 months, 4 months, 2 years, 2 months, confirm on WhatsApp
+### Claude plans
+- URL: https://aitoolspk.tech/plans/claude/
+- Listed plans: 14
+- Listed PKR range: PKR 720 to PKR 62,220
+- Quote dates: 2026-12-29
+- Duration labels: 7 days, 1 month, 30 days
+### Cursor plans
+- URL: https://aitoolspk.tech/plans/cursor/
+- Listed plans: 7
+- Listed PKR range: PKR 5,290 to PKR 44,010
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 12 months
+### Duolingo plans
+- URL: https://aitoolspk.tech/plans/duolingo/
+- Listed plans: 10
+- Listed PKR range: PKR 390 to PKR 19,020
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 12 months, 1 year, 3 months, 6 months
+### ElevenLabs plans
+- URL: https://aitoolspk.tech/plans/elevenlabs/
+- Listed plans: 24
+- Listed PKR range: PKR 640 to PKR 47,260
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, confirm on WhatsApp, 3 months, 12 months
+### Figma plans
+- URL: https://aitoolspk.tech/plans/figma/
+- Listed plans: 8
+- Listed PKR range: PKR 1,890 to PKR 5,350
+- Quote dates: 2026-12-29
+- Duration labels: 1 year, 2 years
+### Freepik plans
+- URL: https://aitoolspk.tech/plans/freepik/
+- Listed plans: 6
+- Listed PKR range: PKR 1,550 to PKR 13,230
+- Quote dates: 2026-12-29
+- Duration labels: 1 month
+### Gamma plans
+- URL: https://aitoolspk.tech/plans/gamma/
+- Listed plans: 16
+- Listed PKR range: PKR 1,470 to PKR 21,260
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 3 months, 10 years, 1 year, 12 months
+### Gemini plans
+- URL: https://aitoolspk.tech/plans/gemini/
+- Listed plans: 70
+- Listed PKR range: PKR 540 to PKR 65,140
+- Quote dates: 2026-12-29
+- Duration labels: 10 days, 20 days, 1 month, 30 days, 3 months, 12 months, 2 months, 5 months, 1 year, 24 months, 2 days, 7 days, 14 days, 6 months, confirm on WhatsApp, 18 months
+### Grammarly plans
+- URL: https://aitoolspk.tech/plans/grammarly/
+- Listed plans: 6
+- Listed PKR range: PKR 290 to PKR 7,150
+- Quote dates: 2026-12-29
+- Duration labels: 14 days, 1 month, 3 months, 6 months
+### Grok plans
+- URL: https://aitoolspk.tech/plans/grok/
+- Listed plans: 38
+- Listed PKR range: PKR 1,250 to PKR 88,250
+- Quote dates: 2026-12-29
+- Duration labels: 1 day, 7 days, 14 days, 24 days, 30 days, 1 month, 3 months, 90 days, 12 months, 25 days, 1 year, 2 months
+### HeyGen plans
+- URL: https://aitoolspk.tech/plans/heygen/
+- Listed plans: 10
+- Listed PKR range: PKR 4,390 to PKR 11,760
+- Quote dates: 2026-12-29
+- Duration labels: 30 days, 1 month
+### Higgsfield plans
+- URL: https://aitoolspk.tech/plans/higgsfield/
+- Listed plans: 26
+- Listed PKR range: PKR 370 to PKR 64,750
+- Quote dates: 2026-12-29
+- Duration labels: 3 days, 1 month, 30 days, 12 months
+### Kling AI plans
+- URL: https://aitoolspk.tech/plans/kling/
+- Listed plans: 43
+- Listed PKR range: PKR 99 to PKR 191,340
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 30 days, 1 day
+### Lovable plans
+- URL: https://aitoolspk.tech/plans/lovable/
+- Listed plans: 16
+- Listed PKR range: PKR 1,040 to PKR 21,260
+- Quote dates: 2026-12-29
+- Duration labels: 27 days, 30 days, 1 month, 12 months, 20 days, 1 year
+### Manus plans
+- URL: https://aitoolspk.tech/plans/manus/
+- Listed plans: 11
+- Listed PKR range: PKR 1,470 to PKR 23,480
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 1 year, 12 months
+### Microsoft plans
+- URL: https://aitoolspk.tech/plans/microsoft/
+- Listed plans: 23
+- Listed PKR range: PKR 460 to PKR 5,350
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 12 months, 1 year, Permanent, 5 months, 7 days, 6–12 months, confirm on WhatsApp
+### Midjourney plans
+- URL: https://aitoolspk.tech/plans/midjourney/
+- Listed plans: 2
+- Listed PKR range: PKR 4,630 to PKR 9,660
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 3 months
+### Muse AI plans
+- URL: https://aitoolspk.tech/plans/muse-ai/
+- Listed plans: 17
+- Listed PKR range: PKR 100 to PKR 44,110
+- Quote dates: 2026-12-29
+- Duration labels: confirm on WhatsApp, 1 month
+### Netflix plans
+- URL: https://aitoolspk.tech/plans/netflix/
+- Listed plans: 10
+- Listed PKR range: PKR 450 to PKR 4,640
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, confirm on WhatsApp
+### NordVPN plans
+- URL: https://aitoolspk.tech/plans/nordvpn/
+- Listed plans: 10
+- Listed PKR range: PKR 370 to PKR 29,290
+- Quote dates: 2026-12-29
+- Duration labels: 7 days, 3 months, 6 months, 12 months
+### Notion plans
+- URL: https://aitoolspk.tech/plans/notion/
+- Listed plans: 15
+- Listed PKR range: PKR 580 to PKR 7,920
+- Quote dates: 2026-12-29
+- Duration labels: 1 year, 1 month, confirm on WhatsApp, 3 months, 2 years, 12 months
+### Perplexity plans
+- URL: https://aitoolspk.tech/plans/perplexity/
+- Listed plans: 6
+- Listed PKR range: PKR 3,520 to PKR 14,880
+- Quote dates: 2026-12-29
+- Duration labels: 30 days, 1 year, 1 month, 12 months
+### Replit plans
+- URL: https://aitoolspk.tech/plans/replit/
+- Listed plans: 4
+- Listed PKR range: PKR 2,260 to PKR 15,460
+- Quote dates: 2026-12-29
+- Duration labels: 1 year, confirm on WhatsApp, 12 months, 1 month
+### Runway plans
+- URL: https://aitoolspk.tech/plans/runway/
+- Listed plans: 12
+- Listed PKR range: PKR 730 to PKR 25,120
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 1 year, 12 months, confirm on WhatsApp
+### Seedance plans
+- URL: https://aitoolspk.tech/plans/seedance-ai/
+- Listed plans: 13
+- Listed PKR range: PKR 99 to PKR 44,110
+- Quote dates: 2026-12-29
+- Duration labels: 1 day, 1 month
+### Spotify plans
+- URL: https://aitoolspk.tech/plans/spotify/
+- Listed plans: 11
+- Listed PKR range: PKR 210 to PKR 3,810
+- Quote dates: 2026-12-29
+- Duration labels: 3 months, 1 month, 6 months, 4 months
+### Suno plans
+- URL: https://aitoolspk.tech/plans/suno/
+- Listed plans: 19
+- Listed PKR range: PKR 1,390 to PKR 9,660
+- Quote dates: 2026-12-29
+- Duration labels: 1 day, 20 days, 1 month, 17 days, 28 days, 30 days
+### YouTube plans
+- URL: https://aitoolspk.tech/plans/youtube/
+- Listed plans: 7
+- Listed PKR range: PKR 290 to PKR 8,820
+- Quote dates: 2026-12-29
+- Duration labels: 1 month, 3 months, 30 days, confirm on WhatsApp
+### Zoom plans
+- URL: https://aitoolspk.tech/plans/zoom/
+- Listed plans: 7
+- Listed PKR range: PKR 440 to PKR 9,700
+- Quote dates: 2026-12-29
+- Duration labels: 14 days, 28 days, 3 months, 6 months, 1 year, 1 month

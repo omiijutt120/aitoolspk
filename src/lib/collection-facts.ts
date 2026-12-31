@@ -1,4 +1,5 @@
 import type { Product } from './types';
+import { isFreeOrTrial } from './claims-registry.mjs';
 
 /**
  * Numbers that are true for one collection and false for every other.
@@ -57,6 +58,12 @@ export type CollectionFacts = {
   /** Rows behind the headline figures. */
   basisCount: number;
   cheapest: ListingBand;
+  /**
+   * Cheapest non-Free/trial row. A PKR 99 "Free"-labelled listing is a
+   * different access type from the paid plan (A4), so when it is the
+   * floor the guide names the paid-plan floor separately.
+   */
+  cheapestPaid: ListingBand | null;
   dearest: ListingBand;
   /** Cheapest listing whose stated term is roughly one month. */
   monthly: ListingBand | null;
@@ -131,6 +138,8 @@ export function collectionFacts(plans: Product[]): CollectionFacts | null {
     approvedBasis: basis.length !== plans.length,
     basisCount: basis.length,
     cheapest: bands[0],
+    cheapestPaid:
+      bands.find((b) => !isFreeOrTrial(b.plan)) ?? null,
     dearest: bands[bands.length - 1],
     monthly,
     yearly,

@@ -611,7 +611,7 @@ Confirm the current price and availability on WhatsApp before
                     availability: 'https://schema.org/InStock',
                     seller: {
                       '@type': 'Organization',
-                      name: 'AiToolsPk',
+                      name: 'Ai Tools PK',
                       url: origin,
                     },
                   },

@@ -33,6 +33,7 @@ import {
   CANONICAL_PARENTS,
   detectCanonicalParent,
 } from '../../src/lib/catalog-parents.mjs';
+import { repairCatalogRow } from '../../src/lib/catalog-units.mjs';
 
 const args = process.argv.slice(2);
 const snapshotPath = args.find((a) => !a.startsWith('--'));
@@ -294,6 +295,11 @@ for (const item of supplier) {
       ? 'Manual renewal; confirm the next price before renewal.'
       : 'Renewal terms are not confirmed. Do not assume automatic renewal or the same renewal price.',
   };
+  // A1: never store an allowance token as the duration.
+  const repaired = repairCatalogRow(product);
+  product.duration = repaired.duration;
+  product.warranty = repaired.warranty;
+  product.credits = repaired.credits;
   additions.push(product);
   if (approved) {
     report.addedApproved++;

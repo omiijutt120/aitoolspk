@@ -236,7 +236,7 @@ test('all offer messages preserve exact identity, warranty, plan, price and page
       ])
         assert.ok(message.includes(value));
       assert.equal(
-        message.startsWith('Hi AiToolsPk, I want to order:'),
+        message.startsWith('Hi Ai Tools PK, I want to order:'),
         intent === 'order'
       );
     }
@@ -299,10 +299,10 @@ test('sanitization and variant distinctions', () => {
     Name: 'Example API 10M Credit 1 Day full warranty',
   });
   assert.equal(credits.duration, '1 day');
-  assert.equal(credits.credits, '10M Credit');
+  assert.equal(credits.credits, '10M credits');
   assert.equal(
     normalize({ ...sample, Name: 'Example ZAPI 1B Credit 1 Day' }).credits,
-    '1B Credit'
+    '1B credits'
   );
 });
 

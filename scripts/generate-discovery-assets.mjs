@@ -6,6 +6,7 @@ import {
   collectionSlug,
 } from '../src/lib/catalog-identity.mjs';
 import { isIndexableCollection } from '../src/lib/indexable-allowlist.mjs';
+import { NON_AI_PARENT_SLUGS } from '../src/lib/claims-registry.mjs';
 
 // Derived from the public catalogue only. No supplier or operational data is read.
 const catalog = JSON.parse(await readFile('data/catalog.json', 'utf8'));
@@ -286,8 +287,9 @@ const guideLinks = [
  * buyers but is not advertised to crawlers. OG share cards above still
  * cover every collection page.
  */
-const curatedGroups = [...groups].filter(([slug]) =>
-  isIndexableCollection(slug)
+// A3: non-AI parents never enter the AI discovery lists.
+const curatedGroups = [...groups].filter(
+  ([slug]) => isIndexableCollection(slug) && !NON_AI_PARENT_SLUGS.has(slug)
 );
 const lines = [
   '# Ai Tools PK',

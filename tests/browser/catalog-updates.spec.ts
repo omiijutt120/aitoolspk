@@ -21,7 +21,7 @@ test('Gemini duration filter shows only matching plans with exact WhatsApp detai
   await expect(allCards).toHaveCount(Math.min(matching.length, 24));
   const cards = allCards.filter({ hasText: 'PKR 7,370' }).first();
   await expect(cards.locator('h3')).toContainText('Veo 3.1');
-  await expect(cards).toContainText('warranty included');
+  await expect(cards).toContainText('full warranty');
   const buy = cards.getByRole('link', { name: /^Buy Now:/ });
   const href = await buy.getAttribute('href');
   expect(href).toBeTruthy();
@@ -33,5 +33,5 @@ test('Gemini duration filter shows only matching plans with exact WhatsApp detai
   await cards.getByRole('link', { name: 'View Details', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/tool/${hero.slug}/$`));
   await expect(page.locator('.detail-layout')).toContainText('PKR 7,370');
-  await expect(page.locator('.detail-layout')).toContainText('warranty included');
+  await expect(page.locator('.detail-layout')).toContainText('full warranty');
 });

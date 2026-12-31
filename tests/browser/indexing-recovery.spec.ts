@@ -113,11 +113,11 @@ test('hyphenated catalog terms reach product pages and the exact WhatsApp enquir
   page,
 }) => {
   for (const [name, duration, warranty] of [
-    ['Galaxy Play Premium 30 days full warranty', '30 day', 'full warranty'],
+    ['Galaxy Play Premium 30 days full warranty', '30 days', 'full warranty'],
     [
       'Redeem Apple Music Individual 5 months with 1-day warranty',
-      '5 month',
-      'warranty included',
+      '5 months',
+      '1-day warranty',
     ],
   ]) {
     const product = catalog.find((p) => p.name === name)!;
@@ -149,23 +149,18 @@ test('price index separates seller approval from stock and stale quote freshness
   // isStale, exactly as premium-products.spec.ts already does.
   const now = new Date();
   const eligible = (catalog as Product[]).filter(
-    (p) => p.approval !== 'excluded'
+    (p) => p.approval !== 'excluded' && p.brandSlug !== 'highlands-coffee'
   );
   const staleOffers = eligible.filter((p) => isStale(p, now)).length;
   const telegramStale = eligible.filter(
     (p) => collectionSlug(p) === 'netflix' && isStale(p, now)
   ).length;
   await page.goto('/price-index/');
-  await expect(page.locator('main')).toContainText('0 are awaiting commercial verification');
+  await expect(page.locator('main')).toContainText('0 AI offers are awaiting commercial verification');
   await expect(page.locator('main')).toContainText(
     `${staleOffers} have quotes older than seven days`
   );
-  const netflixRow = page
-    .locator('table')
-    .last()
-    .getByRole('row')
-    .filter({ hasText: 'Netflix' })
-    .first();
+  const netflixRow = page.locator('#tool-netflix');
   await expect(netflixRow).not.toContainText('pending verification');
   if (telegramStale > 0)
     await expect(netflixRow).toContainText(

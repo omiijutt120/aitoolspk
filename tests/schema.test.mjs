@@ -164,3 +164,53 @@ test('rejects an FAQPage with no questions', () => {
   assert.equal(problems.length, 1);
   assert.match(problems[0], /FAQPage\)\.mainEntity: empty list/);
 });
+
+test('accepts merchant listing shipping and return policy nodes', () => {
+  const product = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'ChatGPT Plus 1 month',
+    image: 'https://aitoolspk.tech/og/collections/chatgpt.png',
+    offers: {
+      '@type': 'Offer',
+      price: 3230,
+      priceCurrency: 'PKR',
+      availability: 'https://schema.org/InStock',
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: 0,
+          currency: 'PKR',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'PK',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 0,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 0,
+            unitCode: 'DAY',
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'PK',
+        returnPolicyCategory:
+          'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 7,
+      },
+    },
+  };
+  assert.deepEqual(validateSchemas([product], URL), []);
+});

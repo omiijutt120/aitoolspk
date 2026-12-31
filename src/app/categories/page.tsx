@@ -38,15 +38,15 @@ const guidance: Record<string, string> = {
 const faqs: Array<[string, string]> = [
   [
     'How do I pay for a plan listed in a category?',
-    'Prices are shown in PKR and ordering is through WhatsApp. Easypaisa and JazzCash are the local payment methods; confirm the exact quote for the variant you choose before paying, because listings change.',
+    'Prices are shown in PKR and ordering is through WhatsApp. Pay via Easypaisa or JazzCash in Pakistan, or Binance internationally. In-stock plans get Instant Delivery after payment confirmation.',
   ],
   [
     'How is access delivered after payment?',
-    'Delivery and activation depend on the listing: some are account details, some are slots, invites or activation links. The product page states the access type, and you should confirm it on WhatsApp before ordering.',
+    'Instant Delivery: in-stock plans are delivered right away in WhatsApp once payment is confirmed. Access type depends on the listing — slot, invite or activation link — and is stated on the product page. Out-of-stock plans cannot be ordered until they return.',
   ],
   [
     'Does every listing include a warranty?',
-    'No. Warranty labels differ by listing, from full-duration cover to a few days or none. Compare the warranty shown on the exact variant, not the category, and keep your order record until it expires.',
+    'Each product has its own given warranty period, from full-duration cover to a few days. Within that period both warranty and refund apply. Variants marked “no warranty” carry neither — compare the exact variant, not the category.',
   ],
   [
     'Should I start from a category or a tool page?',

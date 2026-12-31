@@ -50,8 +50,9 @@ export default function Contact() {
         Orders are confirmed on WhatsApp first — exact plan, duration and
         final PKR price. In Pakistan you then pay via Easypaisa or JazzCash;
         no international card is needed. International clients can pay via
-        Binance. Confirm the exact plan and price on WhatsApp before paying,
-        and never share passwords, OTPs or recovery codes.
+        Binance. Once payment is confirmed, in-stock plans get Instant
+        Delivery in the same WhatsApp conversation. Never share passwords,
+        OTPs or recovery codes.
       </p>
       <h2>Before you send a message</h2>
       <p>
@@ -62,8 +63,10 @@ export default function Contact() {
       </p>
       <h2>Support & refunds</h2>
       <p>
-        For a delivery or access issue, reply in your original WhatsApp order
-        conversation so the agreed terms can be checked. Read the{' '}
+        Warranty and refund both apply within your product&apos;s given
+        warranty period. For a delivery or access issue, reply in your
+        original WhatsApp order conversation so the agreed terms can be
+        checked. Read the{' '}
         <Link href="/refund-policy/">refund policy</Link> for what to include in
         a request. For privacy requests, use the same WhatsApp number with the
         subject “Privacy request”.

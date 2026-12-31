@@ -147,7 +147,7 @@ export function CollectionGuide({
   const warrantyQuestion =
     'Does full seller warranty mean official vendor warranty?';
   const warrantyAnswer =
-    'No. An explicit AiToolsPk seller warranty is separate from the software company’s own terms. Check the actual coverage period, exclusions, start date and agreed remedy. A source label on a pending offer does not establish verified coverage or unlimited service.';
+    'No. An explicit Ai Tools PK seller warranty is separate from the software company’s own terms. Each product has its own given warranty period, and within that period both warranty and refund apply; “no warranty” variants carry neither. In-stock plans get Instant Delivery after payment confirmation on WhatsApp.';
 
   const disclaimers = (
     <p>
@@ -272,10 +272,10 @@ export function CollectionGuide({
         <>
           <h2>What warranty labels do {brand} listings carry?</h2>
           <p>
-            {warrantySentence} A label alone does not establish a coverage period
-            or verified remedy. These are seller labels, not the software
-            company’s warranty; confirm coverage, exclusions, start date and
-            remedy for the exact product ID.
+            {warrantySentence} The period on your exact product is the one that
+            applies: warranty and refund both run within it, and “no warranty”
+            rows carry neither. These are seller terms, not the software
+            company’s warranty.
           </p>
         </>
       )}

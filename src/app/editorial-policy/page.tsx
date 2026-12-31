@@ -42,8 +42,11 @@ export default function EditorialPolicy() {
           Unknown access methods, source warranty labels and eligibility
           questions must be resolved before an order is accepted. We do not
           invent delivery methods or convert a listed label into a vendor
-          warranty. An explicit AiToolsPk seller warranty is separate from any
-          original software-company warranty and remains subject to the written
+          warranty. An explicit Ai Tools PK seller warranty is separate from
+          any original software-company warranty: warranty and refund both
+          apply within each product&apos;s given warranty period, and
+          in-stock plans get Instant Delivery after payment confirmation on
+          WhatsApp, per the written
           order terms.
         </p>
         <h2>Are these independent product tests?</h2>

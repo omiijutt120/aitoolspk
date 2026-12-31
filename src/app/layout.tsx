@@ -10,6 +10,7 @@ import './free-tools.css';
 import { EventBridge } from '@/components/event-bridge';
 import { CanonicalGuard } from '@/components/canonical-guard';
 import { MotionLayer } from '@/components/motion-layer';
+import Script from 'next/script';
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     template: '%s | Ai Tools PK',
   },
   description:
-    'Compare AI tools and digital subscriptions in Pakistan. Explore exact plans, PKR prices and warranty details, then confirm your order on WhatsApp.',
+    'Compare AI tools and digital subscriptions in Pakistan. Explore exact plans, PKR prices and warranty details, with Instant Delivery on in-stock plans after payment confirmation on WhatsApp.',
   applicationName: 'Ai Tools PK',
   referrer: 'strict-origin-when-cross-origin',
   icons: {
@@ -65,7 +66,7 @@ export default function RootLayout({
         {process.env.NODE_ENV === 'production' && (
           <meta
             httpEquiv="Content-Security-Policy"
-            content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'"
           />
         )}
       </head>
@@ -78,6 +79,15 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <EventBridge />
+        {/* GA4 (owner property G-48EKXHMTTM, created 2026-12-30). lazyOnload
+            keeps it off the critical path so page performance is unaffected. */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-48EKXHMTTM"
+          strategy="lazyOnload"
+        />
+        <Script id="ga4-init" strategy="lazyOnload">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-48EKXHMTTM');`}
+        </Script>
         <CanonicalGuard />
         <JsonLd
           data={{

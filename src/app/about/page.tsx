@@ -69,10 +69,11 @@ export default function About() {
         <h2>How does an enquiry become an order?</h2>
         <p>
           Buy Now opens WhatsApp with your selected product ID, duration,
-          warranty and price. Ask for the final quote, eligibility, delivery
-          method and written terms before paying. An enquiry does not reserve
-          access or complete a sale. This website has no customer account,
-          checkout or payment collection.
+          warranty and price. Confirm the exact plan and final PKR amount, pay
+          via Easypaisa or JazzCash (Binance internationally), and in-stock
+          plans get Instant Delivery as soon as payment is confirmed. Warranty
+          and refund both apply within each product&apos;s given warranty
+          period. This website has no customer account or checkout.
         </p>
         <h2>How do we describe products honestly?</h2>
         <p>

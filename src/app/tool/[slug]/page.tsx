@@ -279,10 +279,12 @@ Confirm the current price and availability on WhatsApp before
               {p.sellerWarranty ? (
                 <>
                   <p>
-                    Your subscription includes AiToolsPk&apos;s
+                    Your subscription includes Ai Tools PK&apos;s
                     seller-provided warranty covering the purchased subscription
                     duration, subject to the published warranty terms and fair
-                    usage policy.
+                    usage policy. Within that warranty period, a refund also
+                    applies if the agreed access stops working and cannot be
+                    restored.
                   </p>
                   <p>
                     This warranty is provided by AiToolsPk, independently of
@@ -305,9 +307,11 @@ Confirm the current price and availability on WhatsApp before
               ) : (
                 <p>
                   {p.warranty}.{' '}
-                  {p.approval === 'approved'
-                    ? 'Ask for the start date and agreed remedy in writing before paying.'
-                    : 'This is a source label, not a warranty promise from AiToolsPk. Exact coverage, exclusions and remedy must be verified.'}{' '}
+                  {/no warranty/i.test(p.warranty)
+                    ? 'This variant carries neither warranty nor refund cover.'
+                    : /confirm/i.test(p.warranty)
+                      ? 'The warranty period is confirmed in writing on WhatsApp before you pay; warranty and refund then both apply within that confirmed period.'
+                      : 'Within this given warranty period, both warranty support and a refund apply if the agreed access stops working and cannot be restored.'}{' '}
                   Read the{' '}
                   <Link className="underline" href="/refund-policy/">
                     refund policy
@@ -320,16 +324,16 @@ Confirm the current price and availability on WhatsApp before
                 For accepted orders, payment in Pakistan is via Easypaisa or
                 JazzCash — no international card needed. International
                 clients can pay via Binance. Confirm the exact plan, price
-                and availability on WhatsApp before paying.
+                and availability on WhatsApp before paying, then share the
+                payment proof in the chat.
               </p>
               <h2>How delivery works</h2>
               <p>
-                Buy Now opens WhatsApp with the exact product and terms.
-                Unverified offers request availability confirmation first;
-                out-of-stock offers open a restock enquiry. The seller confirms
-                eligibility, current pricing, payment details and a safe
-                delivery method before accepting an order. No delivery time is
-                guaranteed on this website.
+                {p.stock === 'out-of-stock'
+                  ? 'This plan is currently out of stock, so it cannot be ordered right now and carries no instant-delivery claim. Use the Restock enquiry on WhatsApp and we will tell you when it is back.'
+                  : p.stock === 'unconfirmed'
+                    ? 'Buy Now opens WhatsApp with the exact product and terms. Stock is confirmed first; once stock and your payment are both confirmed, delivery is instant in the same conversation.'
+                    : 'Instant Delivery: this plan is in stock. Buy Now opens WhatsApp with the exact product and terms, and once your payment is confirmed, access is delivered right away in the same conversation.'}
               </p>
               <h2>Compare before enquiring</h2>
               <p>
@@ -563,23 +567,34 @@ Confirm the current price and availability on WhatsApp before
             description: p.description,
             sku: p.id,
             brand: { '@type': 'Brand', name: p.brand },
-            ...(p.sellerWarranty
-              ? {
-                  additionalProperty: [
-                    {
-                      '@type': 'PropertyValue',
-                      name: 'Subscription duration',
-                      value: p.duration,
-                    },
-                    {
-                      '@type': 'PropertyValue',
-                      name: 'Seller warranty',
-                      value:
-                        'AiToolsPk seller-provided warranty for the purchased subscription duration; subject to seller warranty terms and fair usage policy.',
-                    },
-                  ],
-                }
-              : {}),
+            additionalProperty: [
+              {
+                '@type': 'PropertyValue',
+                name: 'Subscription duration',
+                value: p.duration,
+              },
+              {
+                '@type': 'PropertyValue',
+                name: 'Delivery',
+                value:
+                  p.stock === 'out-of-stock'
+                    ? 'Out of stock — not currently orderable'
+                    : p.stock === 'unconfirmed'
+                      ? 'Stock confirmed on WhatsApp first, then Instant Delivery after payment confirmation'
+                      : 'Instant Delivery after payment confirmation on WhatsApp',
+              },
+              {
+                '@type': 'PropertyValue',
+                name: 'Warranty and refund',
+                value: p.sellerWarranty
+                  ? 'Ai Tools PK seller warranty for the purchased subscription duration; refund applies within the same warranty period if access cannot be restored'
+                  : /no warranty/i.test(p.warranty)
+                    ? 'No warranty — this variant carries neither warranty nor refund cover'
+                    : /confirm/i.test(p.warranty)
+                      ? 'Warranty period confirmed on WhatsApp before payment; warranty and refund apply within that period'
+                      : `${p.warranty} — warranty and refund apply within this given warranty period`,
+              },
+            ],
             image: p.logo
               ? `${origin}${p.logo}`
               : `${origin}/og/collections/${p.brandSlug}.png`,

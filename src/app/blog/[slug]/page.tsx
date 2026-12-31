@@ -240,9 +240,10 @@ export default async function BlogArticle({ params }: Props) {
                   ))}
                 </div>
                 <p className="blog-plan-note">
-                  Showing {samplePlans.length} sample listings. A listed
-                  warranty is a seller term; it does not establish vendor
-                  coverage or an automatic refund.
+                  Showing {samplePlans.length} sample listings. Warranty and
+                  refund both apply within each listing’s given warranty
+                  period; in-stock plans get Instant Delivery after payment
+                  confirmation on WhatsApp.
                 </p>
                 <Link
                   className="button"

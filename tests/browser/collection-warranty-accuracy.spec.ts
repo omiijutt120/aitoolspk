@@ -7,7 +7,7 @@ for (const slug of ['netflix', 'adobe', 'buzzy-ai']) {
       name: /What warranty labels do .+ listings carry\?/,
     }).locator('+ p');
     await expect(summary).toBeVisible();
-    await expect(summary).toContainText('A label alone does not establish a coverage period or verified remedy.');
+    await expect(summary).toContainText('warranty and refund both run within it');
     await expect(summary).not.toContainText('rows state a seller warranty period');
     if (slug === 'netflix') {
       await expect(summary).toContainText('5 of 10 rows carry a seller warranty label, 1 states none, 4 have no specified warranty label.');

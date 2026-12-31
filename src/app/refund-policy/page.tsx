@@ -2,7 +2,7 @@ import { Document } from '@/components/document';
 import { metadata as makeMetadata } from '@/lib/seo';
 export const metadata = makeMetadata(
   'Refund & resolution policy',
-  'Read how AiToolsPk handles undelivered orders, activated digital plans, warranty issues, cancellations and refund requests.',
+  'Ai Tools PK refund policy: warranty and refund within each product given warranty period, undelivered-order refunds and how to claim on WhatsApp.',
   '/refund-policy/'
 );
 export default function Refund() {
@@ -12,7 +12,7 @@ export default function Refund() {
       policy
       eyebrow="CLEAR TERMS BEFORE PAYMENT"
       title="Refund & resolution policy"
-      lead="Digital products differ. Confirm the exact plan, safe delivery method and written resolution terms before you pay."
+      lead="Warranty and refund both apply within each product’s given warranty period. Here is exactly how claims work."
     >
       <h2>Orders that cannot be delivered</h2>
       <p>
@@ -32,11 +32,14 @@ export default function Refund() {
       </p>
       <h2>Activated subscriptions, invitations and license keys</h2>
       <p>
-        A change-of-mind refund is not promised after a correct license has been
-        issued, an invitation redeemed or a subscription activated. Before
-        payment, confirm compatibility, regional requirements, plan duration and
-        access type. This does not remove a remedy for a product that was not
-        delivered as agreed, an invalid key or any rights that apply under law.
+        Within your product&apos;s given warranty period, both warranty and
+        refund cover you: if the delivered access stops working or was not as
+        agreed, we restore or replace it, and if we cannot, you receive a
+        refund. A change-of-mind refund after a correct license has been
+        issued, an invitation redeemed or a subscription activated is not
+        part of that cover, so confirm compatibility, regional requirements,
+        plan duration and access type before payment. Variants marked “no
+        warranty” carry neither warranty nor refund cover.
       </p>
       <h2>Incorrect or non-working delivery</h2>
       <p>
@@ -44,17 +47,20 @@ export default function Refund() {
         terms, when the issue started and a screenshot with sensitive
         information removed. Do not send passwords, recovery information or
         security codes. We will compare the issue with the accepted order and
-        attempt a safe correction. If the agreed product cannot be supplied, a
-        refund or another remedy appropriate to the undelivered or defective
-        portion will be discussed.
+        attempt a safe correction. If the agreed product cannot be supplied
+        within its warranty period, you receive a refund for the undelivered
+        or defective portion.
       </p>
       <h2>Warranty claims</h2>
       <p>
-        Warranty remedies apply only within the written coverage agreed for that
-        exact order. A source catalog label is not evidence of an accepted
-        warranty. Confirm coverage, exclusions, duration, start date and whether
-        the remedy is repair, replacement or refund before payment. No universal
-        full-duration replacement guarantee is made.
+        Warranty and refund both apply within the given warranty period of
+        your exact product — that period is shown on the listing, so there is
+        no single universal period across the catalogue. “Full warranty”
+        means cover for the purchased duration. If your listing says warranty
+        is to confirm on WhatsApp, we confirm the period in writing before
+        you pay and cover then runs for that period. “No warranty” variants
+        carry neither warranty nor refund. Keep your product ID and order
+        record until the period ends.
       </p>
       <h2>Requesting a refund</h2>
       <p>

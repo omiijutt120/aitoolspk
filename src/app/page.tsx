@@ -46,10 +46,10 @@ export default function Home() {
             <Link className="reference-primary" href="/tools/" prefetch={false}>Browse products <ArrowRight size={17}/></Link>
             <Link className="reference-secondary" href="/how-to-order/" prefetch={false}>How it works <ArrowUpRight size={16}/></Link>
           </div>
-          <p className="reference-payment">Pay in PKR via Easypaisa or JazzCash — no international card needed. International clients can pay via Binance. Confirm the exact plan and price on WhatsApp before paying.</p>
+          <p className="reference-payment">Pay in PKR via Easypaisa or JazzCash — no international card needed. International clients can pay via Binance. In-stock plans get Instant Delivery after payment confirmation on WhatsApp.</p>
           <div className="reference-trust">
             <span><ShieldCheck/> <b>Clear plan details</b></span>
-            <span><Zap/> <b>Quick order support</b></span>
+            <span><Zap/> <b>Instant Delivery</b></span>
             <span><Headphones/> <b>Human assistance</b></span>
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function Home() {
             <span className="reference-card-cta">Explore plans <ArrowRight size={15}/></span>
           </Link>)}
         </div>
-        <p className="reference-price-note">Prices are seller-listed quotes and may change. Confirm the current price, access and warranty before payment.</p>
+        <p className="reference-price-note">Prices are seller-listed quotes and may change. In-stock plans are delivered instantly after payment confirmation; warranty and refund apply within each product’s given warranty period.</p>
       </section>
 
       <section className="reference-products" aria-labelledby="hero-prices-heading">
@@ -150,7 +150,7 @@ export default function Home() {
 
       <section className="reference-benefits">
         <div className="reference-benefit-copy"><span className="reference-overline">WHY CHOOSE AI TOOLS PK?</span><h2>Your trusted place to discover digital tools.</h2><p>Compare plan details, understand what is included and get help confirming the right option before you order.</p><Link className="reference-primary" href="/about/">About us <ArrowRight size={16}/></Link></div>
-        <div className="reference-benefit-list"><div><ShieldCheck/><b>Transparent listings</b><small>Clear details before you decide.</small></div><div><Zap/><b>Fast assistance</b><small>Get help with plan questions.</small></div><div><Headphones/><b>Personal support</b><small>Talk through your requirements.</small></div></div>
+        <div className="reference-benefit-list"><div><ShieldCheck/><b>Warranty + refund</b><small>Both within each product’s warranty period.</small></div><div><Zap/><b>Instant Delivery</b><small>In-stock plans, right after payment confirmation.</small></div><div><Headphones/><b>Personal support</b><small>Talk through your requirements.</small></div></div>
         <Link className="reference-promo" href="/tools/"><span>THE RIGHT TOOLS<br/>FOR YOUR NEXT IDEA.</span><b>Find your next favourite tool <ArrowUpRight size={18}/></b></Link>
       </section>
 

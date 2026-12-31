@@ -12,6 +12,7 @@ export default function Guides() {
   return (
     <>
       <Document
+        path="/guides/"
         eyebrow="MAKE AN INFORMED CHOICE"
         title="AI subscription buying guides"
         lead="Practical explanations for comparing digital tools and subscriptions in Pakistan. These guides explain buying checks rather than promise product rankings or outcomes."

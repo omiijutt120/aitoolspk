@@ -7,6 +7,7 @@ import {
   type PlanCollection,
 } from './collections';
 import { isNonAiProduct } from './claims-registry.mjs';
+import { honestDurationLabel } from './catalog-units.mjs';
 
 export type PriceIndexEntry = PlanCollection & {
   /** Cheapest listed seller quote for this tool. */
@@ -73,7 +74,7 @@ function buildPriceIndex(
     const durations = [
       ...new Set(
         plans
-          .map((p) => p.duration.trim())
+          .map((p) => honestDurationLabel(p.duration.trim()))
           .filter((d) => !IGNORED.has(d.toLowerCase()))
       ),
     ];

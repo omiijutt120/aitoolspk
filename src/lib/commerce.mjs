@@ -1,4 +1,8 @@
 export const PHONE = '923714549245';
+/** Generic sitewide enquiry link: brand attribution, no product implied. */
+export const GENERIC_WHATSAPP_URL = `https://wa.me/${PHONE}?text=${encodeURIComponent(
+  'Hi Ai Tools PK (aitoolspk.tech), I want to ask about a plan.'
+)}`;
 export const STALE_DAYS = 7;
 const pkrFormatter = new Intl.NumberFormat('en-PK');
 export function isStale(product, now = new Date()) {

@@ -71,11 +71,11 @@ test('restored blog posts exist with the Netflix guide stating dated prices', ()
   const netflix = bySlug.get('netflix-prices-pakistan-2026');
   const text = JSON.stringify(netflix);
   // Official Pakistan plan prices + the catalog hero quote, all dated.
-  for (const fact of ['PKR 250', 'PKR 450', 'PKR 800', 'PKR 1,100', 'PKR 758'])
+  for (const fact of ['PKR 250', 'PKR 450', 'PKR 800', 'PKR 1,100', 'PKR 740'])
     assert.ok(text.includes(fact), fact);
   assert.match(text, /Easypaisa/);
   assert.match(text, /JazzCash/);
-  assert.match(text, /4 December 2026/);
+  assert.match(text, /29 December 2026/);
   assert.equal(netflix.collection, 'netflix');
 });
 

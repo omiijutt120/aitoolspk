@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Document } from '@/components/document';
 import { JsonLd, metadata as makeMetadata, origin } from '@/lib/seo';
 import { author, authorPath, authorSchema } from '@/lib/author';
+import { GENERIC_WHATSAPP_URL } from '@/lib/commerce.mjs';
 
 export const metadata = makeMetadata(
   'Price sources and who runs this catalog',
@@ -93,7 +94,7 @@ export default function About() {
         <p>
           Contact AiToolsPk on{' '}
           <a
-            href="https://wa.me/923714549245"
+            href={GENERIC_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
           >

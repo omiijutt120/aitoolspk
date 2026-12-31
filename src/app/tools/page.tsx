@@ -15,6 +15,7 @@ import { PAGE_SIZE } from '@/lib/pagination';
 import { CollectionSchema } from '@/components/collection-schema';
 import { freeTools } from '@/lib/free-tools';
 import { collectionHref } from '@/lib/product-link';
+import { Breadcrumbs } from '@/components/breadcrumbs';
 type Props = { params: Promise<{ page?: string }> };
 export async function generateMetadata({ params }: Props) {
   const page = pageNumber((await params).page);
@@ -39,6 +40,15 @@ export default async function Tools({ params }: Props) {
     notFound();
   return (
     <div className="container">
+      <Breadcrumbs
+        items={[
+          { name: 'Home', href: '/' },
+          { name: 'Tools', href: '/tools/' },
+          ...(page > 1
+            ? [{ name: `Page ${page}`, href: pagePath('/tools/', page) }]
+            : []),
+        ]}
+      />
       <div className="page-intro">
         <p className="eyebrow">YOUR TOOLKIT, RECONSIDERED</p>
         <h1>One tool. All its plans.{page > 1 ? ` Page ${page}.` : ''}</h1>

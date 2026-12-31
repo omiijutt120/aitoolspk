@@ -14,6 +14,10 @@ import {
 import { metadata, JsonLd, origin } from '@/lib/seo';
 import { author, authorPath } from '@/lib/author';
 import { canBuy, money } from '@/lib/commerce.mjs';
+import {
+  instantDigitalShippingDetails,
+  returnPolicyForProduct,
+} from '@/lib/merchant-listing.mjs';
 import { collectionSlug } from '@/lib/collections';
 import inventory from '../../../../data/inventory.json';
 import { productPublication } from '@/lib/seo-editorial';
@@ -609,6 +613,19 @@ Confirm the current price and availability on WhatsApp before
                       .toISOString()
                       .slice(0, 10),
                     availability: 'https://schema.org/InStock',
+                    itemCondition: 'https://schema.org/NewCondition',
+                    shippingDetails: instantDigitalShippingDetails,
+                    ...(returnPolicyForProduct(
+                      p,
+                      `${origin}/refund-policy/`
+                    )
+                      ? {
+                          hasMerchantReturnPolicy: returnPolicyForProduct(
+                            p,
+                            `${origin}/refund-policy/`
+                          ),
+                        }
+                      : {}),
                     seller: {
                       '@type': 'Organization',
                       name: 'Ai Tools PK',

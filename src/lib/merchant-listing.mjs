@@ -11,6 +11,7 @@
 // the Product are brand + our own SKU. No review/rating schema is emitted
 // without verified customer reviews.
 
+/** @param {string | undefined} text @returns {number | undefined} */
 export function periodDays(text) {
   if (!text) return undefined;
   const match = /(\d+)\s*[- ]?\s*(days?|months?|years?)\b/i.exec(text);
@@ -24,6 +25,7 @@ export function periodDays(text) {
   return amount * 365;
 }
 
+/** @param {number} days @param {string} returnLink */
 function finitePolicy(days, returnLink) {
   return {
     '@type': 'MerchantReturnPolicy',
@@ -39,6 +41,10 @@ function finitePolicy(days, returnLink) {
   };
 }
 
+/**
+ * @param {{ warranty?: string, duration?: string, sellerWarranty?: boolean }} product
+ * @param {string} returnLink
+ */
 export function returnPolicyForProduct(product, returnLink) {
   const warranty = product.warranty ?? '';
   if (/no warranty/i.test(warranty)) {

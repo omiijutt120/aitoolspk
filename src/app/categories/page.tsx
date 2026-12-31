@@ -5,6 +5,7 @@ import { products } from '@/lib/catalog';
 import { homeCollections } from '@/lib/collections';
 import { CategoryIcon } from '@/components/icon';
 import { JsonLd, metadata as makeMetadata, origin } from '@/lib/seo';
+import { collectionHref } from '@/lib/product-link';
 export const metadata = makeMetadata(
   // Search Console shows this page at average position 7.2 with no clicks; the
   // old title, "Explore categories", named neither the country nor the subject.
@@ -68,16 +69,16 @@ export default function Categories() {
         </p>
       </div>
       <p>
-        Every category below groups the tools Pakistani buyers actually ask
-        for by the job they do, with one card per tool and every plan for
-        that tool collected on its parent page. Prices are listed in PKR so
-        you can compare durations, access types and warranty labels without
-        converting dollars or guessing what a foreign checkout will charge.
-        Ordering is through WhatsApp, with Easypaisa and JazzCash for local
-        payment, and the exact quote is confirmed for the variant you choose
-        before you pay. If you already know the tool, skip the category and
-        open its parent page; if you only know the job, start here. You can
-        also browse <Link href="/tools/">all tools</Link>, check the{' '}
+        Every category below groups the tools Pakistani buyers actually ask for
+        by the job they do, with one card per tool and every plan for that tool
+        collected on its parent page. Prices are listed in PKR so you can
+        compare durations, access types and warranty labels without converting
+        dollars or guessing what a foreign checkout will charge. Ordering is
+        through WhatsApp, with Easypaisa and JazzCash for local payment, and the
+        exact quote is confirmed for the variant you choose before you pay. If
+        you already know the tool, skip the category and open its parent page;
+        if you only know the job, start here. You can also browse{' '}
+        <Link href="/tools/">all tools</Link>, check the{' '}
         <Link href="/price-index/">price index</Link> or read the{' '}
         <Link href="/guides/">buying guides</Link> first.
       </p>
@@ -104,8 +105,16 @@ export default function Categories() {
       <section aria-label="Choosing within each category">
         <h2>What to compare in each category</h2>
         {present.map((c) => {
+          // Hub examples link only indexable collections (2026-12-31);
+          // non-indexable parents stay visible on their category grid
+          // with a WhatsApp CTA instead of a noindex link.
           const examples = parents
             .filter((g) => g.categories.includes(c.slug))
+            .sort(
+              (a, b) =>
+                Number(Boolean(collectionHref(b))) -
+                Number(Boolean(collectionHref(a)))
+            )
             .slice(0, 3);
           return (
             <article key={c.slug}>
@@ -119,9 +128,11 @@ export default function Categories() {
                   {examples.map((g, i) => (
                     <span key={g.slug}>
                       {i > 0 && (i === examples.length - 1 ? ' or ' : ', ')}
-                      <Link href={g.href ?? `/plans/${g.slug}/`}>
-                        {g.brand}
-                      </Link>
+                      {collectionHref(g) ? (
+                        <Link href={collectionHref(g)!}>{g.brand}</Link>
+                      ) : (
+                        g.brand
+                      )}
                     </span>
                   ))}
                   , then compare every plan on the parent page.
@@ -134,18 +145,18 @@ export default function Categories() {
       <section aria-label="How to choose a plan">
         <h2>How to choose, whichever category you pick</h2>
         <p>
-          First match the duration to how long you will really use the tool:
-          a one-month plan is a cheap test, while a year only saves money if
-          you will still need it in month ten. Next check the access type —
-          private account, slot, shared login, invite or API credits — because
-          it decides what you control and what happens at renewal. Then read
-          the warranty label on the exact variant and confirm it before
-          paying; two listings with the same tool name can carry completely
-          different cover. Finally, confirm the PKR quote, delivery method
-          and renewal terms on WhatsApp, and keep the order record. The{' '}
+          First match the duration to how long you will really use the tool: a
+          one-month plan is a cheap test, while a year only saves money if you
+          will still need it in month ten. Next check the access type — private
+          account, slot, shared login, invite or API credits — because it
+          decides what you control and what happens at renewal. Then read the
+          warranty label on the exact variant and confirm it before paying; two
+          listings with the same tool name can carry completely different cover.
+          Finally, confirm the PKR quote, delivery method and renewal terms on
+          WhatsApp, and keep the order record. The{' '}
           <Link href="/how-to-order/">how-to-order page</Link> walks through
-          each step, and the <Link href="/price-index/">price index</Link>{' '}
-          lets you sanity-check a quote against every other tool.
+          each step, and the <Link href="/price-index/">price index</Link> lets
+          you sanity-check a quote against every other tool.
         </p>
       </section>
       <section aria-label="Category questions">

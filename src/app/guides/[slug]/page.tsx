@@ -4,6 +4,7 @@ import { guides } from '@/lib/guides';
 import { metadata, JsonLd, origin } from '@/lib/seo';
 import { authorSchema } from '@/lib/author';
 import { published, latest, modified } from '@/lib/content-freshness';
+import { isIndexableCollection } from '@/lib/indexable-allowlist.mjs';
 const SOURCE_PATHS = ['data/seo/additional-guides.json', 'src/lib/guides.ts'];
 
 /*
@@ -97,7 +98,8 @@ export async function generateMetadata({
       modifiedTime: latest(g.checked, modified(...SOURCE_PATHS)),
     },
   };
-}export default async function Guide({
+}
+export default async function Guide({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -142,11 +144,16 @@ export async function generateMetadata({
             )}
             {section.links && (
               <div className="guide-links">
-                {section.links.map((link) => (
-                  <Link key={link.href} href={link.href} prefetch={false}>
-                    {link.label} →
-                  </Link>
-                ))}
+                {section.links
+                  .filter((link) => {
+                    const match = link.href.match(/^\/plans\/([^/]+)\//);
+                    return !match || isIndexableCollection(match[1]);
+                  })
+                  .map((link) => (
+                    <Link key={link.href} href={link.href} prefetch={false}>
+                      {link.label} →
+                    </Link>
+                  ))}
               </div>
             )}
           </section>

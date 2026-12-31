@@ -8,7 +8,9 @@ for (const slug of ['nordvpn', 'netflix', 'buzzy-ai']) {
     }).locator('+ p');
     await expect(comparison).toContainText('A shared brand label does not establish identical or different entitlements.');
     await expect(comparison).not.toContainText('Both sit under one brand because');
-    await expect(comparison.locator('a[href^="/tool/"]').first()).toBeVisible();
+    await expect(
+      comparison.locator('a[href*="#variant-"], a[href^="/tool/"]').first()
+    ).toBeVisible();
     await expect(page.locator('main')).not.toContainText('Har plan ki duration, access aur warranty alag hoti hai');
     await expect(page.locator('main')).toContainText('Duration, access aur warranty har product ID ke liye confirm karein.');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://aitoolspk.tech/plans/${slug}/`);

@@ -233,7 +233,7 @@ test.describe('guide reading without JavaScript', () => {
   test('footer and guide links are native and readable', async ({ page }) => {
     await page.goto('/');
     await page
-      .getByRole('link', { name: 'Buying guides', exact: true })
+      .getByRole('link', { name: 'Subscription buying guides', exact: true })
       .click();
     await page
       .getByRole('link', {

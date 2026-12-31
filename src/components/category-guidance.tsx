@@ -21,7 +21,7 @@ export function CategoryGuidance({ slug }: { slug: string }) {
       </p>
       <div className="guide-links">
         <Link href={`/guides/${content.guide}/`} prefetch={false}>
-          Read the buying checklist →
+          Subscription buying checklist for Pakistan →
         </Link>
         <Link href="/how-to-order/" prefetch={false}>
           WhatsApp enquiry steps →

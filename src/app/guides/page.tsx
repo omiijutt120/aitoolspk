@@ -30,7 +30,7 @@ export default function Guides() {
                 prefetch={false}
                 className="text-link"
               >
-                Read the guide →
+                Read: {guide.title} →
               </Link>
             </p>
           </section>

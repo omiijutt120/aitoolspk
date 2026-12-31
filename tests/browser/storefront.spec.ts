@@ -139,7 +139,7 @@ test('homepage parent search/filter narrows to one card per tool; browse-all ope
   await expect(page.locator('.collection-card')).toHaveCount(PAGE_SIZE);
 });
 
-test('ChatGPT parent exposes every exact variant across pages with correct detail and WhatsApp links', async ({
+test('ChatGPT parent exposes every exact variant via load-more with correct detail and WhatsApp links', async ({
   page,
   request,
 }) => {
@@ -154,11 +154,17 @@ test('ChatGPT parent exposes every exact variant across pages with correct detai
     String(chatgpt.length)
   );
   const seen: string[] = [];
-  for (let n = 1; n <= Math.ceil(chatgpt.length / 24); n++) {
-    if (n > 1)
-      await page.getByRole('link', { name: `Page ${n}`, exact: true }).click();
+  // Load-more replaces pagination links to noindex /page/N/ (2026-12-31):
+  // reveal every variant in place, then assert each card in order.
+  for (let clicks = 0; clicks < 10; clicks++) {
+    const more = page.getByRole('button', { name: /Show more plans/ });
+    if ((await more.count()) === 0) break;
+    await more.click();
+    await page.waitForTimeout(300);
+  }
+  {
     const cards = page.locator('.product-card');
-    const slice = chatgpt.slice((n - 1) * 24, n * 24);
+    const slice = chatgpt;
     await expect(cards).toHaveCount(slice.length);
     for (let i = 0; i < slice.length; i++) {
       const p = slice[i];
@@ -184,9 +190,14 @@ test('ChatGPT parent exposes every exact variant across pages with correct detai
       );
       const href = await cards
         .nth(i)
-        .getByRole('link', { name: 'View Details', exact: true })
+        .getByRole('link', { name: /ChatGPT (prices|plan details)/ })
         .getAttribute('href');
-      expect((await request.get(href!)).status()).toBe(200);
+      // Hero variant -> its /tool/ page; others -> price-index anchor.
+      // Never a noindex variant URL.
+      expect(href).toMatch(
+        /^(\/tool\/chatgpt-plus-1-month-7-days-warranty-pk-775e589017c9\/|\/price-index\/#tool-chatgpt)$/
+      );
+      expect((await request.get(href!.split('#')[0])).status()).toBe(200);
       const url = new URL(
         (await cards.nth(i).locator('.buy-button').getAttribute('href'))!
       );
@@ -236,13 +247,14 @@ test('API collection includes every API plan and allows provider search', async 
   await expect(page.locator('.result-count strong')).toHaveText(
     String(api.length)
   );
-  for (let n = 1; n <= Math.ceil(api.length / 24); n++) {
-    if (n > 1)
-      await page.getByRole('link', { name: `Page ${n}`, exact: true }).click();
-    await expect(page.locator('.product-card h3')).toHaveText(
-      api.slice((n - 1) * 24, n * 24).map(shown)
-    );
+  // Load-more reveals every API variant in place (2026-12-31).
+  for (let clicks = 0; clicks < 15; clicks++) {
+    const more = page.getByRole('button', { name: /Show more plans/ });
+    if ((await more.count()) === 0) break;
+    await more.click();
+    await page.waitForTimeout(300);
   }
+  await expect(page.locator('.product-card h3')).toHaveText(api.map(shown));
   await page.locator('#catalog-search').fill('Claude API');
   await page.locator('#catalog-search').press('Escape');
   await expect(page.locator('.product-card').first()).toContainText(/Claude/i);

@@ -38,6 +38,7 @@ import { emitCatalogEvent } from '@/lib/events';
 import { PAGE_SIZE, pageCount, pagePath } from '@/lib/pagination';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
 import { parseCatalogResponse } from '@/lib/catalog-response';
+import { collectionHref } from '@/lib/product-link';
 
 const catalogParameters = new Set([
   'q',
@@ -63,6 +64,7 @@ const subscribe = (cb: () => void) => {
   };
 };
 const getSnapshot = () => window.location.search;
+const getHashSnapshot = () => window.location.hash;
 const getServerSnapshot = () => '';
 type SelectProps = {
   label: string;
@@ -136,6 +138,12 @@ export function CatalogBrowser({
     getSnapshot,
     getServerSnapshot
   );
+  const hash = useSyncExternalStore(
+    subscribe,
+    getHashSnapshot,
+    getServerSnapshot
+  );
+  const variantDeepLink = initialPage === 1 && hash.startsWith('#variant-');
   const params = useMemo(
     () =>
       new URLSearchParams(
@@ -148,15 +156,26 @@ export function CatalogBrowser({
   const q = params.get('q') || '';
   const [debounced, setDebounced] = useState(q);
   const [all, setAll] = useState<Product[] | null>(null);
+  // Load-more instead of pagination links on page 1 (2026-12-31): page/2/
+  // URLs are noindex, so an indexable page must not link to them. Variants
+  // beyond the first slice load in place from the same catalog JSON the
+  // filters already use; direct /page/N/ URLs keep native pagination.
+  const [loadRequested, setLoadRequested] = useState(false);
   // Native static pages already contain their complete visible inventory.
   // Download and re-index the full catalog only for enhanced filtering/search.
   const enhancedRequested =
-    continuous || [...params.keys()].some((key) => key !== 'focus');
+    continuous ||
+    loadRequested ||
+    variantDeepLink ||
+    [...params.keys()].some((key) => key !== 'focus');
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [suggestOpen, setSuggestOpen] = useState(false);
-  const [loaded, setLoaded] = useState({ key: '', count: 32 });
+  const [loaded, setLoaded] = useState({
+    key: '',
+    count: continuous ? 32 : PAGE_SIZE,
+  });
   const dialog = useRef<HTMLDialogElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const searchFocused = useRef(false);
@@ -378,15 +397,32 @@ export function CatalogBrowser({
     }
   }, [all, params]);
   const loadKey = queryString + '|' + debounced;
-  const visible = loaded.key === loadKey ? loaded.count : 32;
+  const visible = variantDeepLink
+    ? Number.MAX_SAFE_INTEGER
+    : loaded.key === loadKey
+      ? loaded.count
+      : continuous
+        ? 32
+        : PAGE_SIZE;
   const shown = continuous
     ? filtered.slice(0, visible)
     : !all
       ? initial
-      : filtered.slice((page - 1) * pageSize, page * pageSize);
+      : initialPage > 1
+        ? filtered.slice((page - 1) * pageSize, page * pageSize)
+        : filtered.slice(0, visible);
   const shownCollections = continuous
     ? collections.slice(0, visible)
-    : collections.slice((page - 1) * pageSize, page * pageSize);
+    : initialPage > 1
+      ? collections.slice((page - 1) * pageSize, page * pageSize)
+      : collections.slice(0, visible);
+  const shownCount = grouped ? shownCollections.length : shown.length;
+  // Deep links from blog/guides land on #variant-<id>; the full list
+  // loads (variantDeepLink above) and this scrolls to the exact card.
+  useEffect(() => {
+    if (!all || !variantDeepLink) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'center' });
+  }, [all, hash, variantDeepLink]);
   useEffect(() => {
     const element = sentinel.current;
     if (!continuous || !element || !all || visible >= itemCount) return;
@@ -614,27 +650,30 @@ export function CatalogBrowser({
           </div>
           {suggestOpen && suggestions.length > 0 && (
             <div className="suggestions" aria-label="Suggested tools">
-              {suggestions.map((p) => (
-                <Link
-                  href={`/plans/${p.slug}/?q=${encodeURIComponent(q)}`}
-                  key={p.slug}
-                  prefetch={false}
-                >
-                  {p.logo && (
-                    <Image
-                      src={logoThumbnail(p.logo)}
-                      width={24}
-                      height={24}
-                      sizes="24px"
-                      alt={`${p.title} logo`}
-                    />
-                  )}
-                  <span>
-                    {p.title} · {p.count} {p.count === 1 ? 'match' : 'matches'}
-                  </span>
-                  <ArrowUpRight size={14} />
-                </Link>
-              ))}
+              {suggestions
+                .filter((p) => collectionHref(p))
+                .map((p) => (
+                  <Link
+                    href={`/plans/${p.slug}/?q=${encodeURIComponent(q)}`}
+                    key={p.slug}
+                    prefetch={false}
+                  >
+                    {p.logo && (
+                      <Image
+                        src={logoThumbnail(p.logo)}
+                        width={24}
+                        height={24}
+                        sizes="24px"
+                        alt={`${p.title} logo`}
+                      />
+                    )}
+                    <span>
+                      {p.title} · {p.count}{' '}
+                      {p.count === 1 ? 'match' : 'matches'}
+                    </span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                ))}
             </div>
           )}
         </div>
@@ -837,7 +876,26 @@ export function CatalogBrowser({
               )}
             </div>
           )}
-          {!continuous && pages > 1 && (
+          {!continuous && initialPage === 1 && itemCount > shownCount && (
+            <div className="catalog-loader">
+              <button
+                type="button"
+                className="button outline"
+                onClick={() => {
+                  setLoadRequested(true);
+                  setLoaded({
+                    key: loadKey,
+                    count: visible + PAGE_SIZE,
+                  });
+                }}
+              >
+                {waitingForCatalog
+                  ? 'Loading more…'
+                  : `Show more ${grouped ? 'tools' : 'plans'} (${shownCount} of ${itemCount})`}
+              </button>
+            </div>
+          )}
+          {!continuous && initialPage > 1 && pages > 1 && (
             <nav aria-label="Catalog pages" className="pagination">
               {page > 1 ? (
                 <a href={paginationHref(page - 1)} aria-label="Previous page">

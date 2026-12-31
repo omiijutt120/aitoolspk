@@ -37,16 +37,23 @@ export function CollectionSchema({
           cssSelector: ['h1', '.collection-price-context'],
         },
         isPartOf: { '@id': `${origin}/#website` },
-        mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: items.length,
-          itemListElement: items.map((item, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            name: item.name,
-            url: `${origin}${item.path}`,
-          })),
-        },
+        // Omit the ItemList entirely when no indexable items remain
+        // (e.g. a category whose collections are all non-indexable):
+        // an empty list is invalid schema, not a neutral signal.
+        ...(items.length
+          ? {
+              mainEntity: {
+                '@type': 'ItemList',
+                numberOfItems: items.length,
+                itemListElement: items.map((item, index) => ({
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  name: item.name,
+                  url: `${origin}${item.path}`,
+                })),
+              },
+            }
+          : {}),
       }}
     />
   );

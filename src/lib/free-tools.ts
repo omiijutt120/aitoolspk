@@ -61,7 +61,7 @@ export const freeTools: FreeTool[] = [
     description:
       'Compress an image to under 20KB, 50KB, 100KB or any target size for form uploads, or set quality yourself. Free, private, no upload and no sign-up.',
     intro:
-      'Large photos slow down WhatsApp sharing, listings and websites. Drop an image here, choose a quality level and an optional maximum width, and download a smaller JPG or WebP. You see the before and after size before you save, so you can trade quality against kilobytes with your eyes open. Processing happens on your device. Many job, admission and exam forms cap photo uploads at a fixed size in kilobytes rather than a quality percentage, so the target-size mode works backwards from that cap: pick 20, 50, 100 or 200 KB (or type your form\'s exact limit) and it finds the best quality that fits. Always check the limit stated on your own form.',
+      "Large photos slow down WhatsApp sharing, listings and websites. Drop an image here, choose a quality level and an optional maximum width, and download a smaller JPG or WebP. You see the before and after size before you save, so you can trade quality against kilobytes with your eyes open. Processing happens on your device. Many job, admission and exam forms cap photo uploads at a fixed size in kilobytes rather than a quality percentage, so the target-size mode works backwards from that cap: pick 20, 50, 100 or 200 KB (or type your form's exact limit) and it finds the best quality that fits. Always check the limit stated on your own form.",
     category: 'Image',
     howTo: [
       'Choose a JPG, PNG or WebP image.',
@@ -73,7 +73,7 @@ export const freeTools: FreeTool[] = [
       {
         question: 'How do I compress a photo to under 50 KB for a form?',
         answer:
-          'Choose the photo, tap the 50 KB preset, then “Compress to under 50 KB”. The tool searches for the highest quality that fits under the cap and shrinks the dimensions only if quality alone is not enough. The result is counted as 50,000 bytes, so it passes whether the portal counts 1 KB as 1,000 or 1,024 bytes. Check your form\'s exact stated limit and format (most want JPG) before uploading.',
+          "Choose the photo, tap the 50 KB preset, then “Compress to under 50 KB”. The tool searches for the highest quality that fits under the cap and shrinks the dimensions only if quality alone is not enough. The result is counted as 50,000 bytes, so it passes whether the portal counts 1 KB as 1,000 or 1,024 bytes. Check your form's exact stated limit and format (most want JPG) before uploading.",
       },
       {
         question: 'Which format should I download?',
@@ -86,7 +86,8 @@ export const freeTools: FreeTool[] = [
           'Some detail is always traded away. At quality 75–85 most photos look unchanged on a phone screen; go lower only when a strict size limit forces it.',
       },
       {
-        question: 'My form asks for a photo under 20 KB or 100 KB — what do I pick?',
+        question:
+          'My form asks for a photo under 20 KB or 100 KB — what do I pick?',
         answer:
           'Use the matching preset: 20 KB for strict passport-style uploads, 50 KB and 100 KB for common job and admission portals, 200 KB when the form allows a larger file. If your form states a different cap, type that exact number as a custom target instead of rounding to a preset. Always re-read the limit and required format on your own form, because portals differ and limits change.',
       },
@@ -96,6 +97,7 @@ export const freeTools: FreeTool[] = [
           'Check three things in order: the file is actually under the stated KB cap (some portals count 1 KB as 1,000 bytes, so this tool targets the stricter count), the format matches what the form asks for (usually JPG, not WebP or PNG), and the pixel dimensions are inside any minimum or maximum the form states. Compressing fixes size only; it cannot fix a wrong format or dimensions.',
       },
     ],
+    collection: { slug: 'canva', label: 'Canva plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -119,6 +121,7 @@ export const freeTools: FreeTool[] = [
           'Yes, but enlarging cannot invent detail that was not captured, so big enlargements look soft. For print or large displays, start from the highest-resolution original you have.',
       },
     ],
+    collection: { slug: 'canva', label: 'Canva plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -142,6 +145,7 @@ export const freeTools: FreeTool[] = [
           'JPG has no transparency, so transparent pixels are filled with white. Convert to PNG or WebP to keep the transparent background.',
       },
     ],
+    collection: { slug: 'adobe', label: 'Adobe plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -165,6 +169,7 @@ export const freeTools: FreeTool[] = [
           'No watermark. Because everything runs in your browser, the practical limit is your device memory — very large batches of full-resolution photos may be slow.',
       },
     ],
+    collection: { slug: 'adobe', label: 'Adobe plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -227,11 +232,13 @@ export const freeTools: FreeTool[] = [
           'Paste the full draft, note the count, then trim in passes: delete repeated points first, shorten long sentences second, and only then hunt individual words. Watch the sentence and paragraph counts as you go — if sentences stay long while words fall, the text usually reads denser, not clearer. Re-check the final count with headings included if your limit covers the whole document.',
       },
       {
-        question: 'Why does my count differ from Microsoft Word or Google Docs?',
+        question:
+          'Why does my count differ from Microsoft Word or Google Docs?',
         answer:
           'Tools split text differently: hyphenated words, numbers, URLs and text in headers, footers or text boxes may count in one place and not another. The difference is normally a few words. If a limit is strict, leave a small margin instead of landing exactly on the number.',
       },
     ],
+    collection: { slug: 'grammarly', label: 'Grammarly plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -266,7 +273,8 @@ export const freeTools: FreeTool[] = [
           'They are naming styles in code: camelCase joins words with capital letters (myVariableName) and snake_case joins them with underscores (my_variable_name). Converting here is faster than retyping identifiers by hand.',
       },
       {
-        question: 'Will converting case break names like McDonald, iPhone or NASA?',
+        question:
+          'Will converting case break names like McDonald, iPhone or NASA?',
         answer:
           'Automatic conversion cannot know special capitalisation, so names and acronyms can come out as Mcdonald, Iphone or Nasa. Convert the bulk text here, then scan for brand names, people’s names and abbreviations and fix those few by hand before you publish.',
       },
@@ -276,6 +284,7 @@ export const freeTools: FreeTool[] = [
           'Paste it, convert to Sentence case, then re-apply Title Case only to the headings. Sentence case restores normal reading flow for paragraphs, while headings converted separately keep the document structure visible. Check the first word after abbreviations and numbers, which converters sometimes misread as new sentences.',
       },
     ],
+    collection: { slug: 'grammarly', label: 'Grammarly plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -304,6 +313,7 @@ export const freeTools: FreeTool[] = [
           'Yes — it works for any number registered on WhatsApp, personal or Business.',
       },
     ],
+    collection: { slug: 'chatgpt', label: 'ChatGPT plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -332,6 +342,7 @@ export const freeTools: FreeTool[] = [
           'At least 12 characters, ideally 16+. Length matters more than symbols, and every account should have a different one.',
       },
     ],
+    collection: { slug: 'nordvpn', label: 'NordVPN plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -360,6 +371,7 @@ export const freeTools: FreeTool[] = [
           'Short links work best. This generator handles up to a few hundred characters; longer text makes a denser code that is harder to scan when printed small.',
       },
     ],
+    collection: { slug: 'canva', label: 'Canva plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -421,6 +433,7 @@ export const freeTools: FreeTool[] = [
           'No. Formatting only changes whitespace and indentation; values, types and key order stay as parsed. If a number comes back looking different (for example 1.0 becoming 1), that is how JSON itself represents the value, not something the formatter invented.',
       },
     ],
+    collection: { slug: 'cursor', label: 'Cursor plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -459,6 +472,7 @@ export const freeTools: FreeTool[] = [
           'Base64 represents every 3 bytes of data with 4 characters, so output is about a third larger than the input. That overhead is normal and is why Base64 suits config values and data URIs, not shrinking files.',
       },
     ],
+    collection: { slug: 'cursor', label: 'Cursor plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -482,6 +496,7 @@ export const freeTools: FreeTool[] = [
           'Headings, bold, italic, links, images, ordered and unordered lists, blockquotes, inline code, code blocks and horizontal rules — the subset most posts actually use.',
       },
     ],
+    collection: { slug: 'notion', label: 'Notion plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -510,6 +525,7 @@ export const freeTools: FreeTool[] = [
           'Roughly 50–60 characters usually displays in full in Google results; the checker flags titles that are likely to be cut off.',
       },
     ],
+    collection: { slug: 'youtube', label: 'YouTube plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -534,6 +550,7 @@ export const freeTools: FreeTool[] = [
           'Because a working one would need a server scraping Instagram against its terms, and the result would be taken down or blocked. A fake box that never delivers is worse than an honest explanation.',
       },
     ],
+    collection: { slug: 'capcut', label: 'CapCut Pro plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
   {
@@ -583,6 +600,7 @@ export const freeTools: FreeTool[] = [
           'It would require scraping Facebook against its terms and would stop working whenever Meta changes its pages. The official routes above always work for your own content.',
       },
     ],
+    collection: { slug: 'capcut', label: 'CapCut Pro plans in Pakistan' },
     restored: FREE_TOOLS_RESTORED,
   },
 ];

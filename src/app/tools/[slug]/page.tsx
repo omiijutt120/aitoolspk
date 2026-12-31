@@ -22,11 +22,16 @@ export default async function FreeToolPage({ params }: Props) {
   const tool = freeToolBySlug((await params).slug);
   if (!tool) notFound();
   const url = `${origin}/tools/${tool.slug}/`;
-  const related = freeTools
-    .filter(
-      (item) => item.slug !== tool.slug && item.category === tool.category
-    )
-    .slice(0, 4);
+  // Circular same-category neighbours (2026-12-31): taking the first four
+  // of each category left the downloaders and colour palette at one
+  // inlink each, because they sit last in their category lists. Rotating
+  // from each tool's own position gives every free tool related inlinks.
+  const peers = freeTools.filter((item) => item.category === tool.category);
+  const at = peers.findIndex((item) => item.slug === tool.slug);
+  const related = Array.from(
+    { length: Math.min(4, peers.length - 1) },
+    (_, i) => peers[(at + i + 1) % peers.length]
+  );
   return (
     <div className="container free-tool-page">
       <nav className="blog-breadcrumbs" aria-label="Breadcrumb">
@@ -95,6 +100,24 @@ export default async function FreeToolPage({ params }: Props) {
             {tool.collection.label}{' '}
             <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
+        </section>
+      )}
+
+      {(tool.slug === 'seo-analyzer' || tool.slug === 'youtube-downloader') && (
+        <section className="free-tool-section">
+          <h2>Growing a YouTube channel?</h2>
+          <p>
+            Compare{' '}
+            <Link href="/category/youtube-seo/" prefetch={false}>
+              YouTube SEO &amp; creator tools in Pakistan
+            </Link>{' '}
+            and{' '}
+            <Link href="/plans/capcut/" prefetch={false}>
+              CapCut Pro plans in Pakistan
+            </Link>{' '}
+            for editing — confirm the exact plan on WhatsApp before paying via
+            Easypaisa or JazzCash.
+          </p>
         </section>
       )}
 

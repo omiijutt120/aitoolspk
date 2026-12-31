@@ -6,6 +6,7 @@ import { categoryName } from '@/lib/categories';
 import { money } from '@/lib/commerce.mjs';
 import { logoThumbnail } from '@/lib/logo-thumbnail';
 import { heroPrice } from '@/lib/hero-skus';
+import { collectionHref, collectionWhatsAppUrl } from '@/lib/product-link';
 
 /**
  * The shape of the terms a collection actually lists.
@@ -32,17 +33,16 @@ export function CollectionCard({
   collection: PlanCollection;
   query?: string;
 }) {
-  return (
-    <Link
-      href={c.href ?? `/plans/${c.slug}/${query ? `?${query}` : ''}`}
-      className={`collection-card${c.isApi ? ' api-collection-card' : ''}`}
-      prefetch={false}
-      data-collection={c.slug}
-      // The whole card is the link, so without this the accessible name is
-      // every word in the card - count, category, heading, blurb and price.
-      // c.title already ends in "plans", so do not add the word again.
-      aria-label={`${c.title} in Pakistan`}
-    >
+  /*
+   * Internal-linking repair (2026-12-31): only curated indexable
+   * collections are internal links. A non-indexable parent keeps its card,
+   * price and plan count on the homepage/category/tools grids, but renders
+   * unlinked with a WhatsApp enquiry CTA instead of sending link equity
+   * (and buyers) to a noindex /plans/ URL.
+   */
+  const href = collectionHref(c);
+  const inner = (
+    <>
       <div className="collection-card-top">
         <span className="collection-count">
           <Layers3 size={14} aria-hidden="true" />
@@ -120,10 +120,45 @@ export function CollectionCard({
             </>
           )}
         </div>
-        <span className="collection-cta">
-          View prices <ArrowRight size={17} aria-hidden="true" />
-        </span>
+        {href ? (
+          <span className="collection-cta">
+            View {c.brand} prices <ArrowRight size={17} aria-hidden="true" />
+          </span>
+        ) : (
+          <a
+            className="collection-cta"
+            href={collectionWhatsAppUrl(c)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ask ${c.brand} price on WhatsApp`}
+          >
+            Ask {c.brand} price on WhatsApp{' '}
+            <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        )}
       </div>
+    </>
+  );
+  const className = `collection-card${c.isApi ? ' api-collection-card' : ''}`;
+  if (!href) {
+    return (
+      <article className={className} data-collection={c.slug}>
+        {inner}
+      </article>
+    );
+  }
+  return (
+    <Link
+      href={query && !href.includes('?') ? `${href}?${query}` : href}
+      className={className}
+      prefetch={false}
+      data-collection={c.slug}
+      // The whole card is the link, so without this the accessible name is
+      // every word in the card - count, category, heading, blurb and price.
+      // c.title already ends in "plans", so do not add the word again.
+      aria-label={`${c.title} in Pakistan`}
+    >
+      {inner}
     </Link>
   );
 }

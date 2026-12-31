@@ -34,29 +34,45 @@ export function Footer() {
               +92 371 4549245 <ArrowUpRight size={14} />
             </a>
           </div>
+          {/*
+            Internal-linking repair (2026-12-31): the footer used to give
+            Netflix the only sitewide money link (147 inlinks) while the
+            top heroes got 15–27. The sitewide set is now the five top
+            heroes with descriptive anchors; duplicate nav repeats
+            (Categories/Blog/About/FAQs/Contact already in the header)
+            are trimmed from the footer columns.
+          */}
           <div>
-            <p className="footer-label">EXPLORE</p>
+            <p className="footer-label">POPULAR PLANS</p>
+            <Link href="/plans/chatgpt/">ChatGPT plans in Pakistan</Link>
+            <Link href="/plans/canva/">Canva Pro plans in Pakistan</Link>
+            <Link href="/plans/capcut/">CapCut Pro plans in Pakistan</Link>
+            <Link href="/plans/gemini/">Gemini plans in Pakistan</Link>
+            <Link href="/plans/claude/">Claude plans in Pakistan</Link>
             <Link href="/tools/">All tools</Link>
-            <Link href="/tools/background-remover/">Free background remover</Link>
-            <Link href="/tools/image-compressor/">Free image compressor</Link>
-            <Link href="/tools/whatsapp-link-generator/">WhatsApp link generator</Link>
-            <Link href="/plans/netflix/">Netflix plans in Pakistan</Link>
-            <Link href="/categories/">Categories</Link>
-            <Link href="/blog/">Blog &amp; product guides</Link>
-            <Link href="/price-index/">Price index</Link>
-            <Link href="/how-to-order/">How to order</Link>
-            <Link href="/guides/" prefetch={false}>
-              Buying guides
-            </Link>
+            <Link href="/price-index/">AI tool price index in PKR</Link>
           </div>
           <div>
-            <p className="footer-label">HERE TO HELP</p>
-            <Link href="/faq/">FAQs</Link>
-            <Link href="/contact/">Contact us</Link>
-            <Link href="/refund-policy/">Refund policy</Link>
+            <p className="footer-label">EXPLORE</p>
+            <Link href="/tools/background-remover/">
+              Free background remover
+            </Link>
+            <Link href="/tools/image-compressor/">Free image compressor</Link>
+            <Link href="/tools/whatsapp-link-generator/">
+              WhatsApp link generator
+            </Link>
+            <Link href="/categories/">Tool categories</Link>
+            <Link href="/blog/">Blog &amp; product guides</Link>
+            <Link href="/guides/" prefetch={false}>
+              Subscription buying guides
+            </Link>
+            <Link href="/how-to-order/">How to order on WhatsApp</Link>
           </div>
           <div>
             <p className="footer-label">THE DETAILS</p>
+            <Link href="/faq/">FAQs</Link>
+            <Link href="/contact/">Contact us</Link>
+            <Link href="/refund-policy/">Refund policy</Link>
             <Link href="/about/">About AiToolsPk</Link>
             <Link href="/editorial-policy/">How we compare plans</Link>
             <Link href={authorPath}>

@@ -53,6 +53,6 @@ test('the collection table is scoped to the first page', () => {
   const source = readFileSync('src/app/plans/[slug]/page.tsx', 'utf8');
   assert.match(
     source,
-    /\{page === 1 && \([\s\S]{0,250}<CollectionCostAnswer[\s\S]{0,250}latestQuote=\{quoteDates\.at\(-1\)!\}/
+    /\{page === 1 && !c\.isApi && \([\s\S]{0,250}<CollectionCostAnswer[\s\S]{0,250}latestQuote=\{quoteDates\.at\(-1\)!\}/
   );
 });

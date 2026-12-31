@@ -5,6 +5,7 @@ import { categoryName } from '@/lib/categories';
 import { money } from '@/lib/commerce.mjs';
 import {
   displayedWarranty,
+  nonAiPriceIndex,
   priceIndex,
   priceIndexStats,
   summarise,
@@ -14,6 +15,7 @@ import { metadata as makeMetadata } from '@/lib/seo';
 import { heroPrice, heroSkus } from '@/lib/hero-skus';
 
 const rows = priceIndex();
+const nonAiRows = nonAiPriceIndex();
 const stats = priceIndexStats();
 const underThousand = rows
   .filter((row) => row.from <= 1000)
@@ -48,11 +50,11 @@ export const metadata = makeMetadata(
   // This is the largest impression row in the Search Console export and the
   // title never named the query. "Price index" is our internal name; people
   // type "AI tool prices in Pakistan" and the currency, so the title says that.
-  `AI Tool Prices in Pakistan: ${stats.tools} Tools in PKR`,
+  `AI Tool Prices in Pakistan: ${stats.parentTools} Tools in PKR`,
   // Lead with most-buyable hero prices, not outlier floors (ChatGPT PKR 112,
   // Canva/CapCut PKR 14 gift rows) — the bait-floor pattern the SEO reset
   // removed from collections (master mission 2026-12-23).
-  `Compare ${stats.tools} AI tools in PKR: ${heroSkus.chatgpt.label} ${heroPrice(heroSkus.chatgpt)}, ${heroSkus.canva.label} ${heroPrice(heroSkus.canva)}, ${heroSkus.netflix.label} ${heroPrice(heroSkus.netflix)}. Confirm before paying.`,
+  `Compare ${stats.parentTools} AI tools in PKR: ${heroSkus.chatgpt.label} ${heroPrice(heroSkus.chatgpt)}, ${heroSkus.canva.label} ${heroPrice(heroSkus.canva)}, ${heroSkus.netflix.label} ${heroPrice(heroSkus.netflix)}. Confirm before paying.`,
   '/price-index/'
 );
 
@@ -148,10 +150,15 @@ export default function PriceIndex() {
         <p>
           AI tools in Pakistan start from PKR {cheapestFrom} in this index —{' '}
           {cheapestBrands} quotes — and {underThousand.length} of the{' '}
-          {stats.tools} tools have a starting quote at or below PKR 1,000.
+          {stats.tools} collections have a starting quote at or below PKR
+          1,000. The {stats.parentTools} tool parents sit in {stats.tools}{' '}
+          collections because DeepSeek and Qwen list inside the API
+          collection; {stats.offers.toLocaleString('en-PK')} AI offers are
+          counted once each by product ID.
           Most buyable plans: {heroSkus.chatgpt.label}{' '}
-          {heroPrice(heroSkus.chatgpt)} ({chatgpt?.count} ChatGPT plans
-          listed), {heroSkus.canva.label} {heroPrice(heroSkus.canva)},{' '}
+          {heroPrice(heroSkus.chatgpt)} ({chatgpt?.count} ChatGPT plans in
+          the ChatGPT collection; its API-credit rows list under API
+          plans), {heroSkus.canva.label} {heroPrice(heroSkus.canva)},{' '}
           {heroSkus.capcut.label} {heroPrice(heroSkus.capcut)},{' '}
           {heroSkus.gemini.label} {heroPrice(heroSkus.gemini)} and a{' '}
           {heroSkus.netflix.label} at {heroPrice(heroSkus.netflix)}. Every
@@ -215,11 +222,16 @@ export default function PriceIndex() {
       </p>
       <p className="collection-price-context">
         Automated catalog check run on{' '}
-        <time dateTime={stats.asOf}>{stats.asOf}</time>. Of {stats.offers}{' '}
-        listed offers, {stats.pendingOffers} are awaiting commercial
-        verification and {stats.staleOffers} have quotes older than seven days.
-        No offer should be treated as currently purchasable from its catalog
-        label alone.
+        <time dateTime={stats.asOf}>{stats.asOf}</time>. Of{' '}
+        {stats.totalOffers.toLocaleString('en-PK')} listed offers,{' '}
+        {stats.offers.toLocaleString('en-PK')} are AI offers in this index
+        and {stats.nonAiOffers} non-AI{' '}
+        {stats.nonAiOffers === 1 ? 'offer is' : 'offers are'} listed
+        separately below; {stats.pendingOffers} AI offers are awaiting
+        commercial verification and {stats.staleOffers} have quotes older
+        than seven days. No offer should be treated as currently
+        purchasable from its catalog label alone — stock is confirmed on
+        WhatsApp before payment.
       </p>
 
       <p className="guide-byline">
@@ -332,7 +344,7 @@ export default function PriceIndex() {
 
       <h2 id="under-1000">Tools with a listed price under PKR 1,000</h2>
       <p>
-        {underThousand.length} of the {stats.tools} tools have at least one
+        {underThousand.length} of the {stats.tools} collections have at least one
         listed quote at or below PKR 1,000. The lowest starting prices come
         first. Treat the figure as the entry point for a comparison, not as the
         price of a full-length plan.
@@ -374,6 +386,22 @@ export default function PriceIndex() {
         anchorRows
       />
 
+      {nonAiRows.length > 0 && (
+        <>
+          <h2 id="non-ai">Other listed offers (not AI tools)</h2>
+          <p>
+            These offers are sold through the same WhatsApp checkout but are
+            not AI tools, so they are kept out of the AI summaries and
+            tables above instead of setting an AI starting price.
+          </p>
+          <PriceTable
+            items={nonAiRows}
+            caption="Non-AI offers listed separately from the AI price index"
+            ariaLabel="Non-AI offers, scroll horizontally if needed"
+          />
+        </>
+      )}
+
       <h2 id="next-steps">Check the plan, then ask</h2>
       <p>
         Prices move and stock changes. Use the{' '}
@@ -401,7 +429,7 @@ export default function PriceIndex() {
 
       <CollectionSchema
         name="AI subscription price index for Pakistan"
-        description={`Listed PKR starting prices, plan counts, durations and warranty labels for ${stats.tools} AI and digital tools sold in Pakistan.`}
+        description={`Listed PKR starting prices, plan counts, durations and warranty labels for ${stats.parentTools} AI and digital tools sold in Pakistan.`}
         path="/price-index/"
         dateModified={stats.newestQuote}
         items={alphabetical.map((row) => ({

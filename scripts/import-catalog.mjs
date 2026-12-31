@@ -12,6 +12,7 @@ import {
   CANONICAL_PARENTS,
   detectCanonicalParent,
 } from '../src/lib/catalog-parents.mjs';
+import { repairCatalogRow } from '../src/lib/catalog-units.mjs';
 
 export function clean(value = '') {
   return String(value)
@@ -310,6 +311,14 @@ export function normalize(row, approvals = {}, brands = {}, inventory = {}) {
   const date = review.stockCheckedAt || row.RateDate;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)))
     throw new Error(`Invalid snapshot date for ${id}`);
+  // A1: allowance/duration/warranty are separate facts; a credit token
+  // in the name must never become the duration ("10 m").
+  const repaired = repairCatalogRow({
+    name: publicProductName(review.name || name),
+    duration: clean(review.duration || duration),
+    warranty: clean(review.warranty || warranty),
+    credits,
+  });
   return {
     id,
     slug: `${slug(review.name || name).slice(0, 100)}-${id.toLowerCase()}`,
@@ -318,10 +327,10 @@ export function normalize(row, approvals = {}, brands = {}, inventory = {}) {
     brandSlug,
     category,
     price,
-    duration: clean(review.duration || duration),
-    warranty: clean(review.warranty || warranty),
+    duration: repaired.duration,
+    warranty: repaired.warranty,
     access: clean(review.access || access),
-    credits,
+    credits: repaired.credits,
     stock,
     approval,
     description: clean(

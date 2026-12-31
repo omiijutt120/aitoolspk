@@ -6,6 +6,7 @@ import {
   groupCollections,
   type PlanCollection,
 } from './collections';
+import { isNonAiProduct } from './claims-registry.mjs';
 
 export type PriceIndexEntry = PlanCollection & {
   /** Cheapest listed seller quote for this tool. */
@@ -38,11 +39,35 @@ export function warrantyText(value: string) {
     .toLowerCase();
 }
 
+/**
+ * AI price index rows. Non-AI parents (Highlands Coffee discount code)
+ * stay listed on the site but never enter AI summaries or this index's
+ * tables/lead; they are returned separately by nonAiPriceIndex().
+ */
 export function priceIndex(
   input: Product[] = products,
   now = new Date()
 ): PriceIndexEntry[] {
-  const eligible = input.filter((p) => p.approval !== 'excluded');
+  return buildPriceIndex(
+    input.filter((p) => p.approval !== 'excluded' && !isNonAiProduct(p)),
+    now
+  );
+}
+
+export function nonAiPriceIndex(
+  input: Product[] = products,
+  now = new Date()
+): PriceIndexEntry[] {
+  return buildPriceIndex(
+    input.filter((p) => p.approval !== 'excluded' && isNonAiProduct(p)),
+    now
+  );
+}
+
+function buildPriceIndex(
+  eligible: Product[],
+  now: Date
+): PriceIndexEntry[] {
   return groupCollections(eligible).map((group) => {
     const plans = collectionProducts(eligible, group.slug);
     const durations = [
@@ -88,8 +113,16 @@ export function priceIndex(
 }
 
 export type PriceIndexStats = {
+  /** AI collections (rows of the index; DeepSeek/Qwen sit inside API). */
   tools: number;
+  /** Deduped AI tool parents behind those collections, by brand slug. */
+  parentTools: number;
+  /** Deduped AI offers, by unique product ID. */
   offers: number;
+  /** Non-AI offers listed separately (never in AI summaries). */
+  nonAiOffers: number;
+  /** Every listed offer: offers + nonAiOffers, deduped by ID. */
+  totalOffers: number;
   cheapest: number;
   mostExpensive: number;
   oldestQuote: string;
@@ -104,12 +137,31 @@ export function priceIndexStats(
   input: Product[] = products,
   now = new Date()
 ): PriceIndexStats {
-  const eligible = input.filter((p) => p.approval !== 'excluded');
+  const listed = input.filter((p) => p.approval !== 'excluded');
+  const eligible = listed.filter((p) => !isNonAiProduct(p));
+  const nonAi = listed.filter((p) => isNonAiProduct(p));
+  // A5 reconcile: totals are deduped by offer ID and the collection
+  // rows must sum back to the same offers — no double-counted API
+  // overlap, no parent silently missing from the arithmetic.
+  const uniqueIds = new Set(listed.map((p) => p.id));
+  const collections = groupCollections(eligible);
+  const rowOffers = collections.reduce((sum, row) => sum + row.count, 0);
+  if (uniqueIds.size !== listed.length)
+    throw new Error(
+      `Price index reconcile failed: ${listed.length} rows, ${uniqueIds.size} unique offer IDs`
+    );
+  if (rowOffers !== eligible.length)
+    throw new Error(
+      `Price index reconcile failed: collections sum to ${rowOffers}, AI offers ${eligible.length}`
+    );
   const prices = eligible.map((p) => p.price);
   const dates = eligible.map((p) => p.date).sort();
   return {
-    tools: groupCollections(eligible).length,
+    tools: collections.length,
+    parentTools: new Set(eligible.map((p) => p.brandSlug)).size,
     offers: eligible.length,
+    nonAiOffers: nonAi.length,
+    totalOffers: listed.length,
     cheapest: Math.min(...prices),
     mostExpensive: Math.max(...prices),
     oldestQuote: dates[0],

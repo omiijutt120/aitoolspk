@@ -7,6 +7,7 @@ import { displayName } from '@/lib/product-name';
 import { productLinkRel } from '@/lib/product-link';
 import { collectionFacts, priceBasis } from '@/lib/collection-facts';
 import { PriceSource } from './price-source';
+import { isFreeOrTrial } from '@/lib/claims-registry.mjs';
 
 /** "listed as 1 month" / "with no stated term" — never "a not specified term". */
 const durationPhrase = (duration: string) => {
@@ -232,6 +233,18 @@ export function CollectionGuide({
             : 'The lowest quote in this collection is',
           facts.cheapest.plan
         )}{' '}
+        {isFreeOrTrial(facts.cheapest.plan) &&
+          facts.cheapestPaid &&
+          facts.cheapestPaid.plan.id !== facts.cheapest.plan.id && (
+            <>
+              That floor is a Free/trial-labelled access type, not the
+              paid plan;{' '}
+              {listingSentence(
+                'the lowest paid-plan quote is',
+                facts.cheapestPaid.plan
+              )}{' '}
+            </>
+          )}
         {facts.count > 1 && (
           <>{listingSentence('The highest is', facts.dearest.plan)} </>
         )}

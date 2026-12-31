@@ -37,6 +37,7 @@ import {
   isCanonicalParent,
 } from '../src/lib/catalog-parents.mjs';
 import { contentFingerprint } from '../src/lib/seo-publication.mjs';
+import { repairCatalogRow } from '../src/lib/catalog-units.mjs';
 
 const CHECK = process.argv.includes('--check');
 const FIX_DATE = '2026-12-30';
@@ -65,16 +66,23 @@ function parentLogo(slug) {
 
 let changedSlug = 0;
 let changedRows = 0;
+const unitRepairs = {};
 const next = catalog.map((p) => {
   const slug = canonicalParentSlug(p);
   const parent = CANONICAL_PARENTS[slug];
   if (!parent) throw new Error(`Unregistered parent ${slug} for ${p.id}`);
+  const repaired = repairCatalogRow(p);
+  for (const field of repaired.changed)
+    unitRepairs[field] = (unitRepairs[field] || 0) + 1;
   const row = {
     ...p,
     brand: parent.name,
     brandSlug: slug,
     category: parent.category,
     logo: parentLogo(slug),
+    duration: repaired.duration,
+    warranty: repaired.warranty,
+    credits: repaired.credits,
   };
   if (slug !== p.brandSlug) changedSlug++;
   if (JSON.stringify(row) !== JSON.stringify(p)) changedRows++;
@@ -85,6 +93,7 @@ const parents = new Set(next.map((p) => p.brandSlug));
 const withLogo = next.filter((p) => p.logo).length;
 const logoParents = new Set(next.filter((p) => p.logo).map((p) => p.brandSlug))
   .size;
+console.log(`unit repairs: ${JSON.stringify(unitRepairs)}`);
 console.log(
   `${next.length} rows, ${parents.size} canonical parents, ` +
     `${changedSlug} rows re-parented, ${changedRows} rows updated, ` +
@@ -111,10 +120,11 @@ writeFileSync(
   JSON.stringify(next.filter((p) => p.approval !== 'excluded'))
 );
 
-/* Editorial fingerprints: parent identity is part of the fingerprint, so
- * re-parented reviewed rows would silently drop out of the index. The
- * reviewed content (name/price/terms) is unchanged — refresh only the
- * fingerprint, preserving every review decision and date. */
+/* Editorial fingerprints: parent identity and the repaired unit fields
+ * are part of the fingerprint, so corrected reviewed rows would
+ * silently drop out of the index. The reviewed offer (name/price) is
+ * unchanged and the terms now state what the name always said — refresh
+ * only the fingerprint, preserving every review decision and date. */
 const editorial = JSON.parse(readFileSync('data/seo/editorial.json', 'utf8'));
 let refreshed = 0;
 for (const p of next) {

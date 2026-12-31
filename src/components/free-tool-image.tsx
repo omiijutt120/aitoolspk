@@ -491,6 +491,12 @@ export function BackgroundRemover() {
   const [feather, setFeather] = useState(12);
   const [resultUrl, setResultUrl] = useState('');
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [bg, setBg] = useState('transparent');
+  const [customBg, setCustomBg] = useState('#ffffff');
+  const [resultSize, setResultSize] = useState<{ w: number; h: number } | null>(
+    null
+  );
+  const bgColor = bg === 'custom' ? customBg : bg;
 
   useEffect(() => {
     if (!loaded) return;
@@ -540,8 +546,10 @@ export function BackgroundRemover() {
         );
     }
     ctx.putImageData(imageData, 0, 0);
+    const { width: outW, height: outH } = canvas;
     canvasBlob(canvas, 'image/png').then((blob) => {
       if (cancelled) return;
+      setResultSize({ w: outW, h: outH });
       setResultBlob(blob);
       setResultUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);
@@ -552,6 +560,25 @@ export function BackgroundRemover() {
       cancelled = true;
     };
   }, [loaded, tolerance, feather]);
+
+  const downloadWithBackground = async () => {
+    if (!resultUrl || !resultSize || !loaded) return;
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('Export failed.'));
+      img.src = resultUrl;
+    });
+    const canvas = document.createElement('canvas');
+    canvas.width = resultSize.w;
+    canvas.height = resultSize.h;
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    const blob = await canvasBlob(canvas, 'image/jpeg', 0.92);
+    download(blob, `${baseName(loaded.name)}-background.jpg`);
+  };
 
   return (
     <div className="free-tool-body">
@@ -584,14 +611,51 @@ export function BackgroundRemover() {
               />
             </label>
           </div>
+          <div className="free-tool-actions">
+            {(
+              [
+                ['transparent', 'Transparent'],
+                ['#ffffff', 'White'],
+                ['#2f6fbf', 'Blue'],
+                ['#dbeafe', 'Light blue'],
+                ['#dc2626', 'Red'],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                className="button outline small"
+                onClick={() => setBg(value)}
+              >
+                {label}
+              </button>
+            ))}
+            <label>
+              Custom{' '}
+              <input
+                type="color"
+                value={customBg}
+                onChange={(e) => {
+                  setCustomBg(e.target.value);
+                  setBg('custom');
+                }}
+              />
+            </label>
+          </div>
           <div className="free-tool-compare">
             <Preview loaded={loaded} />
             {resultUrl && (
-              <figure className="free-tool-preview free-tool-checker">
+              <figure
+                className={`free-tool-preview${bg === 'transparent' ? ' free-tool-checker' : ''}`}
+                style={
+                  bg === 'transparent' ? undefined : { background: bgColor }
+                }
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={resultUrl} alt="Background removed result" />
                 <figcaption>
-                  Transparent PNG preview (checkerboard = transparent)
+                  {bg === 'transparent'
+                    ? 'Transparent PNG preview (checkerboard = transparent)'
+                    : 'Preview on the chosen background colour'}
                 </figcaption>
               </figure>
             )}
@@ -602,16 +666,26 @@ export function BackgroundRemover() {
             need an AI cut-out tool. Output is capped at 1600px on the longest
             side.
           </p>
-          <button
-            className="button"
-            disabled={!resultBlob}
-            onClick={() =>
-              resultBlob &&
-              download(resultBlob, `${baseName(loaded.name)}-transparent.png`)
-            }
-          >
-            Download transparent PNG
-          </button>
+          {bg === 'transparent' ? (
+            <button
+              className="button"
+              disabled={!resultBlob}
+              onClick={() =>
+                resultBlob &&
+                download(resultBlob, `${baseName(loaded.name)}-transparent.png`)
+              }
+            >
+              Download transparent PNG
+            </button>
+          ) : (
+            <button
+              className="button"
+              disabled={!resultBlob}
+              onClick={downloadWithBackground}
+            >
+              Download JPG on this background
+            </button>
+          )}
         </>
       )}
     </div>

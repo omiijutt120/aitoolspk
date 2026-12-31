@@ -28,16 +28,17 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'background-remover',
     name: 'Background Remover',
-    title: 'Free Background Remover — Solid Backgrounds',
+    title: 'Free Background Remover — White/Blue',
     description:
-      'Remove a solid-colour background from a photo in your browser and download a transparent PNG. Free, no sign-up, and your image never leaves your device.',
+      'Remove a solid background or replace it with white, blue, red or any colour for form photos. Free, no sign-up, and your image never leaves your device.',
     intro:
-      'Upload a photo taken against a plain, solid background — a white wall, a sheet, a studio backdrop — and this tool keys that colour out to transparency, then lets you download a PNG with a transparent background. It is a colour-key remover, not AI segmentation: it works best on product photos, logos and portraits against one even colour, and it will struggle with busy scenes. Everything runs locally in your browser.',
+      'Upload a photo taken against a plain, solid background — a white wall, a sheet, a studio backdrop — and this tool keys that colour out to transparency, then lets you download a PNG with a transparent background. It is a colour-key remover, not AI segmentation: it works best on product photos, logos and portraits against one even colour, and it will struggle with busy scenes. Everything runs locally in your browser. Need a named colour instead of transparency? Pick white, blue, light blue, red or any custom colour and download a JPG on that background — the format most job, admission and exam forms ask for. If the form also caps the file size, run the result through our Image Compressor’s target-size mode. Always check the colour and rules stated on your own form; for a passport, a photo taken against a real plain wall is still the safest option.',
     category: 'Image',
     howTo: [
       'Choose an image with a plain, even background colour.',
       'The tool samples the corner colour automatically; adjust tolerance until the background is gone but the subject edges stay clean.',
       'Use feathering to soften the edge, then download the transparent PNG.',
+      'For a form photo, pick White, Blue or a custom colour instead of Transparent, check the preview edges, then download the JPG.',
     ],
     faqs: [
       {
@@ -49,6 +50,11 @@ export const freeTools: FreeTool[] = [
         question: 'Is my photo uploaded anywhere?',
         answer:
           'No. The image is processed on a canvas in your browser and the PNG is generated on your device. Nothing is sent to our server.',
+      },
+      {
+        question: 'How do I change my photo background to white or blue?',
+        answer:
+          'Choose a photo taken against a plain wall, tap White or Blue (or pick a custom colour), adjust tolerance until the old background is fully replaced but hair and clothing edges stay clean, then download the JPG. It only replaces one solid colour — a busy room behind you will not key out cleanly, so retake against a plain, evenly lit wall if the edges look rough. Check your form’s stated colour before submitting.',
       },
     ],
     collection: { slug: 'canva', label: 'Canva plans in Pakistan' },

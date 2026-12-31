@@ -99,7 +99,7 @@ test('expanded collections have distinct guidance, local social previews and acc
   }
   await page.locator('.plan-comparison summary').click();
   await expect(row).toContainText('PKR 7,370');
-  await expect(row).toContainText('warranty included');
+  await expect(row).toContainText('full warranty');
   await expect(row).not.toContainText(plan.id);
   // The first link in the row is the exact plan; the price cell additionally
   // carries an outbound link to the vendor's own site.
@@ -230,8 +230,13 @@ test('new content fits phone, tablet and desktop with a keyboard-operable compar
 test('the price index lists every collection once with a starting price and a plans link', async ({
   page,
 }) => {
+  // A3: non-AI parents list separately below the AI index tables.
   const slugs = new Set(
-    catalog.filter((p) => p.approval !== 'excluded').map(collectionSlug)
+    catalog
+      .filter(
+        (p) => p.approval !== 'excluded' && p.brandSlug !== 'highlands-coffee'
+      )
+      .map(collectionSlug)
   );
   await page.goto('/price-index/');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -239,7 +244,9 @@ test('the price index lists every collection once with a starting price and a pl
     'https://aitoolspk.tech/price-index/'
   );
   await expect(page.locator('h1')).toHaveCount(1);
-  const rows = page.locator('#all-tools ~ .comparison-scroll tbody tr');
+  const rows = page.locator(
+    '#all-tools ~ .comparison-scroll tbody tr[id^="tool-"]:not(#tool-highlands-coffee)'
+  );
   await expect(rows).toHaveCount(slugs.size);
   const hrefs = await rows
     .locator('th a')

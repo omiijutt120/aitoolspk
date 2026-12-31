@@ -10,7 +10,7 @@ for (const slug of ['netflix', 'adobe', 'buzzy-ai']) {
     await expect(summary).toContainText('warranty and refund both run within it');
     await expect(summary).not.toContainText('rows state a seller warranty period');
     if (slug === 'netflix') {
-      await expect(summary).toContainText('5 of 10 rows carry a seller warranty label, 1 states none, 4 have no specified warranty label.');
+      await expect(summary).toContainText('7 of 10 rows carry a seller warranty label, 2 state none, 1 has no specified warranty label.');
     }
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://aitoolspk.tech/plans/${slug}/`);
   });

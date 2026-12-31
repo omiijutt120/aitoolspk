@@ -59,6 +59,25 @@ const REQUIRED = {
     url: 'url',
   },
   Offer: { price: 'number', priceCurrency: 'text', availability: 'text' },
+  // Merchant listing shipping/returns (instant digital delivery in PK,
+  // return window = the product's stated warranty period).
+  OfferShippingDetails: {
+    shippingRate: 'node',
+    shippingDestination: 'node',
+    deliveryTime: 'node',
+  },
+  MonetaryAmount: { value: 'number', currency: 'text' },
+  DefinedRegion: { addressCountry: 'text' },
+  ShippingDeliveryTime: { handlingTime: 'node', transitTime: 'node' },
+  QuantitativeValue: {
+    minValue: 'number',
+    maxValue: 'number',
+    unitCode: 'text',
+  },
+  MerchantReturnPolicy: {
+    applicableCountry: 'text',
+    returnPolicyCategory: 'text',
+  },
   BreadcrumbList: { itemListElement: 'node-list' },
   ItemList: { itemListElement: 'node-list' },
   ListItem: { position: 'number' },

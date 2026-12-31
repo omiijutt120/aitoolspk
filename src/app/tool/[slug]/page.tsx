@@ -14,6 +14,10 @@ import {
 import { metadata, JsonLd, origin } from '@/lib/seo';
 import { author, authorPath } from '@/lib/author';
 import { canBuy, money } from '@/lib/commerce.mjs';
+import {
+  instantDigitalShippingDetails,
+  returnPolicyForProduct,
+} from '@/lib/merchant-listing.mjs';
 import { collectionSlug } from '@/lib/collections';
 import inventory from '../../../../data/inventory.json';
 import { productPublication } from '@/lib/seo-editorial';
@@ -57,6 +61,14 @@ export default async function ProductDetail({
   const p = productBySlug(slug);
   if (!p) notFound();
   const publication = productPublication(p);
+  const merchantReturnPolicy = returnPolicyForProduct(
+    {
+      warranty: p.warranty,
+      duration: p.duration,
+      sellerWarranty: p.sellerWarranty,
+    },
+    `${origin}/refund-policy/`
+  );
   // H1 carries the twin-differentiating fact (duration, else price) when
   // another listing shares this supplier name; otherwise the plain name.
   const copy = productSearchCopy(p, products);
@@ -609,6 +621,11 @@ Confirm the current price and availability on WhatsApp before
                       .toISOString()
                       .slice(0, 10),
                     availability: 'https://schema.org/InStock',
+                    itemCondition: 'https://schema.org/NewCondition',
+                    shippingDetails: instantDigitalShippingDetails,
+                    ...(merchantReturnPolicy
+                      ? { hasMerchantReturnPolicy: merchantReturnPolicy }
+                      : {}),
                     seller: {
                       '@type': 'Organization',
                       name: 'Ai Tools PK',

@@ -2,7 +2,7 @@ import { chromium, devices } from '@playwright/test';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { guardProductionRoute, fetchProductionSitemap, hasNoindexDirective } from './production-policy.mjs';
+import { guardProductionRoute, fetchProductionSitemap, hasNoindexDirective, isGuardBlockedAnalyticsError } from './production-policy.mjs';
 import { isHeroProduct } from '../src/lib/indexable-allowlist.mjs';
 
 const origin = 'https://aitoolspk.tech';
@@ -33,7 +33,17 @@ try {
     const page = await context.newPage();
     let current;
     page.on('pageerror', (error) => summary.errors.push({ path: current, device, type: 'pageerror', message: error.message }));
-    page.on('console', (message) => { if (message.type() === 'error') summary.errors.push({ path: current, device, type: 'console', message: message.text() }); });
+    page.on('console', (message) => {
+      if (message.type() !== 'error') return;
+      // The guard aborts the GA4 tag on every page; ignore only that known
+      // guard-caused failure (see production-policy.mjs), record it for
+      // transparency, and keep failing on every other console error.
+      if (isGuardBlockedAnalyticsError(message.text(), message.location()?.url)) {
+        summary.ignoredGuardBlockedAnalytics = (summary.ignoredGuardBlockedAnalytics || 0) + 1;
+        return;
+      }
+      summary.errors.push({ path: current, device, type: 'console', message: message.text(), location: message.location()?.url || null });
+    });
     page.on('response', (response) => { if (new URL(response.url()).origin === origin && response.status() >= 400) summary.errors.push({ path: current, device, type: 'resource', url: response.url(), status: response.status() }); });
     for (const [index, route] of routes.entries()) {
       current = route;

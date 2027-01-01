@@ -2,6 +2,22 @@ export function hasNoindexDirective(content) {
   return (content || '').toLowerCase().split(/[\s,]+/).includes('noindex');
 }
 
+// The smoke guard aborts every non-origin request, so the GA4 tag
+// (www.googletagmanager.com/gtag/js, loaded on every page since 2026-12-30)
+// always fails in CI with net::ERR_FAILED and Chromium logs a console error
+// per page. That failure is caused by the guard itself, not by the site, so
+// the smoke ignores exactly that one known external failure. Any other
+// console error — first-party or third-party — still fails the smoke.
+export function isGuardBlockedAnalyticsError(message, locationUrl) {
+  if (!/^Failed to load resource: net::ERR_FAILED$/.test(message || '')) return false;
+  try {
+    const url = new URL(locationUrl);
+    return url.protocol === 'https:' &&
+      url.hostname === 'www.googletagmanager.com' &&
+      url.pathname === '/gtag/js';
+  } catch { return false; }
+}
+
 export function productionRequestAllowed(value, method) {
   try {
     const url = new URL(value);
